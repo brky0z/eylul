@@ -258,6 +258,9 @@
         .feedback.show { opacity: 1; }
         .feedback.success { color: #287561; background: var(--green-soft); }
         .feedback.error { color: var(--red); background: var(--red-soft); }
+        /* Gece modunda doğru/yanlış bildirimlerinin metni koyu zeminde kaybolmaz. */
+        body.dark-mode .option.correct, body.dark-mode .feedback.success, body.dark-mode .true-button { color: #9be0cc; }
+        body.dark-mode .option.wrong, body.dark-mode .feedback.error, body.dark-mode .false-button { color: #ff9ba7; }
         .next-button { width: 100%; margin-top: 15px; }
         .true-false-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
         .true-false-buttons button { min-height: 90px; border-radius: 17px; font-size: 18px; font-weight: 900; }
@@ -540,6 +543,109 @@
         .photo-actions { display: grid; grid-template-columns: repeat(2,1fr); gap: 9px; margin-top: 20px; }
         .photo-actions button:last-child { grid-column: 1 / -1; }
 
+        /* Petito macera haritası */
+        .adventure-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 20px; }
+        .adventure-map { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+        .region-card { position: relative; min-height: 245px; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; padding: 24px; border: 1px solid rgba(255,255,255,.14); border-radius: 23px; color: white; box-shadow: var(--shadow-small); text-align: left; transition: transform .2s ease, box-shadow .2s ease; }
+        .region-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+        .region-card::after { position: absolute; right: -10px; bottom: -45px; color: rgba(255,255,255,.13); font-size: 145px; font-weight: 950; line-height: 1; }
+        .region-card[data-region="forest"] { background: linear-gradient(145deg,#173e34,#4f9273); }
+        .region-card[data-region="forest"]::after { content: "B"; }
+        .region-card[data-region="beach"] { background: linear-gradient(145deg,#275a7a,#5fb6c9); }
+        .region-card[data-region="beach"]::after { content: "D"; }
+        .region-card[data-region="school"] { background: linear-gradient(145deg,#71455b,#d36f91); }
+        .region-card[data-region="school"]::after { content: "K"; }
+        .region-card[data-region="space"] { background: linear-gradient(145deg,#27204d,#6955b5); }
+        .region-card[data-region="space"]::after { content: "U"; }
+        .region-card.completed { box-shadow: inset 0 0 0 3px #ffd166, var(--shadow-small); }
+        .region-card small { position: relative; z-index: 1; opacity: .78; font-weight: 800; text-transform: uppercase; }
+        .region-card strong { position: relative; z-index: 1; margin: auto 0 7px; font-size: 25px; }
+        .region-card span { position: relative; z-index: 1; font-size: 12px; opacity: .82; }
+        .adventure-stage { display: none; margin-top: 20px; padding: 30px; }
+        .adventure-stage.active { display: block; animation: pageIn .3s ease; }
+        .adventure-stage-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
+        .mission-dots { display: flex; gap: 7px; }
+        .mission-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--surface-2); }
+        .mission-dot.done { background: var(--green); }
+        .adventure-question { min-height: 72px; margin: 16px 0 24px; font-size: clamp(23px,4vw,34px); }
+        .adventure-options { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+
+        /* Gerçek zamanlı bambu bahçesi */
+        .garden-layout { display: grid; grid-template-columns: .35fr .65fr; gap: 22px; }
+        .garden-info { padding: 29px; }
+        .garden-info h2 { font-size: clamp(35px,5vw,52px); }
+        .garden-info p { margin-top: 12px; color: var(--muted); }
+        .garden-inventory { margin: 22px 0; padding: 18px; border-radius: 16px; background: var(--green-soft); }
+        .garden-inventory small, .garden-inventory strong { display: block; }
+        .garden-inventory strong { margin-top: 4px; color: var(--green); font-size: 29px; }
+        .garden-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; padding: 22px; }
+        .garden-plot { position: relative; min-height: 250px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; overflow: hidden; padding: 15px; border: 1px solid var(--border); border-radius: 19px; background: radial-gradient(circle at 50% 100%,rgba(73,165,139,.20),transparent 62%),var(--surface-2); }
+        .garden-plot::before { content: ""; position: absolute; right: 18px; bottom: 55px; left: 18px; height: 42px; border-radius: 50%; background: #473329; box-shadow: inset 0 9px rgba(0,0,0,.2); }
+        .bamboo-plant { position: absolute; z-index: 2; bottom: 76px; left: 50%; width: 28px; height: calc(15px + 120px * var(--growth,0)); border: 4px solid #1e5847; border-radius: 9px 9px 3px 3px; background: repeating-linear-gradient(#6fcb9f 0 25px,#286f59 26px 31px); transform: translateX(-50%); transition: height .45s ease; }
+        .bamboo-plant::before, .bamboo-plant::after { content: ""; position: absolute; width: calc(35px * var(--growth,0)); height: 22px; border-radius: 100% 0 100% 0; background: #77c9ad; }
+        .bamboo-plant::before { top: 28%; right: 18px; transform: rotate(18deg); }
+        .bamboo-plant::after { top: 52%; left: 18px; transform: scaleX(-1) rotate(18deg); }
+        .plot-status { position: relative; z-index: 3; width: 100%; margin-top: auto; padding: 9px; border-radius: 10px; color: var(--muted); background: color-mix(in srgb,var(--surface) 88%,transparent); font-size: 10px; text-align: center; }
+        .plot-action { position: relative; z-index: 4; width: 100%; min-height: 43px; margin-top: 7px; border-radius: 11px; color: white; background: var(--purple); font-size: 11px; font-weight: 850; }
+        .plot-action.harvest { color: #173f33; background: #8fe0c3; }
+
+        /* Ruh hâli köşesi */
+        .mood-layout { display: grid; grid-template-columns: .68fr 1.32fr; gap: 22px; }
+        .mood-picker, .mood-result { padding: 30px; }
+        .mood-picker h2, .mood-result h2 { font-size: clamp(32px,5vw,48px); }
+        .mood-buttons { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 22px; }
+        .mood-button { min-height: 78px; padding: 14px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-2); font-weight: 850; }
+        .mood-button:last-child { grid-column: 1 / -1; }
+        .mood-button.selected { color: white; border-color: var(--purple); background: linear-gradient(135deg,var(--purple),var(--pink)); }
+        .mood-result { min-height: 420px; background: radial-gradient(circle at 100% 0,rgba(220,111,161,.18),transparent 42%),var(--surface); }
+        .mood-result-copy { margin: 16px 0 22px; color: var(--muted); font-size: 16px; }
+        .mood-recommendation { padding: 20px; border-radius: 17px; background: var(--purple-soft); }
+        .mood-recommendation strong { display: block; margin: 5px 0; font-size: 22px; }
+        .mood-history { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+        .mood-chip { padding: 7px 10px; border: 1px solid var(--border); border-radius: 99px; color: var(--muted); background: var(--surface-2); font-size: 10px; }
+
+        /* Dört zorluklu gelişim yarışması */
+        .challenge-layout { display: grid; grid-template-columns: .38fr .62fr; gap: 22px; }
+        .challenge-sidebar, .challenge-card { padding: 30px; }
+        .challenge-sidebar h2 { font-size: clamp(34px,5vw,50px); }
+        .difficulty-list { display: grid; gap: 9px; margin-top: 22px; }
+        .difficulty-button { min-height: 55px; padding: 11px 14px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface-2); text-align: left; font-weight: 850; }
+        .difficulty-button.selected { color: white; border-color: var(--purple); background: var(--purple); }
+        .challenge-top { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; }
+        .challenge-question { min-height: 105px; margin: 22px 0; font-size: clamp(23px,4vw,33px); }
+        .challenge-options { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+        .lifelines { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 13px; }
+        .lifeline { min-height: 47px; padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); font-size: 11px; font-weight: 850; }
+        .lifeline:disabled { opacity: .35; }
+        .challenge-start { margin-top: 19px; width: 100%; }
+        .high-score-list { margin-top: 18px; display: grid; gap: 6px; }
+        .high-score-row { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 9px; color: var(--muted); background: var(--surface-2); font-size: 11px; }
+
+        /* Petito doktoru */
+        .doctor-layout { display: grid; grid-template-columns: .42fr .58fr; gap: 22px; }
+        .doctor-info, .doctor-case { padding: 31px; }
+        .doctor-info h2 { font-size: clamp(35px,5vw,52px); }
+        .doctor-avatar { position: relative; width: 180px; height: 180px; margin: 25px auto; border: 9px solid var(--surface-2); border-radius: 50%; background: radial-gradient(circle at 50% 35%,#fff 0 32%,#24222f 33% 48%,#fff 49% 68%,#a98df2 69%); box-shadow: var(--shadow-small); }
+        .doctor-avatar::after { content: "+"; position: absolute; right: -8px; bottom: 2px; width: 54px; height: 54px; display: grid; place-items: center; border: 6px solid var(--surface); border-radius: 50%; color: white; background: var(--red); font-size: 30px; font-weight: 950; }
+        .symptom-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 13px 0 21px; }
+        .symptom-tag { padding: 8px 10px; border-radius: 99px; color: var(--orange); background: var(--orange-soft); font-size: 11px; font-weight: 800; }
+        .doctor-case h3 { min-height: 90px; margin: 16px 0 22px; font-size: clamp(23px,4vw,32px); }
+        .doctor-options { display: grid; gap: 10px; }
+
+        /* Eylül–Berkay testi */
+        .couple-shell { max-width: 920px; margin: auto; }
+        .couple-card { padding: 38px; overflow: hidden; background: radial-gradient(circle at 100% 0,rgba(220,111,161,.22),transparent 38%),var(--surface); }
+        .couple-card h2 { font-size: clamp(38px,6vw,58px); }
+        .couple-progress { margin: 22px 0; }
+        .couple-question { min-height: 86px; margin-bottom: 23px; font-size: clamp(24px,4vw,34px); }
+        .couple-options { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+        .couple-option { min-height: 68px; padding: 14px; border: 2px solid var(--border); border-radius: 15px; background: var(--surface-2); font-weight: 800; }
+        .couple-option:hover { border-color: var(--pink); background: var(--pink-soft); }
+        .couple-result { padding: 30px; border: 1px solid rgba(220,111,161,.25); border-radius: 22px; background: linear-gradient(135deg,var(--pink-soft),var(--purple-soft)); text-align: center; }
+        .couple-result strong { display: block; margin: 9px 0; color: var(--pink); font-size: clamp(35px,7vw,65px); }
+        .couple-result p { max-width: 620px; margin: 0 auto 20px; color: var(--muted); }
+        .couple-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+
         /* =========================================================
            10) BİLDİRİM, MODAL, KONFETİ
         ========================================================= */
@@ -559,7 +665,8 @@
         @media (max-width: 1050px) {
             .header-inner { flex-wrap: wrap; justify-content: space-between; padding: 11px 0; }
             .nav { order: 3; width: 100%; overflow-x: auto; justify-content: flex-start; padding-bottom: 3px; }
-            .hero, .game-layout, .wheel-layout, .pet-layout, .popit-layout, .house-layout, .pet-game-shell, .nail-layout, .milestone-layout, .photo-layout { grid-template-columns: 1fr; }
+            .hero, .game-layout, .wheel-layout, .pet-layout, .popit-layout, .house-layout, .pet-game-shell, .nail-layout, .milestone-layout, .photo-layout, .garden-layout, .mood-layout, .challenge-layout, .doctor-layout { grid-template-columns: 1fr; }
+            .adventure-map { grid-template-columns: repeat(2,1fr); }
             .stats, .games-grid { grid-template-columns: repeat(2,1fr); }
         }
         @media (max-width: 700px) {
@@ -590,10 +697,10 @@
             .mobile-nav button { min-width: 0; min-height: 54px; display: grid; place-items: center; gap: 2px; padding: 5px 2px; border-radius: 16px; color: var(--muted); background: transparent; font-size: 9px; font-weight: 850; }
             .mobile-nav button::before { display: block; color: currentColor; font-size: 17px; font-weight: 950; line-height: 1; }
             .mobile-nav button:nth-child(1)::before { content: "⌂"; }
-            .mobile-nav button:nth-child(2)::before { content: "◆"; }
+            .mobile-nav button:nth-child(2)::before { content: "Q"; }
             .mobile-nav button:nth-child(3)::before { content: "P"; }
-            .mobile-nav button:nth-child(4)::before { content: "▣"; }
-            .mobile-nav button:nth-child(5)::before { content: "N"; }
+            .mobile-nav button:nth-child(4)::before { content: "M"; }
+            .mobile-nav button:nth-child(5)::before { content: "R"; }
             .mobile-nav button.active { color: white; background: linear-gradient(135deg,var(--purple),var(--purple-dark)); }
 
             .hero { min-height: auto; padding: 27px 20px; gap: 25px; border-radius: 26px; }
@@ -638,6 +745,16 @@
             .milestone-card h3 { min-height: 0; }
             .photo-actions { grid-template-columns: 1fr; }
             .photo-actions button:last-child { grid-column: auto; }
+            .adventure-map { grid-template-columns: 1fr; }
+            .region-card { min-height: 190px; }
+            .adventure-stage, .garden-info, .mood-picker, .mood-result, .challenge-sidebar, .challenge-card, .doctor-info, .doctor-case, .couple-card { padding: 22px; }
+            .adventure-options, .challenge-options, .couple-options { grid-template-columns: 1fr; }
+            .garden-grid { grid-template-columns: repeat(2,1fr); padding: 12px; }
+            .garden-plot { min-height: 230px; }
+            .challenge-top { grid-template-columns: repeat(3,1fr); }
+            .lifelines { grid-template-columns: 1fr; }
+            .doctor-case h3, .challenge-question, .couple-question { min-height: 0; }
+            .couple-result-actions { display: grid; }
         }
         @media (max-width: 430px) {
             .memory-grid { grid-template-columns: repeat(2,1fr); }
@@ -646,6 +763,9 @@
             .container { width: calc(100% - 16px); }
             .logo strong { font-size: 13px; }
             .room-pet-slot { left: 31%; }
+            .garden-grid { grid-template-columns: 1fr; }
+            .mood-buttons { grid-template-columns: 1fr; }
+            .mood-button:last-child { grid-column: auto; }
         }
     </style>
 </head>
@@ -667,8 +787,8 @@
                 <button type="button" class="nav-button" data-open="developmentPage">Gelişim</button>
                 <button type="button" class="nav-button" data-open="memoryPage">Komik Hafıza</button>
                 <button type="button" class="nav-button" data-open="petPage">Petito</button>
-                <button type="button" class="nav-button" data-open="housePage">Petito'nun Evi</button>
-                <button type="button" class="nav-button" data-open="petGamesPage">Petito Oyunları</button>
+                <button type="button" class="nav-button" data-open="adventurePage">Macera</button>
+                <button type="button" class="nav-button" data-open="challengePage">Bilgi Yarışması</button>
             </nav>
 
             <div class="header-actions">
@@ -713,7 +833,7 @@
 
             <div class="section-head">
                 <div><span class="eyebrow">Oyun merkezi</span><h2>Bugün hangisini oynayalım?</h2></div>
-                <p>On altı oyun, Petito ve bitmeyen bir atölye.</p>
+                <p>Yirmi iki oyun, Petito ve bitmeyen bir atölye.</p>
             </div>
 
             <section class="games-grid">
@@ -733,6 +853,12 @@
                 <article class="game-card"><span class="game-code">TIRNAK</span><h3>Tırnak Tasarım Atölyesi</h3><p>Şekil, renk ve desen seç; tasarımını iPhone'una kaydet.</p><button class="primary" data-open="nailPage">Tırnak tasarla</button></article>
                 <article class="game-card"><span class="game-code">BEBEK</span><h3>Gelişim Sıralaması</h3><p>Bebeklerin gelişim basamaklarını doğru yaş dönemlerine yerleştir.</p><button class="primary" data-open="milestonePage">Sıralamayı aç</button></article>
                 <article class="game-card"><span class="game-code">FOTO</span><h3>Petito Fotoğraf Kabini</h3><p>Arka plan ve poz seç; Petito'nun fotoğrafını cihazına kaydet.</p><button class="primary" data-open="photoPage">Kabine gir</button></article>
+                <article class="game-card"><span class="game-code">MACERA</span><h3>Petito Macera Haritası</h3><p>Orman, sahil, okul ve uzay görevlerini tamamlayıp damgaları topla.</p><button class="primary" data-open="adventurePage">Haritayı aç</button></article>
+                <article class="game-card"><span class="game-code">BAHÇE</span><h3>Bambu Bahçesi</h3><p>Bambu ek, sula, gerçek zamanda büyüt ve hasadı Petito'ya ver.</p><button class="primary" data-open="gardenPage">Bahçeye git</button></article>
+                <article class="game-card"><span class="game-code">RUH HALİ</span><h3>Bugün Nasılsın?</h3><p>Ruh hâlini seç; Petito ve Berkay sana uygun bir şey önersin.</p><button class="primary" data-open="moodPage">Ruh hâlini seç</button></article>
+                <article class="game-card"><span class="game-code">YARIŞMA</span><h3>Gelişim Arenası</h3><p>Kolaydan üçüncü sınıf ölüm moduna kadar yarış, jokerleri kullan.</p><button class="primary" data-open="challengePage">Arenaya gir</button></article>
+                <article class="game-card"><span class="game-code">DOKTOR</span><h3>Petito Doktoru</h3><p>Belirtileri incele, doğru bakımı seç ve Petito'yu iyileştir.</p><button class="primary" data-open="doctorPage">Muayeneyi aç</button></article>
+                <article class="game-card"><span class="game-code">BERKAY</span><h3>Eylül–Berkay Testi</h3><p>Komik çift sorularını cevapla ve size özel sonuç kartını çıkar.</p><button class="primary" data-open="couplePage">Testi çöz</button></article>
             </section>
 
             <article class="berkay-card">
@@ -866,6 +992,9 @@
                     <div class="photo-actions" style="width:min(390px,100%)">
                         <button type="button" class="secondary" data-open="housePage">Evini düzenle</button>
                         <button type="button" class="secondary" data-open="petGamesPage">Mini oyun oyna</button>
+                        <button type="button" class="secondary" data-open="adventurePage">Maceraya çık</button>
+                        <button type="button" class="secondary" data-open="gardenPage">Bambu bahçesi</button>
+                        <button type="button" class="secondary" data-open="doctorPage">Doktora götür</button>
                         <button type="button" class="primary" data-open="photoPage">Fotoğrafını çek</button>
                     </div>
                 </section>
@@ -1047,15 +1176,190 @@
                 </aside>
             </div>
         </section>
+
+        <!-- =====================================================
+             PETITO MACERA HARİTASI
+        ====================================================== -->
+        <section class="page" id="adventurePage">
+            <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
+            <div class="feature-page-head">
+                <span class="eyebrow">Dört bölge • On iki görev</span>
+                <h2>Petito Macera Haritası</h2>
+                <p>Bir bölge seç, üç görevi tamamla ve Petito'nun pasaportuna bölge damgasını ekle.</p>
+            </div>
+            <div class="adventure-summary">
+                <div class="meta-box panel"><small>Toplanan damga</small><strong id="adventureStampCount">0 / 4</strong></div>
+                <div class="meta-box panel"><small>Son bölge</small><strong id="adventureLastRegion">Henüz yok</strong></div>
+                <button type="button" class="secondary" id="resetAdventure">Haritayı yeniden başlat</button>
+            </div>
+            <div class="adventure-map" id="adventureMap">
+                <button type="button" class="region-card" data-region="forest"><small>Bölge 01</small><strong>Bambu Ormanı</strong><span>İzleri takip et, doğayı koru ve gizli bambuyu bul.</span></button>
+                <button type="button" class="region-card" data-region="beach"><small>Bölge 02</small><strong>Petito Sahili</strong><span>Deniz görevlerini çöz ve kayıp kum kalesini tamamla.</span></button>
+                <button type="button" class="region-card" data-region="school"><small>Bölge 03</small><strong>Minik Okul</strong><span>Çocuk gelişimi görevleriyle sınıfın yıldızı ol.</span></button>
+                <button type="button" class="region-card" data-region="space"><small>Bölge 04</small><strong>Panda Uzayı</strong><span>Gezegenleri sırala ve Petito'yu eve geri getir.</span></button>
+            </div>
+            <article class="adventure-stage panel" id="adventureStage">
+                <div class="adventure-stage-head">
+                    <div><span class="eyebrow" id="adventureRegionLabel">Bölge</span><h2 id="adventureRegionTitle">Görev</h2></div>
+                    <div class="mission-dots" id="adventureDots"></div>
+                </div>
+                <span class="question-label" id="adventureMissionLabel">Görev 1 / 3</span>
+                <h3 class="adventure-question" id="adventureQuestion"></h3>
+                <div class="adventure-options" id="adventureOptions"></div>
+                <div class="feedback" id="adventureFeedback"></div>
+                <button type="button" class="primary next-button hidden" id="adventureNext">Sonraki görev</button>
+            </article>
+        </section>
+
+        <!-- =====================================================
+             BAMBU BAHÇESİ
+        ====================================================== -->
+        <section class="page" id="gardenPage">
+            <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
+            <div class="garden-layout">
+                <aside class="garden-info panel">
+                    <span class="eyebrow">Gerçek zamanlı Petito bahçesi</span>
+                    <h2>Bambu Bahçesi</h2>
+                    <p>Boş saksıya bambu ek. Suladıkça daha hızlı büyür; olgunlaşınca hasat edip Petito'ya verebilirsin.</p>
+                    <div class="garden-inventory"><small>Hasat deposu</small><strong id="bambooInventory">0 bambu</strong></div>
+                    <button type="button" class="primary" id="plantAllBamboo" style="width:100%">Boş saksıların hepsine ek</button>
+                    <button type="button" class="secondary" id="feedGardenBamboo" style="width:100%;margin-top:9px">Petito'ya bir bambu ver</button>
+                    <p style="font-size:11px">Bir bambu yaklaşık iki dakikada büyür. Her sulama otuz saniye hız kazandırır.</p>
+                </aside>
+                <section class="garden-grid panel" id="gardenGrid"></section>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             RUH HÂLİ KÖŞESİ
+        ====================================================== -->
+        <section class="page" id="moodPage">
+            <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
+            <div class="mood-layout">
+                <aside class="mood-picker panel">
+                    <span class="eyebrow">Petito seni dinliyor</span>
+                    <h2>Bugün nasılsın?</h2>
+                    <div class="mood-buttons">
+                        <button type="button" class="mood-button" data-mood="happy">Mutluyum</button>
+                        <button type="button" class="mood-button" data-mood="bored">Sıkıldım</button>
+                        <button type="button" class="mood-button" data-mood="sad">Biraz üzgünüm</button>
+                        <button type="button" class="mood-button" data-mood="angry">Sinirliyim</button>
+                        <button type="button" class="mood-button" data-mood="tired">Çok yorgunum</button>
+                    </div>
+                    <div class="mood-history" id="moodHistory"></div>
+                </aside>
+                <article class="mood-result panel" id="moodResult">
+                    <span class="eyebrow">Eylül'e özel öneri</span>
+                    <h2 id="moodResultTitle">Petito seni bekliyor.</h2>
+                    <p class="mood-result-copy" id="moodResultCopy">Nasıl hissettiğini seç; sana uygun bir oyun ve Berkay mesajı gelsin.</p>
+                    <div class="mood-recommendation">
+                        <small>Şimdi iyi gelebilecek şey</small>
+                        <strong id="moodRecommendation">Bir ruh hâli seç</strong>
+                        <span id="moodBerkayMessage">Berkay her hâlinle seni çok seviyor.</span>
+                    </div>
+                    <button type="button" class="primary" id="moodActionButton" style="margin-top:18px" disabled>Öneriyi aç</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             GELİŞİM ARENASI
+        ====================================================== -->
+        <section class="page" id="challengePage">
+            <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
+            <div class="challenge-layout">
+                <aside class="challenge-sidebar panel">
+                    <span class="eyebrow">Dört zorluk seviyesi</span>
+                    <h2>Gelişim Arenası</h2>
+                    <div class="difficulty-list" id="difficultyList">
+                        <button type="button" class="difficulty-button selected" data-difficulty="easy">Kolay • 20 saniye</button>
+                        <button type="button" class="difficulty-button" data-difficulty="medium">Orta • 16 saniye</button>
+                        <button type="button" class="difficulty-button" data-difficulty="hard">Zor • 12 saniye</button>
+                        <button type="button" class="difficulty-button" data-difficulty="death">3. Sınıf Ölüm Modu • 9 saniye</button>
+                    </div>
+                    <div class="high-score-list" id="challengeHighScores"></div>
+                    <button type="button" class="primary challenge-start" id="startChallenge">Seçili seviyeyi başlat</button>
+                </aside>
+                <article class="challenge-card panel">
+                    <div class="challenge-top">
+                        <div class="meta-box"><small>Soru</small><strong id="challengeCounter">0 / 10</strong></div>
+                        <div class="meta-box"><small>Süre</small><strong id="challengeTimer">—</strong></div>
+                        <div class="meta-box"><small>Puan</small><strong id="challengeScore">0</strong></div>
+                    </div>
+                    <span class="question-label" id="challengeLevelLabel">Kolay seviye</span>
+                    <h3 class="challenge-question" id="challengeQuestion">Seviyeni seçip yarışmayı başlat.</h3>
+                    <div class="challenge-options" id="challengeOptions"></div>
+                    <div class="feedback" id="challengeFeedback"></div>
+                    <div class="lifelines">
+                        <button type="button" class="lifeline" id="fiftyLifeline" disabled>50 / 50 Jokeri</button>
+                        <button type="button" class="lifeline" id="skipLifeline" disabled>Soruyu Geç</button>
+                        <button type="button" class="lifeline" id="petitoLifeline" disabled>Petito'ya Sor</button>
+                    </div>
+                    <button type="button" class="primary next-button hidden" id="challengeNext">Sonraki soru</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PETITO DOKTORU
+        ====================================================== -->
+        <section class="page" id="doctorPage">
+            <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
+            <div class="doctor-layout">
+                <aside class="doctor-info panel">
+                    <span class="eyebrow">Petito bakım kliniği</span>
+                    <h2>Petito Doktoru</h2>
+                    <div class="doctor-avatar"></div>
+                    <p style="color:var(--muted)">Belirtileri değerlendir ve Petito için en güvenli bakımı seç. Bu bölüm eğlence amaçlıdır.</p>
+                    <div class="game-meta"><div class="meta-box"><small>Vaka</small><strong id="doctorCounter">1 / 8</strong></div><div class="meta-box"><small>İyileşen</small><strong id="doctorScore">0</strong></div></div>
+                </aside>
+                <article class="doctor-case panel">
+                    <span class="question-label" id="doctorCaseName">Muayene</span>
+                    <div class="symptom-tags" id="doctorSymptoms"></div>
+                    <h3 id="doctorQuestion"></h3>
+                    <div class="doctor-options" id="doctorOptions"></div>
+                    <div class="feedback" id="doctorFeedback"></div>
+                    <button type="button" class="primary next-button hidden" id="doctorNext">Sonraki hasta</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             EYLÜL–BERKAY TESTİ
+        ====================================================== -->
+        <section class="page" id="couplePage">
+            <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
+            <div class="couple-shell">
+                <article class="couple-card panel">
+                    <span class="eyebrow">Tamamen bilim dışı ama çok ciddi test</span>
+                    <h2>Eylül–Berkay Testi</h2>
+                    <div id="coupleQuizArea">
+                        <div class="couple-progress"><div class="progress"><span id="coupleProgressBar"></span></div><small id="coupleCounter">1 / 8</small></div>
+                        <h3 class="couple-question" id="coupleQuestion"></h3>
+                        <div class="couple-options" id="coupleOptions"></div>
+                    </div>
+                    <div class="couple-result hidden" id="coupleResult">
+                        <small>Eylül–Berkay uyum sonucu</small>
+                        <strong id="couplePercent">100%</strong>
+                        <h3 id="coupleResultTitle">Birbirini yiyen çift</h3>
+                        <p id="coupleResultText"></p>
+                        <div class="couple-result-actions">
+                            <button type="button" class="secondary" id="restartCouple">Testi yeniden çöz</button>
+                            <button type="button" class="primary" id="shareCoupleResult">Sonuç kartını kaydet</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
     </main>
 
     <!-- iPhone'da başparmakla kolay kullanım için sabit alt gezinme -->
     <nav class="mobile-nav" aria-label="Mobil hızlı menü">
         <button type="button" class="active" data-open="homePage">Ana</button>
-        <button type="button" data-open="memoryPage">Oyun</button>
+        <button type="button" data-open="challengePage">Yarışma</button>
         <button type="button" data-open="petPage">Petito</button>
-        <button type="button" data-open="housePage">Evi</button>
-        <button type="button" data-open="nailPage">Tırnak</button>
+        <button type="button" data-open="adventurePage">Macera</button>
+        <button type="button" data-open="moodPage">Ruhum</button>
     </nav>
 
     <div class="toast" id="toast" aria-live="polite"></div>
@@ -1096,7 +1400,7 @@
 
         /* ---------- Oyuncu kaydı ---------- */
         const defaultState = {
-            storageVersion: 3,
+            storageVersion: 4,
             xp: 0,
             games: 0,
             correct: 0,
@@ -1124,7 +1428,13 @@
             /* Tırnak atölyesindeki son tasarım. */
             nails: { shape: "oval", color: "#dc6fa1", colorName: "Çilek pembesi", pattern: "plain" },
             /* Fotoğraf kabinindeki son çekim ayarları. */
-            photo: { background: "stars", pose: "normal" }
+            photo: { background: "stars", pose: "normal" },
+            /* Yeni kalıcı bölümler. */
+            adventure: { completed: {}, lastRegion: null },
+            garden: { inventory: 0, plots: [null, null, null, null, null, null] },
+            mood: { last: null, history: [] },
+            challengeHighScores: { easy: 0, medium: 0, hard: 0, death: 0 },
+            coupleBest: 0
         };
 
         function loadState() {
@@ -1134,8 +1444,8 @@
                 const freshState = JSON.parse(JSON.stringify(defaultState));
                 if (!saved) return freshState;
                 /* Eski sürümden gelen kaydı yeni varsayılan gece moduna bir kez taşır. */
-                if (saved && saved.storageVersion !== 3) {
-                    saved.storageVersion = 3;
+                if (saved && saved.storageVersion !== 4) {
+                    saved.storageVersion = 4;
                     saved.dark = true;
                 }
                 const result = {
@@ -1144,7 +1454,25 @@
                     pet: { ...defaultState.pet, ...(saved.pet || {}) },
                     room: { ...defaultState.room, ...(saved.room || {}) },
                     nails: { ...defaultState.nails, ...(saved.nails || {}) },
-                    photo: { ...defaultState.photo, ...(saved.photo || {}) }
+                    photo: { ...defaultState.photo, ...(saved.photo || {}) },
+                    adventure: {
+                        ...defaultState.adventure,
+                        ...(saved.adventure || {}),
+                        completed: { ...(saved.adventure?.completed || {}) }
+                    },
+                    garden: {
+                        ...defaultState.garden,
+                        ...(saved.garden || {}),
+                        plots: Array.isArray(saved.garden?.plots)
+                            ? [...saved.garden.plots.slice(0, 6), ...Array(6).fill(null)].slice(0, 6)
+                            : [...defaultState.garden.plots]
+                    },
+                    mood: {
+                        ...defaultState.mood,
+                        ...(saved.mood || {}),
+                        history: Array.isArray(saved.mood?.history) ? saved.mood.history.slice(0, 7) : []
+                    },
+                    challengeHighScores: { ...defaultState.challengeHighScores, ...(saved.challengeHighScores || {}) }
                 };
                 if (result.dailyDate !== new Date().toDateString()) {
                     result.dailyDate = new Date().toDateString();
@@ -1219,6 +1547,7 @@
 
         /* ---------- Tek sayfa içinde bölüm geçişleri ---------- */
         function openPage(pageId) {
+            if ($("#challengePage").classList.contains("active") && pageId !== "challengePage") pauseChallenge();
             $$(".page").forEach(page => page.classList.toggle("active", page.id === pageId));
             $$(".nav-button").forEach(button => button.classList.toggle("active", button.dataset.open === pageId));
             $$(".mobile-nav button").forEach(button => button.classList.toggle("active", button.dataset.open === pageId));
@@ -1228,6 +1557,10 @@
             }
             if (pageId === "housePage") renderRoom();
             if (pageId === "photoPage") drawPetitoPhoto();
+            if (pageId === "adventurePage") renderAdventureMap();
+            if (pageId === "gardenPage") renderGarden();
+            if (pageId === "moodPage") renderMoodHistory();
+            if (pageId === "challengePage") renderChallengeHighScores();
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
@@ -2749,7 +3082,885 @@
         });
 
         /* =========================================================
-           16) TEK DOSYADA UYGULAMA KURULUM DESTEĞİ
+           16) PETITO MACERA HARİTASI
+        ========================================================= */
+        const adventureRegions = {
+            forest: {
+                title: "Bambu Ormanı",
+                missions: [
+                    { q: "Petito ormanda iki yol buldu. Doğayı korumak için hangisini seçmeli?", o: ["İşaretli yürüyüş yolunu", "Fidanların üzerinden geçen yolu", "Çöplü kısa yolu", "Dere yatağını"], a: 0, note: "İşaretli yollar hem Petito'yu hem bitkileri korur." },
+                    { q: "Petito yerde boş bir şişe gördü. En doğru hareket hangisi?", o: ["Orada bırakmak", "Çalıya saklamak", "Uygun geri dönüşüm kutusuna götürmek", "Dere içine atmak"], a: 2, note: "Atıkları uygun kutuya taşımak ormanı temiz tutar." },
+                    { q: "Gizli bambunun ipucu: Üçgen kayanın sağında, büyük ağacın solunda. Nerede?", o: ["Kayanın solunda", "Kaya ile ağaç arasında", "Ağacın sağında", "Yolun başlangıcında"], a: 1, note: "İki nesnenin arasında kalan konumu doğru buldun." }
+                ]
+            },
+            beach: {
+                title: "Petito Sahili",
+                missions: [
+                    { q: "Güneş çok güçlüyken Petito nerede dinlenmeli?", o: ["Gölgelik alanda", "Kızgın kumun ortasında", "Saatlerce denizde", "Kaygan kayanın üzerinde"], a: 0, note: "Gölge ve dinlenme Petito için güvenli seçimdir." },
+                    { q: "Kum kalesinin tabanı neden geniş yapılır?", o: ["Daha dengeli olması için", "Daha hızlı yıkılması için", "Suyu içine doldurmak için", "Kabukları saklamak için"], a: 0, note: "Geniş taban yapının dengesini artırır." },
+                    { q: "Petito sahilde canlı bir deniz kabuğu buldu. Ne yapmalı?", o: ["Çantasına koymalı", "Yaşam alanında bırakmalı", "Kumun dışına fırlatmalı", "Üzerini boyamalı"], a: 1, note: "Canlıları doğal yaşam alanında bırakmak gerekir." }
+                ]
+            },
+            school: {
+                title: "Minik Okul",
+                missions: [
+                    { q: "Bir çocuk kule yaparken zorlanıyor. En destekleyici yaklaşım hangisi?", o: ["Kuleyi onun yerine yapmak", "Küçük bir ipucu verip denemesine fırsat tanımak", "Oyuncağı kaldırmak", "Başka çocukla kıyaslamak"], a: 1, note: "İpucu verip çocuğa alan açmak öğrenmeyi destekler." },
+                    { q: "İki çocuk aynı oyuncak için tartışıyor. İlk adım ne olmalı?", o: ["İkisini de cezalandırmak", "Duygularını ifade etmelerine yardım etmek", "Oyuncağı çöpe atmak", "Kimin güçlü olduğuna bakmak"], a: 1, note: "Duyguları adlandırmak ve sırayla çözüm üretmek uygundur." },
+                    { q: "Makas ve boncuk etkinliği ağırlıklı olarak hangi alanı destekler?", o: ["İnce motor", "Kaba motor", "Uyku düzeni", "Tat duyusu"], a: 0, note: "El ve parmak kontrolü ince motor gelişimin parçasıdır." }
+                ]
+            },
+            space: {
+                title: "Panda Uzayı",
+                missions: [
+                    { q: "Roketin dizisi mor, pembe, yeşil diye tekrar ediyor. Sonraki renk hangisi?", o: ["Turuncu", "Mor", "Mavi", "Sarı"], a: 1, note: "Tekrarlayan örüntü yeniden morla başlar." },
+                    { q: "Petito'nun oksijen göstergesi azalıyor. Önce ne yapmalı?", o: ["Görevi bırakmadan devam etmek", "Güvenli bölmeye dönmek", "Kaskını çıkarmak", "Daha hızlı koşmak"], a: 1, note: "Öncelik güvenli bölgeye dönmektir." },
+                    { q: "Dünya, Ay ve yıldız kartlarını büyüklüğe göre sıralarken en küçük hangisidir?", o: ["Dünya", "Ay", "Hepsi eşit", "Yıldız"], a: 1, note: "Bu üçlü içinde Ay en küçük gök cismidir." }
+                ]
+            }
+        };
+
+        let adventureRegionKey = null;
+        let adventureMissions = [];
+        let adventureMissionIndex = 0;
+        let adventureCorrect = 0;
+        let adventureLocked = false;
+
+        function renderAdventureMap() {
+            const completed = state.adventure.completed || {};
+            $$("[data-region]").forEach(button => button.classList.toggle("completed", Boolean(completed[button.dataset.region])));
+            $("#adventureStampCount").textContent = Object.keys(completed).filter(key => completed[key]).length + " / 4";
+            $("#adventureLastRegion").textContent = state.adventure.lastRegion ? adventureRegions[state.adventure.lastRegion].title : "Henüz yok";
+        }
+
+        function startAdventure(regionKey) {
+            adventureRegionKey = regionKey;
+            adventureMissions = shuffle(adventureRegions[regionKey].missions);
+            adventureMissionIndex = 0;
+            adventureCorrect = 0;
+            /* Önceki turun bitiş işaretinin yeni maceraya taşınmasını önler. */
+            delete $("#adventureNext").dataset.finished;
+            $("#adventureStage").classList.add("active");
+            renderAdventureMission();
+            setTimeout(() => $("#adventureStage").scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+        }
+
+        function renderAdventureMission() {
+            adventureLocked = false;
+            const region = adventureRegions[adventureRegionKey];
+            const mission = adventureMissions[adventureMissionIndex];
+            $("#adventureRegionLabel").textContent = "Petito pasaportu";
+            $("#adventureRegionTitle").textContent = region.title;
+            $("#adventureMissionLabel").textContent = "Görev " + (adventureMissionIndex + 1) + " / " + adventureMissions.length;
+            $("#adventureQuestion").textContent = mission.q;
+            $("#adventureFeedback").className = "feedback";
+            $("#adventureFeedback").textContent = "";
+            $("#adventureNext").classList.add("hidden");
+            $("#adventureNext").textContent = adventureMissionIndex === adventureMissions.length - 1 ? "Bölgeyi tamamla" : "Sonraki görev";
+
+            const dots = $("#adventureDots");
+            dots.innerHTML = "";
+            adventureMissions.forEach((_, index) => {
+                const dot = document.createElement("span");
+                dot.className = "mission-dot" + (index < adventureMissionIndex ? " done" : "");
+                dots.appendChild(dot);
+            });
+
+            const options = $("#adventureOptions");
+            options.innerHTML = "";
+            mission.o.forEach((text, index) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "option";
+                button.textContent = text;
+                button.addEventListener("click", () => answerAdventure(button, index));
+                options.appendChild(button);
+            });
+        }
+
+        function answerAdventure(button, answerIndex) {
+            if (adventureLocked) return;
+            adventureLocked = true;
+            const mission = adventureMissions[adventureMissionIndex];
+            const correct = answerIndex === mission.a;
+            if (correct) adventureCorrect += 1;
+            $$(".adventure-options .option").forEach((item, index) => {
+                item.disabled = true;
+                if (index === mission.a) item.classList.add("correct");
+            });
+            if (!correct) button.classList.add("wrong");
+            $("#adventureFeedback").className = "feedback show " + (correct ? "success" : "error");
+            $("#adventureFeedback").textContent = (correct ? "Görev tamamlandı. " : "Doğru yolu Petito gösterdi. ") + mission.note;
+            $("#adventureNext").classList.remove("hidden");
+            playPetSound(correct ? "happy" : "sad");
+        }
+
+        function finishAdventureRegion() {
+            const passed = adventureCorrect >= 2;
+            const firstCompletion = !state.adventure.completed[adventureRegionKey];
+            if (passed) {
+                state.adventure.completed[adventureRegionKey] = true;
+                state.adventure.lastRegion = adventureRegionKey;
+                state.pet.happiness = clamp(state.pet.happiness + 12);
+                rewardGame(firstCompletion ? 28 : 10, 0, adventureCorrect, adventureRegions[adventureRegionKey].title + " tamamlandı");
+                confetti();
+            }
+            $("#adventureQuestion").textContent = passed
+                ? adventureRegions[adventureRegionKey].title + " damgası pasaporta eklendi."
+                : "Damga için üç görevden en az ikisini doğru tamamlamalısın.";
+            $("#adventureOptions").innerHTML = "";
+            $("#adventureFeedback").className = "feedback show " + (passed ? "success" : "error");
+            $("#adventureFeedback").textContent = adventureCorrect + " / 3 görev doğru tamamlandı.";
+            $("#adventureNext").textContent = passed ? "Haritaya dön" : "Bölgeyi tekrar dene";
+            $("#adventureNext").classList.remove("hidden");
+            $("#adventureNext").dataset.finished = "true";
+            renderAdventureMap();
+            renderPet();
+            saveState();
+        }
+
+        $$("[data-region]").forEach(button => button.addEventListener("click", () => startAdventure(button.dataset.region)));
+        $("#adventureNext").addEventListener("click", () => {
+            if ($("#adventureNext").dataset.finished === "true") {
+                delete $("#adventureNext").dataset.finished;
+                if (adventureCorrect < 2) return startAdventure(adventureRegionKey);
+                $("#adventureStage").classList.remove("active");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                return;
+            }
+            adventureMissionIndex += 1;
+            if (adventureMissionIndex >= adventureMissions.length) finishAdventureRegion();
+            else renderAdventureMission();
+        });
+        $("#resetAdventure").addEventListener("click", () => {
+            state.adventure.completed = {};
+            state.adventure.lastRegion = null;
+            $("#adventureStage").classList.remove("active");
+            renderAdventureMap();
+            saveState();
+            showToast("Petito'nun macera haritası yeniden başlatıldı");
+        });
+
+        /* =========================================================
+           17) BAMBU BAHÇESİ
+        ========================================================= */
+        const bambooGrowDuration = 120000;
+        const bambooWaterBonus = 30000;
+
+        function getBambooProgress(plot) {
+            if (!plot) return 0;
+            const boostedTime = Date.now() - plot.plantedAt + (plot.waterings || 0) * bambooWaterBonus;
+            return clamp(boostedTime / bambooGrowDuration, 0, 1);
+        }
+
+        function bambooTimeText(progress) {
+            if (progress >= 1) return "Hasada hazır";
+            const seconds = Math.max(0, Math.ceil((1 - progress) * bambooGrowDuration / 1000));
+            return seconds + " saniye kaldı";
+        }
+
+        function plantBamboo(index) {
+            if (state.garden.plots[index]) return;
+            state.garden.plots[index] = { plantedAt: Date.now(), waterings: 0 };
+            saveState();
+            renderGarden();
+            playPopSound();
+        }
+
+        function waterBamboo(index) {
+            const plot = state.garden.plots[index];
+            if (!plot || getBambooProgress(plot) >= 1) return;
+            plot.waterings = Math.min(3, (plot.waterings || 0) + 1);
+            saveState();
+            renderGarden();
+            showToast(plot.waterings >= 3 ? "Bu bambu yeterince sulandı" : "Bambu sulandı, daha hızlı büyüyor");
+            playPopSound();
+        }
+
+        function harvestBamboo(index) {
+            const plot = state.garden.plots[index];
+            if (!plot || getBambooProgress(plot) < 1) return;
+            state.garden.plots[index] = null;
+            state.garden.inventory += 1;
+            state.xp += 3;
+            updateDashboard();
+            renderGarden();
+            playPetSound("happy");
+            showToast("Bir bambu hasat edildi: +3 XP");
+        }
+
+        function renderGarden() {
+            const grid = $("#gardenGrid");
+            if (!grid) return;
+            $("#bambooInventory").textContent = state.garden.inventory + " bambu";
+            $("#feedGardenBamboo").disabled = state.garden.inventory <= 0;
+            grid.innerHTML = "";
+            state.garden.plots.forEach((plot, index) => {
+                const progress = getBambooProgress(plot);
+                const card = document.createElement("article");
+                card.className = "garden-plot";
+                if (plot) {
+                    const plant = document.createElement("div");
+                    plant.className = "bamboo-plant";
+                    plant.style.setProperty("--growth", Math.max(.08, progress));
+                    card.appendChild(plant);
+                }
+                const status = document.createElement("div");
+                status.className = "plot-status";
+                status.textContent = plot ? bambooTimeText(progress) + " • " + (plot.waterings || 0) + "/3 sulama" : "Boş saksı";
+                const action = document.createElement("button");
+                action.type = "button";
+                action.className = "plot-action" + (progress >= 1 ? " harvest" : "");
+                if (!plot) {
+                    action.textContent = "Bambu ek";
+                    action.addEventListener("click", () => plantBamboo(index));
+                } else if (progress >= 1) {
+                    action.textContent = "Hasat et";
+                    action.addEventListener("click", () => harvestBamboo(index));
+                } else {
+                    action.textContent = (plot.waterings || 0) >= 3 ? "Büyüyor" : "Sula";
+                    action.disabled = (plot.waterings || 0) >= 3;
+                    action.addEventListener("click", () => waterBamboo(index));
+                }
+                card.appendChild(status);
+                card.appendChild(action);
+                grid.appendChild(card);
+            });
+        }
+
+        $("#plantAllBamboo").addEventListener("click", () => {
+            let planted = 0;
+            state.garden.plots = state.garden.plots.map(plot => {
+                if (plot) return plot;
+                planted += 1;
+                return { plantedAt: Date.now(), waterings: 0 };
+            });
+            saveState();
+            renderGarden();
+            showToast(planted ? planted + " saksıya bambu ekildi" : "Bütün saksılar zaten dolu");
+        });
+        $("#feedGardenBamboo").addEventListener("click", () => {
+            if (state.garden.inventory <= 0) return showToast("Önce olgun bir bambu hasat et");
+            state.garden.inventory -= 1;
+            state.pet.fullness = clamp(state.pet.fullness + 25);
+            state.pet.happiness = clamp(state.pet.happiness + 8);
+            renderGarden();
+            petReaction("Petito bahçeden gelen taze bambuyu çıtır çıtır yedi.");
+        });
+        setInterval(() => {
+            if ($("#gardenPage").classList.contains("active")) renderGarden();
+        }, 1000);
+
+        /* =========================================================
+           18) RUH HÂLİ KÖŞESİ
+        ========================================================= */
+        const moodOptions = {
+            happy: { name: "Mutlu", title: "Bu enerjiyi kutlayalım.", copy: "Petito da seninle sevindi. Eğlenceli ve hareketli bir şey tam zamanı.", recommendation: "Petito ile maceraya çık", target: "adventurePage", berkay: "Berkay seni böyle mutlu görünce daha da çok yiyor." },
+            bored: { name: "Sıkılmış", title: "Sıkıntıyı hemen dağıtıyoruz.", copy: "Kısa ve hızlı bir oyun zihnini başka yere taşıyabilir.", recommendation: "Bambu Yakala oyna", target: "petGamesPage", berkay: "Berkay seni öpüyor ve can sıkıntını çalıyor." },
+            sad: { name: "Üzgün", title: "Biraz yavaşlayabiliriz.", copy: "Önce Petito'ya sarıl; sonra hiçbir şeyi yetiştirmek zorunda olmadığını hatırla.", recommendation: "Petito'ya sarıl", target: "petPage", berkay: "Berkay sana sessizce sarılıyor ve yanında kalıyor." },
+            angry: { name: "Sinirli", title: "Önce gerginliği boşaltalım.", copy: "Hızlı dokunma oyunu ve pop sesleri öfkenin şiddetini azaltmaya yardımcı olabilir.", recommendation: "Sesli Pop-it aç", target: "popitPage", berkay: "Berkay şu an haklı olsan da olmasan da seni öpüyor." },
+            tired: { name: "Yorgun", title: "Bugün düşük enerji modu.", copy: "Kendini zorlamadan sakin bir etkinlik seç. Petito da seninle dinlensin.", recommendation: "Petito'yu uyut", target: "petPage", berkay: "Berkay üstünü örtüyor, Petito da başucunda bekliyor." }
+        };
+        let moodTargetPage = null;
+
+        function renderMoodHistory() {
+            const history = $("#moodHistory");
+            history.innerHTML = "";
+            if (!state.mood.history.length) {
+                history.innerHTML = '<span class="mood-chip">Henüz ruh hâli kaydı yok</span>';
+            } else {
+                state.mood.history.forEach(entry => {
+                    const chip = document.createElement("span");
+                    chip.className = "mood-chip";
+                    chip.textContent = moodOptions[entry.mood].name + " • " + new Date(entry.at).toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit" });
+                    history.appendChild(chip);
+                });
+            }
+            $$("[data-mood]").forEach(button => button.classList.toggle("selected", button.dataset.mood === state.mood.last));
+            if (state.mood.last) showMoodResult(state.mood.last, false);
+        }
+
+        function showMoodResult(moodKey, record = true) {
+            const mood = moodOptions[moodKey];
+            moodTargetPage = mood.target;
+            $("#moodResultTitle").textContent = mood.title;
+            $("#moodResultCopy").textContent = mood.copy;
+            $("#moodRecommendation").textContent = mood.recommendation;
+            $("#moodBerkayMessage").textContent = mood.berkay;
+            $("#moodActionButton").disabled = false;
+            $("#moodActionButton").textContent = mood.recommendation;
+            $$("[data-mood]").forEach(button => button.classList.toggle("selected", button.dataset.mood === moodKey));
+            if (record) {
+                state.mood.last = moodKey;
+                state.mood.history.unshift({ mood: moodKey, at: Date.now() });
+                state.mood.history = state.mood.history.slice(0, 7);
+                state.pet.happiness = clamp(state.pet.happiness + (moodKey === "happy" ? 8 : 4));
+                saveState();
+                renderMoodHistory();
+                renderPet();
+                playPetSound(moodKey === "sad" || moodKey === "angry" ? "sad" : "happy");
+            }
+        }
+
+        $$("[data-mood]").forEach(button => button.addEventListener("click", () => showMoodResult(button.dataset.mood, true)));
+        $("#moodActionButton").addEventListener("click", () => {
+            if (moodTargetPage) openPage(moodTargetPage);
+        });
+
+        /* =========================================================
+           22) GELİŞİM ARENASI
+           Dört ayrı zorlukta geniş bir soru havuzu bulunur. Her turda
+           havuzdan rastgele 10 soru seçilir; üç joker yalnızca birer kez
+           kullanılabilir. Sayfadan çıkılırsa çalışan sayaç durdurulur.
+        ========================================================= */
+        const challengeConfig = {
+            easy: { label: "Kolay", seconds: 20, points: 10, bonus: 4 },
+            medium: { label: "Orta", seconds: 16, points: 15, bonus: 7 },
+            hard: { label: "Zor", seconds: 12, points: 20, bonus: 10 },
+            death: { label: "3. Sınıf Ölüm Modu", seconds: 9, points: 30, bonus: 15 }
+        };
+
+        const challengeQuestions = {
+            easy: [
+                { q: "Tek ayak üzerinde durma en çok hangi gelişim alanıyla ilişkilidir?", choices: ["Kaba motor", "Dil", "Ahlak", "Öz bakım"], a: 0, note: "Denge ve büyük kasların kullanımı kaba motor gelişimdedir." },
+                { q: "Çocuğun boncuk dizmesi ağırlıklı olarak hangi beceriyi destekler?", choices: ["İnce motor", "Kaba motor", "İşitsel bellek", "Sosyal uyum"], a: 0, note: "Boncuk dizmek küçük kas kontrolü ve el-göz koordinasyonu gerektirir." },
+                { q: "Sırasını bekleyen bir çocuk en çok hangi becerisini kullanır?", choices: ["Sosyal-duygusal", "Kaba motor", "Görsel algı", "Fonolojik farkındalık"], a: 0, note: "Sıra beklemek öz düzenleme ve sosyal kurallarla ilişkilidir." },
+                { q: "Hikâyedeki olayları sırayla anlatma hangi alanı özellikle destekler?", choices: ["Dil gelişimi", "Kaba motor", "Öz bakım", "Duyu bütünleme"], a: 0, note: "Olayları sözel olarak sıralamak anlatım dilini destekler." },
+                { q: "Bir çocuğu gözlemlerken en uygun kayıt hangisidir?", choices: ["Görülen davranışı tarafsız yazmak", "Kişiliği hakkında hüküm vermek", "Başka çocukla kıyaslamak", "Tahmini gerçekmiş gibi yazmak"], a: 0, note: "Gözlem kaydı somut, tarafsız ve gözlenebilir davranışa dayanır." },
+                { q: "Oyun sırasında çocuğa seçim sunmak neyi destekler?", choices: ["Özerklik ve karar verme", "Ezber", "Pasif kalma", "Yalnızca hız"], a: 0, note: "Yaşa uygun seçenekler çocuğun karar verme ve sorumluluk duygusunu destekler." },
+                { q: "Çocuğun yaptığı resmi kendi sözleriyle anlatmasına fırsat vermek en çok neyi destekler?", choices: ["İfade edici dili", "Refleksleri", "Boy uzamasını", "Diş gelişimini"], a: 0, note: "Çocuk düşüncesini söze dökerken ifade edici dilini kullanır." },
+                { q: "Paylaşmak istemeyen küçük bir çocuğa ilk yaklaşım ne olmalıdır?", choices: ["Duygusunu kabul edip sırayı açıklamak", "Oyuncağı zorla almak", "Utandırmak", "Oyundan tamamen çıkarmak"], a: 0, note: "Duyguyu kabul edip sınırı sakin biçimde açıklamak destekleyicidir." },
+                { q: "Yapboz yapmak en çok hangi süreci çalıştırır?", choices: ["Problem çözme", "Sadece kaba motor", "Sadece işitme", "Tat alma"], a: 0, note: "Parça-bütün ilişkisi kurmak ve uygun parçayı aramak problem çözmedir." },
+                { q: "Çocuğun olumlu davranışını hemen ve açıkça belirtmek hangi yaklaşımdır?", choices: ["Olumlu pekiştirme", "Ceza", "Görmezden gelme", "Etiketleme"], a: 0, note: "Davranışın ne olduğunu söyleyen içten geri bildirim olumlu davranışı güçlendirir." },
+                { q: "Serbest oyun neden değerlidir?", choices: ["Çocuk seçim yapar ve deneyerek öğrenir", "Yalnızca zaman doldurur", "Tüm çocukları aynılaştırır", "Sadece yetişkini dinletir"], a: 0, note: "Serbest oyun yaratıcılık, karar verme ve sosyal denemeler için alan açar." },
+                { q: "Makas, kalem ve oyun hamuru çalışmalarının ortak katkısı nedir?", choices: ["El kaslarını güçlendirmek", "Koşu hızını artırmak", "Uyku süresini uzatmak", "İşitmeyi keskinleştirmek"], a: 0, note: "Bu araçlar küçük kasların kontrollü kullanımını destekler." }
+            ],
+            medium: [
+                { q: "Piaget'ye göre 2–7 yaş yaklaşık olarak hangi dönemdir?", choices: ["İşlem öncesi", "Duyusal-motor", "Somut işlemler", "Soyut işlemler"], a: 0, note: "İşlem öncesi dönemde sembolik düşünme belirginleşir." },
+                { q: "Vygotsky'nin yakınsal gelişim alanı neyi anlatır?", choices: ["Destekle yapılabilenlerle tek başına yapılabilenler arasını", "Sadece biyolojik olgunlaşmayı", "Çocuğun boy-kilo aralığını", "Değişmeyen zekâ düzeyini"], a: 0, note: "Yakınsal gelişim alanı, uygun destekle başarılabilecek görevleri vurgular." },
+                { q: "Birbirine yakın oynayıp malzemelerini paylaşmayan çocukların oyunu nedir?", choices: ["Paralel oyun", "İş birlikli oyun", "Kurallı oyun", "Dramatik oyun"], a: 0, note: "Paralel oyunda çocuklar yan yana oynar ama oyunlarını ortaklaştırmaz." },
+                { q: "Nesne gözden kaybolunca varlığını sürdürdüğünü bilmeye ne denir?", choices: ["Nesne sürekliliği", "Korunum", "Tersine çevirebilme", "Benmerkezcilik"], a: 0, note: "Nesne sürekliliği duyusal-motor dönemde gelişen temel bir kazanımdır." },
+                { q: "Yetişkinin görevi küçük adımlara bölüp desteği giderek azaltması nedir?", choices: ["İskele kurma", "Etiketleme", "Ceza", "Aşırı yönlendirme"], a: 0, note: "İskele kurmada geçici destek, çocuk bağımsızlaştıkça azaltılır." },
+                { q: "Güvenli bağlanan çocuk bakım veren dönünce genellikle ne yapar?", choices: ["Yakınlıkla sakinleşip keşfe döner", "Hiç tepki vermez", "Her zaman donar", "Bakım vereni tanımaz"], a: 0, note: "Güvenli bağlanmada bakım veren güvenli üs işlevi görür." },
+                { q: "Sesleri ayırma, heceleme ve uyak bulma hangi becerinin parçalarıdır?", choices: ["Fonolojik farkındalık", "Kaba motor", "Görsel kapanma", "Öz bakım"], a: 0, note: "Fonolojik farkındalık konuşma dilinin ses yapısını fark etmektir." },
+                { q: "Plan yapma, dürtüyü durdurma ve bilgiyi akılda tutma hangi üst başlıktadır?", choices: ["Yürütücü işlevler", "Refleksler", "Duyu eşikleri", "Boy gelişimi"], a: 0, note: "Çalışma belleği, ketleme ve bilişsel esneklik yürütücü işlevlerdendir." },
+                { q: "Bronfenbrenner'e göre aile ve okul gibi doğrudan çevreler hangi sistemdedir?", choices: ["Mikrosistem", "Makrosistem", "Kronosistem", "Ekzosistem"], a: 0, note: "Çocuğun doğrudan etkileşimde olduğu yakın çevre mikrosistemdir." },
+                { q: "Çocuğa 'çok zekisin' yerine 'farklı yollar denedin' demek neyi vurgular?", choices: ["Süreç odaklı geri bildirimi", "Sabit etiketi", "Cezayı", "Yarışmayı"], a: 0, note: "Süreç odaklı geri bildirim çaba, strateji ve ilerlemeye dikkat çeker." },
+                { q: "Erikson'a göre okul öncesinde öne çıkan çatışma hangisidir?", choices: ["Girişimciliğe karşı suçluluk", "Güvene karşı güvensizlik", "Kimliğe karşı rol karmaşası", "Üretkenliğe karşı durgunluk"], a: 0, note: "Yaklaşık 3–6 yaşta çocuk yeni işler başlatma ve amaç geliştirme eğilimindedir." },
+                { q: "Bir davranışın öncesi, davranışın kendisi ve sonucunu kaydetmeye ne denir?", choices: ["ABC kaydı", "Sosyometri", "Portfolyo", "Kontrol listesi"], a: 0, note: "ABC kaydı öncül-davranış-sonuç örüntüsünü incelemeye yardım eder." }
+            ],
+            hard: [
+                { q: "Bir kaptaki su farklı biçimdeki kaba aktarılınca miktarın değişmediğini bilmek nedir?", choices: ["Korunum", "Nesne sürekliliği", "Ortak dikkat", "Benmerkezcilik"], a: 0, note: "Korunum, görünüş değişse de temel miktarın aynı kaldığını anlamaktır." },
+                { q: "Başkasının yanlış bir inanca sahip olabileceğini anlama hangi becerinin göstergesidir?", choices: ["Zihin kuramı", "Fonolojik bellek", "Kaba motor", "Nesne sürekliliği"], a: 0, note: "Yanlış inanç görevleri kişinin başkasının zihinsel durumunu ayırt etmesini ölçer." },
+                { q: "Bebek ile yetişkinin aynı nesneye birlikte dikkat vermesi nedir?", choices: ["Ortak dikkat", "Habituasyon", "Korunum", "Uyumlama"], a: 0, note: "Ortak dikkat erken iletişim ve dil gelişimi açısından önemlidir." },
+                { q: "Çocuğun problem çözerken kendi kendine konuşması Vygotsky'ye göre ne işe yarar?", choices: ["Davranışı düzenlemeye", "Sadece taklit etmeye", "İşitmeyi azaltmaya", "Refleksi hızlandırmaya"], a: 0, note: "Özel konuşma düşünce ve davranışın öz düzenlenmesine katkı sağlar." },
+                { q: "Sıcak ilişkiyle birlikte açık ve tutarlı sınırlar hangi ebeveyn tutumuna uyar?", choices: ["Demokratik/yetkin", "Otoriter", "İzin verici", "İlgisiz"], a: 0, note: "Demokratik tutum duyarlılığı ve yaşa uygun sınırları birlikte taşır." },
+                { q: "Öğrenme sürecinde verilen ipuçlarına çocuğun nasıl yanıt verdiğini değerlendiren yaklaşım nedir?", choices: ["Dinamik değerlendirme", "Sadece sonuç testi", "Rastgele gözlem", "Etiketleme"], a: 0, note: "Dinamik değerlendirme öğrenme potansiyeline ve desteğe verilen yanıta bakar." },
+                { q: "Bir ölçme aracının benzer koşullarda tutarlı sonuç vermesi nedir?", choices: ["Güvenirlik", "Geçerlik", "Genellenebilirlik", "Normallik"], a: 0, note: "Güvenirlik ölçümün tutarlılığıyla ilgilidir." },
+                { q: "Bir ölçme aracının amaçladığı özelliği gerçekten ölçmesi nedir?", choices: ["Geçerlik", "Güvenirlik", "Rastlantı", "Pekiştirme"], a: 0, note: "Geçerlik, ölçümün hedef yapıya uygunluğunu anlatır." },
+                { q: "Üzülen çocuğun yetişkin desteğiyle sakinleşmesi hangi sürece örnektir?", choices: ["Birlikte düzenleme", "Sönme", "Aşırı öğrenme", "Genelleme"], a: 0, note: "Birlikte düzenlemede yetişkin, çocuğun duygu ve davranışını düzenlemesine eşlik eder." },
+                { q: "Çocuğun var olan şemasına yeni bilgiyi eklemesi Piaget'de nedir?", choices: ["Özümseme", "Uyumsama", "Korunum", "Tersine çevirme"], a: 0, note: "Özümsemede yeni deneyim mevcut şema içinde yorumlanır." },
+                { q: "Yeni bilgiye göre var olan şemayı değiştirmek Piaget'de nedir?", choices: ["Uyumsama", "Özümseme", "Model alma", "Pekiştirme"], a: 0, note: "Uyumsamada şema yeni deneyime uygun biçimde değişir." },
+                { q: "Çocuğun farklı ortamlardaki davranışını birden fazla yöntemle incelemek neden yararlıdır?", choices: ["Daha bütüncül ve güvenilir bilgi sağlar", "Tek bir etiketi kesinleştirir", "Bağlamı önemsizleştirir", "Tüm farklılıkları yok sayar"], a: 0, note: "Farklı kaynak, zaman ve yöntemler tek bir gözlemin sınırlılığını azaltır." }
+            ],
+            death: [
+                { q: "Aynı yaştaki farklı çocuk gruplarını tek zamanda karşılaştıran desen hangisidir?", choices: ["Kesitsel", "Boylamsal", "Tek denekli", "Etnografik"], a: 0, note: "Kesitsel desen farklı grupları belirli bir zaman noktasında karşılaştırır." },
+                { q: "Aynı çocukları uzun süre izleyen araştırma deseni hangisidir?", choices: ["Boylamsal", "Kesitsel", "Meta-analiz", "Fenomenoloji"], a: 0, note: "Boylamsal çalışmalar aynı bireylerde zaman içindeki değişimi izler." },
+                { q: "Yaş farkı sanılan etkinin kuşakların farklı deneyimlerinden doğmasına ne denir?", choices: ["Kohort etkisi", "Tavan etkisi", "Hawthorne etkisi", "Sıra etkisi"], a: 0, note: "Kohort etkisi, kuşakların farklı tarihsel koşullarından kaynaklanabilir." },
+                { q: "İki değişken arasındaki ilişkinin hangi süreç üzerinden oluştuğunu açıklayan değişken nedir?", choices: ["Aracı değişken", "Düzenleyici değişken", "Bağımlı değişken", "Kontrol grubu"], a: 0, note: "Aracı değişken ilişkinin nasıl ya da neden ortaya çıktığını açıklamaya çalışır." },
+                { q: "Bir ilişkinin gücünü veya yönünü koşula göre değiştiren değişken nedir?", choices: ["Düzenleyici değişken", "Aracı değişken", "Sabit", "Ölçüt"], a: 0, note: "Düzenleyici değişken ilişkinin hangi koşulda değiştiğini gösterir." },
+                { q: "Bronfenbrenner'de yaşam geçişleri ve tarihsel zaman hangi sistemdedir?", choices: ["Kronosistem", "Mezosistem", "Mikrosistem", "Ekzosistem"], a: 0, note: "Kronosistem zaman içindeki değişimleri ve yaşam geçişlerini içerir." },
+                { q: "Aile ile okul arasındaki etkileşim Bronfenbrenner'de hangi sistemdir?", choices: ["Mezosistem", "Mikrosistem", "Makrosistem", "Kronosistem"], a: 0, note: "Mezosistem çocuğun mikrosistemleri arasındaki bağlantılardır." },
+                { q: "Bowlby'nin kişinin kendisi ve ilişkiler hakkındaki beklenti örüntüsüne verdiği ad nedir?", choices: ["İçsel çalışan model", "Korunum şeması", "Benlik sabitliği", "Tepki genellemesi"], a: 0, note: "İçsel çalışan modeller erken bağlanma deneyimleriyle şekillenen ilişki beklentileridir." },
+                { q: "Ainsworth sınıflamasında bakım verene hem yapışıp hem direnç göstermek hangi örüntüyle ilişkilidir?", choices: ["Kaygılı-kararsız", "Güvenli", "Kaçıngan", "Düzensiz olmayan"], a: 0, note: "Kaygılı-kararsız örüntüde yakınlık arama ile direnç bir arada görülebilir." },
+                { q: "Yeni bir sözcüğün anlamını çok az karşılaşmayla yaklaşık edinmeye ne denir?", choices: ["Hızlı eşleme", "Aşırı düzenleme", "Fonem silme", "Gecikmiş taklit"], a: 0, note: "Hızlı eşleme erken sözcük öğrenme süreçlerinden biridir." },
+                { q: "Kendi düşünme ve öğrenme sürecini fark edip düzenlemeye ne denir?", choices: ["Üstbiliş", "Habituasyon", "Benmerkezcilik", "Duyusal kayıt"], a: 0, note: "Üstbiliş kişinin bilişsel süreçleri hakkındaki farkındalığı ve düzenlemesidir." },
+                { q: "Bir bulgunun günlük yaşam koşullarına aktarılabilirliğine ilişkin kavram hangisidir?", choices: ["Ekolojik geçerlik", "İç tutarlılık", "Tepki yanlılığı", "İstatistiksel güç"], a: 0, note: "Ekolojik geçerlik bulgunun doğal yaşam bağlamlarıyla ne kadar örtüştüğünü sorgular." }
+            ]
+        };
+
+        let challengeDifficulty = "easy";
+        let challengeRound = [];
+        let challengeIndex = 0;
+        let challengeScore = 0;
+        let challengeCorrect = 0;
+        let challengeSeconds = 0;
+        let challengeInterval = null;
+        let challengeRunning = false;
+        let challengeLocked = true;
+        let challengeJokers = { fifty: true, skip: true, petito: true };
+
+        function renderChallengeHighScores() {
+            const area = $("#challengeHighScores");
+            area.innerHTML = "";
+            Object.entries(challengeConfig).forEach(([key, config]) => {
+                const row = document.createElement("div");
+                row.className = "high-score-row";
+                row.innerHTML = `<span>${config.label}</span><strong>${state.challengeHighScores[key] || 0} puan</strong>`;
+                area.appendChild(row);
+            });
+        }
+
+        function setChallengeLifelines(enabled) {
+            $("#fiftyLifeline").disabled = !enabled || !challengeJokers.fifty;
+            $("#skipLifeline").disabled = !enabled || !challengeJokers.skip;
+            $("#petitoLifeline").disabled = !enabled || !challengeJokers.petito;
+        }
+
+        function stopChallengeTimer() {
+            clearInterval(challengeInterval);
+            challengeInterval = null;
+        }
+
+        function startChallengeTimer() {
+            stopChallengeTimer();
+            challengeSeconds = challengeConfig[challengeDifficulty].seconds;
+            $("#challengeTimer").textContent = `${challengeSeconds} sn`;
+            challengeInterval = setInterval(() => {
+                challengeSeconds -= 1;
+                $("#challengeTimer").textContent = `${challengeSeconds} sn`;
+                if (challengeSeconds <= 0) lockChallengeAnswer(null, true);
+            }, 1000);
+        }
+
+        function renderChallengeQuestion() {
+            const question = challengeRound[challengeIndex];
+            const config = challengeConfig[challengeDifficulty];
+            challengeLocked = false;
+            $("#challengeCounter").textContent = `${challengeIndex + 1} / ${challengeRound.length}`;
+            $("#challengeScore").textContent = challengeScore;
+            $("#challengeLevelLabel").textContent = `${config.label} • Doğru cevap ${config.points} puan`;
+            $("#challengeQuestion").textContent = question.q;
+            $("#challengeFeedback").textContent = "";
+            $("#challengeFeedback").className = "feedback";
+            $("#challengeNext").classList.add("hidden");
+            delete $("#challengeNext").dataset.finished;
+            const options = $("#challengeOptions");
+            options.innerHTML = "";
+            const order = shuffle(question.choices.map((text, originalIndex) => ({ text, originalIndex })));
+            order.forEach(item => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "option";
+                button.textContent = item.text;
+                button.dataset.answerIndex = item.originalIndex;
+                button.addEventListener("click", () => lockChallengeAnswer(item.originalIndex, false));
+                options.appendChild(button);
+            });
+            setChallengeLifelines(true);
+            startChallengeTimer();
+        }
+
+        function lockChallengeAnswer(selectedIndex, timedOut = false) {
+            if (challengeLocked || !challengeRunning) return;
+            challengeLocked = true;
+            stopChallengeTimer();
+            const question = challengeRound[challengeIndex];
+            const isCorrect = selectedIndex === question.a;
+            $$(".option", $("#challengeOptions")).forEach(button => {
+                button.disabled = true;
+                const index = Number(button.dataset.answerIndex);
+                if (index === question.a) button.classList.add("correct");
+                if (selectedIndex !== null && index === selectedIndex && !isCorrect) button.classList.add("wrong");
+            });
+            if (isCorrect) {
+                challengeCorrect += 1;
+                challengeScore += challengeConfig[challengeDifficulty].points + Math.max(0, challengeSeconds);
+                $("#challengeFeedback").textContent = `Doğru. ${question.note}`;
+                $("#challengeFeedback").className = "feedback show success";
+                playPetSound("happy");
+            } else {
+                $("#challengeFeedback").textContent = `${timedOut ? "Süre doldu." : "Bu kez olmadı."} ${question.note}`;
+                $("#challengeFeedback").className = "feedback show error";
+            }
+            $("#challengeScore").textContent = challengeScore;
+            setChallengeLifelines(false);
+            $("#challengeNext").textContent = challengeIndex === challengeRound.length - 1 ? "Sonucu gör" : "Sonraki soru";
+            $("#challengeNext").classList.remove("hidden");
+        }
+
+        function finishChallenge() {
+            stopChallengeTimer();
+            challengeRunning = false;
+            challengeLocked = true;
+            const config = challengeConfig[challengeDifficulty];
+            const previousBest = state.challengeHighScores[challengeDifficulty] || 0;
+            state.challengeHighScores[challengeDifficulty] = Math.max(previousBest, challengeScore);
+            saveState();
+            renderChallengeHighScores();
+            $("#challengeCounter").textContent = `10 / 10`;
+            $("#challengeTimer").textContent = "Bitti";
+            $("#challengeLevelLabel").textContent = `${config.label} tamamlandı`;
+            $("#challengeQuestion").textContent = `${challengeCorrect} doğru, ${challengeScore} puan. ${challengeScore > previousBest ? "Yeni rekor Eylül'ün." : "Rekoru kırmak için bir tur daha."}`;
+            $("#challengeOptions").innerHTML = "";
+            $("#challengeFeedback").textContent = challengeCorrect >= 7 ? "Petito bu performansa tam not verdi." : "Her turda sorular değişir; bilgi şimdi daha da taze.";
+            $("#challengeFeedback").className = `feedback show ${challengeCorrect >= 7 ? "success" : ""}`;
+            $("#challengeNext").classList.add("hidden");
+            setChallengeLifelines(false);
+            $("#startChallenge").textContent = "Yeni yarışma başlat";
+            rewardGame(challengeCorrect * 2 + config.bonus, 0, challengeCorrect, `${config.label} arena tamamlandı`);
+            if (challengeCorrect >= 7) confetti();
+        }
+
+        function startChallenge() {
+            stopChallengeTimer();
+            challengeRound = shuffle(challengeQuestions[challengeDifficulty]).slice(0, 10);
+            challengeIndex = 0;
+            challengeScore = 0;
+            challengeCorrect = 0;
+            challengeRunning = true;
+            challengeLocked = false;
+            challengeJokers = { fifty: true, skip: true, petito: true };
+            $("#startChallenge").textContent = "Yarışmayı yeniden başlat";
+            renderChallengeQuestion();
+        }
+
+        function pauseChallenge() {
+            if (!challengeRunning) return;
+            stopChallengeTimer();
+            challengeRunning = false;
+            challengeLocked = true;
+            setChallengeLifelines(false);
+            $("#challengeTimer").textContent = "Durdu";
+            $("#challengeFeedback").textContent = "Sayaç durduruldu. Dönünce yeni bir tur başlatabilirsin.";
+            $("#challengeFeedback").className = "feedback show";
+            $("#challengeNext").classList.add("hidden");
+            $("#startChallenge").textContent = "Yarışmayı yeniden başlat";
+        }
+
+        $$("[data-difficulty]").forEach(button => button.addEventListener("click", () => {
+            if (challengeRunning) return showToast("Önce çalışan turu bitir ya da sayfadan çıkıp yeniden başlat");
+            challengeDifficulty = button.dataset.difficulty;
+            $$("[data-difficulty]").forEach(item => item.classList.toggle("selected", item === button));
+            $("#challengeLevelLabel").textContent = `${challengeConfig[challengeDifficulty].label} seviye`;
+        }));
+        $("#startChallenge").addEventListener("click", startChallenge);
+        $("#challengeNext").addEventListener("click", () => {
+            if (!challengeRunning) return;
+            if (challengeIndex >= challengeRound.length - 1) finishChallenge();
+            else { challengeIndex += 1; renderChallengeQuestion(); }
+        });
+        $("#fiftyLifeline").addEventListener("click", () => {
+            if (challengeLocked || !challengeJokers.fifty) return;
+            challengeJokers.fifty = false;
+            const answer = challengeRound[challengeIndex].a;
+            shuffle($$(".option", $("#challengeOptions")).filter(button => Number(button.dataset.answerIndex) !== answer)).slice(0, 2).forEach(button => {
+                button.disabled = true;
+                button.style.opacity = ".2";
+            });
+            setChallengeLifelines(true);
+            showToast("İki yanlış seçenek Petito tarafından elendi");
+        });
+        $("#skipLifeline").addEventListener("click", () => {
+            if (challengeLocked || !challengeJokers.skip) return;
+            challengeJokers.skip = false;
+            lockChallengeAnswer(null, false);
+            $("#challengeFeedback").textContent = `Soru pas geçildi. ${challengeRound[challengeIndex].note}`;
+            $("#challengeFeedback").className = "feedback show";
+        });
+        $("#petitoLifeline").addEventListener("click", () => {
+            if (challengeLocked || !challengeJokers.petito) return;
+            challengeJokers.petito = false;
+            const answer = challengeRound[challengeIndex].a;
+            const correctButton = $$(".option", $("#challengeOptions")).find(button => Number(button.dataset.answerIndex) === answer);
+            if (correctButton) {
+                correctButton.style.borderColor = "var(--pink)";
+                correctButton.style.boxShadow = "0 0 0 3px var(--pink-soft)";
+            }
+            setChallengeLifelines(true);
+            playPetSound("happy");
+            showToast("Petito doğru seçeneğin çevresini pembeye boyadı");
+        });
+
+        /* =========================================================
+           23) PETITO DOKTORU
+           Her klinik turunda aşağıdaki geniş havuzdan sekiz farklı vaka
+           gelir. Seçenekler güvenli bakım alışkanlıklarını öğretir; gerçek
+           bir sağlık sorunu için her zaman yetişkin/veteriner desteği gerekir.
+        ========================================================= */
+        const doctorCases = [
+            { name: "Uykucu Petito", symptoms: ["Esniyor", "Gözleri kapanıyor", "Yavaş hareket ediyor"], q: "Petito bütün gün oyun oynadı ve artık ayakta zor duruyor. En iyi bakım hangisi?", choices: ["Sessiz ve rahat yatağında uyutmak", "Daha hızlı koşturmak", "Gürültülü müzik açmak", "Uykusunu tamamen ertelemek"], a: 0, note: "Dinlenme, yorulan Petito'nun enerjisini güvenli biçimde yeniler.", boost: { energy: 18 } },
+            { name: "Guruldayan Karın", symptoms: ["Karnı gurulduyor", "Bambu arıyor", "Biraz huysuz"], q: "Petito öğününü atlamış. Ne yapmalısın?", choices: ["Taze bambu ve su vermek", "Şekerle doyurmak", "Yemeği saklamak", "Koşuya çıkarmak"], a: 0, note: "Yaşına ve türüne uygun taze besinle düzenli öğün en doğru seçimdir.", boost: { fullness: 18 } },
+            { name: "Çamur Macerası", symptoms: ["Patileri çamurlu", "Tüyleri kirli", "Üstünde yaprak var"], q: "Bahçeden dönen Petito her yeri kirletiyor. İlk iş ne olmalı?", choices: ["Ilık suyla nazikçe temizlemek", "Kirli hâlde yatağa koymak", "Üstüne parfüm sıkmak", "Tüylerini sertçe çekmek"], a: 0, note: "Nazik temizlik Petito'nun hem rahatlamasını hem temiz kalmasını sağlar.", boost: { cleanliness: 20 } },
+            { name: "Yalnız Panda", symptoms: ["Köşede oturuyor", "Oyuncağına bakmıyor", "Sarılmak istiyor"], q: "Petito bugün biraz yalnız hissediyor. Ona ne iyi gelir?", choices: ["Yanında oturup sarılmak ve oyun teklif etmek", "Tek başına bırakıp kapıyı kapatmak", "Onu azarlamak", "Oyuncağını saklamak"], a: 0, note: "Sakin ilgi, temas ve ortak oyun Petito'nun mutluluğunu destekler.", boost: { happiness: 20 } },
+            { name: "Sıcak Gün", symptoms: ["Hızlı soluyor", "Gölge arıyor", "Halsiz"], q: "Güneşli bahçede Petito çok ısınmış görünüyor. En güvenli seçim nedir?", choices: ["Serin gölgeye alıp su vermek", "Güneşte koşturmaya devam etmek", "Kalın mont giydirmek", "Suyu kaldırmak"], a: 0, note: "Serin bir ortam, dinlenme ve su sıcak havada temel ihtiyaçlardır.", boost: { energy: 12, happiness: 6 } },
+            { name: "Üşüyen Petito", symptoms: ["Titriyor", "Tüyleri ıslak", "Sıcak yer arıyor"], q: "Yağmurdan dönen Petito üşüyor. Ne yapmalısın?", choices: ["Kurulayıp sıcak ve kuru bir yerde dinlendirmek", "Islak hâlde balkonda bırakmak", "Soğuk suya sokmak", "Koşturarak ısıtmaya zorlamak"], a: 0, note: "Önce nazikçe kurulamak ve güvenli bir sıcaklık sağlamak gerekir.", boost: { cleanliness: 10, energy: 10 } },
+            { name: "Susamış Koşucu", symptoms: ["Su kabına bakıyor", "Koşudan döndü", "Dili dışarıda"], q: "Uzun oyundan sonra Petito susamış. Ne yaparsın?", choices: ["Temiz su verip dinlendirirsin", "Tekrar koşturursun", "Sadece şeker verirsin", "Su kabını saklarsın"], a: 0, note: "Hareket sonrası su ve dinlenme en doğal toparlanma yoludur.", boost: { energy: 12, fullness: 8 } },
+            { name: "Korkan Minik", symptoms: ["Gök gürültüsü var", "Saklanıyor", "Kulaklarını kapatıyor"], q: "Fırtına Petito'yu korkuttu. Nasıl yaklaşmalısın?", choices: ["Sakin sesle yanında durup güvenli köşe hazırlamak", "Korkusuyla dalga geçmek", "Daha yüksek ses çıkarmak", "Zorla dışarı çıkarmak"], a: 0, note: "Duyguyu kabul eden sakin eşlik Petito'nun güvende hissetmesine yardım eder.", boost: { happiness: 16 } },
+            { name: "Patide Minik Diken", symptoms: ["Patisini kaldırıyor", "Yavaş yürüyor", "Bahçeden geldi"], q: "Petito'nun patisine bir şey batmış olabilir. En güvenli ilk adım nedir?", choices: ["Oyunu durdurup patiyi yetişkinle dikkatlice kontrol etmek", "Koşmaya zorlamak", "Görmeden çekiştirmek", "Hiç bakmadan beklemek"], a: 0, note: "Önce hareketi durdurmak ve bir yetişkinle güvenli değerlendirme yapmak gerekir.", boost: { happiness: 8, energy: 6 } },
+            { name: "Hızlı Nefes", symptoms: ["Nefes almakta zorlanıyor", "Çok halsiz", "Tepkisi az"], q: "Bu belirtiler ciddi görünüyor. En doğru karar hangisi?", choices: ["Hemen bir yetişkine haber verip veteriner desteği almak", "Evde rastgele ilaç vermek", "Belirtileri saklamak", "Yarına kadar koşturmak"], a: 0, note: "Solunum güçlüğü gibi ciddi belirtiler acil profesyonel değerlendirme gerektirir.", boost: { happiness: 5 } },
+            { name: "Kaygan Zeminde Düşüş", symptoms: ["Topallıyor", "Zıplamak istemiyor", "Biraz önce düştü"], q: "Petito düştükten sonra ayağına basmak istemiyor. Ne yaparsın?", choices: ["Dinlendirip yetişkin ve veteriner desteği istersin", "Bacağını zorla hareket ettirirsin", "Yüksekten zıplatırsın", "Ağrısını önemsemezsin"], a: 0, note: "Zorlamamak ve uzman değerlendirmesi istemek olası yaralanmada güvenli yaklaşımdır.", boost: { energy: 6, happiness: 6 } },
+            { name: "Kaşınan Tüyler", symptoms: ["Yeni sabun kullanıldı", "Kaşınıyor", "Derisi rahatsız"], q: "Yeni üründen sonra Petito kaşınmaya başladı. İlk yaklaşım ne olmalı?", choices: ["Ürünü bırakıp nazikçe durulamak ve yetişkine söylemek", "Daha çok ürün sürmek", "Sertçe kaşımak", "Başka kimyasal denemek"], a: 0, note: "Şüpheli ürünü kesmek ve cildi nazikçe durulamak güvenli ilk adımdır.", boost: { cleanliness: 8, happiness: 8 } },
+            { name: "Bayat Bambu", symptoms: ["Karnı rahatsız", "Bayat bambu buldu", "Yemek istemiyor"], q: "Petito bayat bambu yedikten sonra rahatsız oldu. Ne yapmalısın?", choices: ["Bayat yiyeceği kaldırıp gözlemlemek ve yetişkine haber vermek", "Aynı bambudan daha çok vermek", "Rastgele ilaç vermek", "Zorla oyun oynatmak"], a: 0, note: "Şüpheli yiyeceği uzaklaştırmak ve belirtileri yetişkinle izlemek gerekir.", boost: { fullness: 6, happiness: 6 } },
+            { name: "Uzun Süren Karın Sorunu", symptoms: ["Tuvaleti zor", "Huzursuz", "Bir süredir devam ediyor"], q: "Sorun devam ediyorsa en doğru yaklaşım hangisidir?", choices: ["Su, uygun hareket ve veteriner görüşü sağlamak", "Sorunu görmezden gelmek", "Suyu azaltmak", "Rastgele insan ilacı vermek"], a: 0, note: "Uzayan belirtilerde profesyonel görüş gerekir; rastgele ilaç güvenli değildir.", boost: { fullness: 6, energy: 6 } },
+            { name: "Çok Uzun Oyun", symptoms: ["Oyundan dönmüyor", "Gözleri yorgun", "Hareketleri yavaşladı"], q: "Petito mola vermeden oynadı. Sağlıklı rutin hangisidir?", choices: ["Su içip sakin bir mola vermek", "Hiç durmadan devam etmek", "Uyku saatini iptal etmek", "Daha zor hareket yaptırmak"], a: 0, note: "Oyun kadar mola, su ve dinlenme de sağlıklı rutinin parçasıdır.", boost: { energy: 14 } },
+            { name: "Gürültülü Oda", symptoms: ["Kulaklarını kapatıyor", "Kaçacak yer arıyor", "Geriliyor"], q: "Oda Petito için fazla gürültülü. Ne yaparsın?", choices: ["Sesi azaltıp sakin bir alan sunarsın", "Sesi sonuna kadar açarsın", "Saklandığı yeri kapatırsın", "Rahatsızlığını küçümsersin"], a: 0, note: "Uyaranı azaltmak ve güvenli mola alanı sunmak rahatlamasına yardım eder.", boost: { happiness: 14, energy: 5 } },
+            { name: "Sıkılan Petito", symptoms: ["Aynı oyuncağa bakıyor", "Hareketsiz", "Yeni şey arıyor"], q: "Petito sağlıklı ama canı sıkılmış. En iyi reçete hangisi?", choices: ["Yeni bir kısa oyun veya keşif etkinliği seçmek", "Onu azarlamak", "Bütün oyuncakları kaldırmak", "Tek başına saatlerce bırakmak"], a: 0, note: "Yeni ama yaşına uygun bir etkinlik merakı ve olumlu duyguyu canlandırır.", boost: { happiness: 17 } },
+            { name: "Dağınık Uyku", symptoms: ["Gece çok geç yattı", "Sabah huysuz", "Gün içinde uykulu"], q: "Petito'nun uyku düzenini toparlamak için ne yapılmalı?", choices: ["Sakin ve tutarlı bir uyku rutini kurmak", "Her gece farklı saatte yatırmak", "Yatmadan önce daha çok koşturmak", "Uykuyu ceza yapmak"], a: 0, note: "Öngörülebilir ve sakin rutinler uykuya geçişi kolaylaştırır.", boost: { energy: 17 } },
+            { name: "Güneşli Piknik", symptoms: ["Uzun süre dışarıda", "Güneş kuvvetli", "Dinlenmek istiyor"], q: "Pikniğe devam ederken en iyi bakım planı hangisi?", choices: ["Gölge, su ve düzenli mola sağlamak", "Molayı tamamen kaldırmak", "Kalın kıyafetle koşturmak", "Su içmesini engellemek"], a: 0, note: "Çevreyi düzenlemek rahatsızlık oluşmadan önlem almaktır.", boost: { energy: 10, happiness: 8 } },
+            { name: "Kırık Oyuncak", symptoms: ["Oyuncak sivri", "Petito üzgün", "Oynamak istiyor"], q: "Petito'nun oyuncağı kırılmış ve sivri kenarı var. Ne yapmalısın?", choices: ["Oyuncağı kaldırıp güvenli bir alternatif vermek", "Sivri kısmıyla oynamasına izin vermek", "Kırığı saklamak", "Petito'yu suçlamak"], a: 0, note: "Tehlikeyi ortamdan kaldırıp güvenli alternatif sunmak kazayı önler.", boost: { happiness: 12 } }
+        ];
+
+        let doctorRound = [];
+        let doctorIndex = 0;
+        let doctorScore = 0;
+        let doctorLocked = false;
+        let doctorFinished = false;
+
+        function startDoctor() {
+            doctorRound = shuffle(doctorCases).slice(0, 8);
+            doctorIndex = 0;
+            doctorScore = 0;
+            doctorLocked = false;
+            doctorFinished = false;
+            renderDoctorCase();
+        }
+
+        function renderDoctorCase() {
+            const current = doctorRound[doctorIndex];
+            doctorLocked = false;
+            $("#doctorCounter").textContent = `${doctorIndex + 1} / ${doctorRound.length}`;
+            $("#doctorScore").textContent = doctorScore;
+            $("#doctorCaseName").textContent = current.name;
+            $("#doctorQuestion").textContent = current.q;
+            $("#doctorFeedback").textContent = "";
+            $("#doctorFeedback").className = "feedback";
+            $("#doctorNext").classList.add("hidden");
+            $("#doctorSymptoms").innerHTML = current.symptoms.map(symptom => `<span class="symptom-tag">${symptom}</span>`).join("");
+            const options = $("#doctorOptions");
+            options.innerHTML = "";
+            shuffle(current.choices.map((text, originalIndex) => ({ text, originalIndex }))).forEach(item => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "option";
+                button.textContent = item.text;
+                button.dataset.answerIndex = item.originalIndex;
+                button.addEventListener("click", () => answerDoctorCase(item.originalIndex));
+                options.appendChild(button);
+            });
+        }
+
+        function answerDoctorCase(selectedIndex) {
+            if (doctorLocked || doctorFinished) return;
+            doctorLocked = true;
+            const current = doctorRound[doctorIndex];
+            const correct = selectedIndex === current.a;
+            $$(".option", $("#doctorOptions")).forEach(button => {
+                button.disabled = true;
+                const index = Number(button.dataset.answerIndex);
+                if (index === current.a) button.classList.add("correct");
+                if (index === selectedIndex && !correct) button.classList.add("wrong");
+            });
+            if (correct) {
+                doctorScore += 1;
+                Object.entries(current.boost).forEach(([need, amount]) => state.pet[need] = clamp(state.pet[need] + amount));
+                state.pet.lastUpdate = Date.now();
+                state.pet.lastProblem = null;
+                saveState();
+                renderPet();
+                playPetSound("happy");
+                $("#doctorFeedback").textContent = `Doğru bakım. ${current.note}`;
+                $("#doctorFeedback").className = "feedback show success";
+            } else {
+                playPetSound("sad");
+                $("#doctorFeedback").textContent = `Petito bu tedaviyi seçmezdi. ${current.note}`;
+                $("#doctorFeedback").className = "feedback show error";
+            }
+            $("#doctorScore").textContent = doctorScore;
+            $("#doctorNext").textContent = doctorIndex === doctorRound.length - 1 ? "Klinik sonucunu gör" : "Sonraki vaka";
+            $("#doctorNext").classList.remove("hidden");
+        }
+
+        function finishDoctor() {
+            doctorFinished = true;
+            doctorLocked = true;
+            $("#doctorCaseName").textContent = "Klinik tamamlandı";
+            $("#doctorSymptoms").innerHTML = `<span class="symptom-tag">${doctorScore} doğru bakım</span><span class="symptom-tag">Petito güvende</span>`;
+            $("#doctorQuestion").textContent = doctorScore >= 6 ? "Başhekim Eylül, Petito'yu harika iyileştirdin." : "Petito şimdi daha iyi; yeni vakalarla kliniği tekrar açabilirsin.";
+            $("#doctorOptions").innerHTML = "";
+            $("#doctorFeedback").textContent = "Her yeni turda geniş vaka havuzundan farklı sekiz durum gelir.";
+            $("#doctorFeedback").className = "feedback show success";
+            $("#doctorNext").textContent = "Yeni 8 vaka getir";
+            $("#doctorNext").classList.remove("hidden");
+            rewardGame(8 + doctorScore * 2, 0, doctorScore, "Petito kliniği tamamlandı");
+            if (doctorScore >= 6) confetti();
+        }
+
+        $("#doctorNext").addEventListener("click", () => {
+            if (doctorFinished) return startDoctor();
+            if (doctorIndex >= doctorRound.length - 1) finishDoctor();
+            else { doctorIndex += 1; renderDoctorCase(); }
+        });
+
+        /* =========================================================
+           24) EYLÜL–BERKAY TESTİ
+           Her turda 16 sorudan rastgele sekizi gelir. Bu ciddi bir ölçme
+           aracı değil; iki kişilik komik ve sevgi dolu bir eğlencedir.
+        ========================================================= */
+        const coupleQuestions = [
+            { q: "Eylül 'canım sıkıldı' dedi. Berkay'ın ilk hamlesi ne olur?", options: [["Bu siteyi açıp Petito'yu getirir",3],["Sarılıp ne istediğini sorar",3],["Komik bir ses çıkarır",2],["Beş dakika sonra anlar",1]] },
+            { q: "İkinizin ortak süper gücü hangisi?", options: [["Küsüp iki dakikada barışmak",3],["Birbirini durduk yere ısırmak",3],["Aynı anda saçmalamak",3],["Yemek seçerken sonsuza dek düşünmek",2]] },
+            { q: "Berkay Eylül'ü görünce içinden en çok hangisini geçirir?", options: [["Bu kızı yerim",3],["Dünyanın en tatlı belası",3],["Sarılmadan bırakmam",3],["Yine çok güzel olmuş",3]] },
+            { q: "Petito evde bir şey kırdı. Siz ne yaparsınız?", options: [["Önce Petito iyi mi diye bakarız",3],["Birlikte temizleyip güleriz",3],["Suçu hayalî komşuya atarız",2],["Petito'ya tatlı bir konuşma yaparız",2]] },
+            { q: "Birlikte geçirilen mükemmel boş gün hangisi?", options: [["Sarılma, atıştırmalık ve oyun",3],["Uzun yürüyüş ve bol sohbet",3],["Film seçmekle geçen iki saat",2],["Her şeyi plansız yapmak",3]] },
+            { q: "Eylül biraz üzgün olduğunda Berkay ne yapmalı?", options: [["Dinleyip sıkıca sarılmalı",3],["Sevdiği şeyi hazırlamalı",3],["Petito'yla sürpriz yapmalı",3],["Kötü şakalarla gülümsetmeyi denemeli",2]] },
+            { q: "İkinizin ilişki sloganı hangisi olurdu?", options: [["Birbirimizi çok seviyoruz, biraz da yiyoruz",3],["Petito şahidimizdir",3],["Kavga kısa, sarılma uzun",3],["Ciddiyet bize göre değil",2]] },
+            { q: "Berkay yanlışlıkla son atıştırmalığı yedi. Eylül ne yapar?", options: [["Tatlı tatlı hesap sorar",3],["Berkay'dan yenisini ister",3],["Yarısını içinde bıraktı mı bakar",2],["Petito'yla mahkeme kurar",3]] },
+            { q: "Eylül'e sürpriz hazırlarken en önemli ayrıntı nedir?", options: [["Onun sevdiği küçük detayları hatırlamak",3],["İçine Petito'yu katmak",3],["Kocaman değil samimi olması",3],["Son dakikaya bırakıp paniklemek",1]] },
+            { q: "İkiniz bir çizgi film karakteri olsanız nasıl görünürdünüz?", options: [["Birbirine yapışık iki afacan",3],["Panda koruyan süper çift",3],["Sürekli atıştıran maceracılar",3],["Yolunu kaybedip eğlenen ikili",2]] },
+            { q: "Eylül ile Berkay'ın en güçlü bağı nedir?", options: [["Birbirini gerçekten dinlemek",3],["Birlikte çok gülebilmek",3],["Zor günde yanında olmak",3],["Aynı saçmalıklara gülmek",3]] },
+            { q: "Berkay'ın Eylül'e günlük dozu ne olmalı?", options: [["Sınırsız sevgi",3],["En az üç sarılma",3],["Bol öpücük ve biraz ısırık",3],["Petito kontrolünde ilgi",3]] },
+            { q: "Tartışınca barışma yöntemi hangisi?", options: [["Sakinleşip açıkça konuşmak",3],["Sarılma molası vermek",3],["Petito'yu arabulucu yapmak",2],["Komik bakışla gülmeyi beklemek",2]] },
+            { q: "Birlikte çıkacağınız hayalî yolculuğun ilk durağı neresi?", options: [["Bambu ormanı",3],["Deniz kenarında küçük bir ev",3],["Bol yemekli bir şehir",3],["Petito'nun seçtiği herhangi bir yer",3]] },
+            { q: "Eylül bu siteyi açtığında Berkay ne hissetsin ister?", options: [["Ne kadar sevildiğini",3],["Her ayrıntının ona özel olduğunu",3],["Canı sıkıldığında yalnız olmadığını",3],["Petito'nun hep onu beklediğini",3]] },
+            { q: "On yıl sonra bu testi tekrar çözseniz sonuç ne çıkar?", options: [["Yine birbirini yiyen çift",3],["Daha da komik iki insan",3],["Petito'nun tecrübeli ailesi",3],["Hâlâ test sorularıyla tartışanlar",2]] }
+        ];
+
+        let coupleRound = [];
+        let coupleIndex = 0;
+        let coupleScore = 0;
+        let latestCoupleResult = { percent: 100, title: "Birbirini Yiyen Çift", text: "" };
+
+        function startCouple() {
+            coupleRound = shuffle(coupleQuestions).slice(0, 8);
+            coupleIndex = 0;
+            coupleScore = 0;
+            $("#coupleQuizArea").classList.remove("hidden");
+            $("#coupleResult").classList.add("hidden");
+            renderCoupleQuestion();
+        }
+
+        function renderCoupleQuestion() {
+            const current = coupleRound[coupleIndex];
+            $("#coupleCounter").textContent = `${coupleIndex + 1} / ${coupleRound.length}`;
+            $("#coupleProgressBar").style.width = `${coupleIndex / coupleRound.length * 100}%`;
+            $("#coupleQuestion").textContent = current.q;
+            const options = $("#coupleOptions");
+            options.innerHTML = "";
+            shuffle(current.options).forEach(([text, score]) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "couple-option";
+                button.textContent = text;
+                button.addEventListener("click", () => {
+                    $$(".couple-option", options).forEach(item => item.disabled = true);
+                    button.style.borderColor = "var(--pink)";
+                    button.style.background = "var(--pink-soft)";
+                    coupleScore += score;
+                    setTimeout(() => {
+                        if (coupleIndex >= coupleRound.length - 1) finishCouple();
+                        else { coupleIndex += 1; renderCoupleQuestion(); }
+                    }, 260);
+                });
+                options.appendChild(button);
+            });
+        }
+
+        function finishCouple() {
+            const percent = Math.round(72 + (coupleScore / (coupleRound.length * 3)) * 28);
+            let title = "Kavga Edip Yine Sarılanlar";
+            let textResult = "Arada didişseniz de sevginin yolunu hemen buluyorsunuz. Petito bu ilişkiye iki patiyle onay verdi.";
+            if (percent >= 96) {
+                title = "Birbirini Yiyen Çift";
+                textResult = "Sevgi seviyeniz ölçüm cihazını bozdu. Berkay Eylül'ü seviyor, öpüyor, ısırıyor; Petito da bu tatlılığa nöbet tutuyor.";
+            } else if (percent >= 90) {
+                title = "Petito Onaylı Aşk";
+                textResult = "Aynı anda hem sevgili hem oyun arkadaşı olmayı başarmışsınız. Bambu bahçesi ve Petito size emanet.";
+            } else if (percent >= 82) {
+                title = "Aşırı Tatlı İkili";
+                textResult = "Bol kahkaha, bol sarılma, biraz da tatlı inat. Birbirinizin gününü güzelleştirmeyi iyi biliyorsunuz.";
+            }
+            latestCoupleResult = { percent, title, text: textResult };
+            state.coupleBest = Math.max(state.coupleBest || 0, percent);
+            saveState();
+            $("#coupleProgressBar").style.width = "100%";
+            $("#coupleQuizArea").classList.add("hidden");
+            $("#coupleResult").classList.remove("hidden");
+            $("#couplePercent").textContent = `${percent}%`;
+            $("#coupleResultTitle").textContent = title;
+            $("#coupleResultText").textContent = `${textResult} Şimdiye kadarki en iyi sonucunuz: %${state.coupleBest}.`;
+            rewardGame(14, 0, 0, "Eylül–Berkay testi tamamlandı");
+            confetti();
+            playPetSound("happy");
+        }
+
+        function wrapCanvasText(context, textValue, x, startY, maxWidth, lineHeight) {
+            const words = textValue.split(" ");
+            const lines = [];
+            let line = "";
+            words.forEach(word => {
+                const test = line ? `${line} ${word}` : word;
+                if (context.measureText(test).width > maxWidth && line) {
+                    lines.push(line);
+                    line = word;
+                } else line = test;
+            });
+            if (line) lines.push(line);
+            lines.forEach((row, index) => context.fillText(row, x, startY + index * lineHeight));
+            return startY + lines.length * lineHeight;
+        }
+
+        function drawCoupleResultCard() {
+            const canvas = document.createElement("canvas");
+            canvas.width = 900;
+            canvas.height = 1100;
+            const context = canvas.getContext("2d");
+            const gradient = context.createLinearGradient(0, 0, 900, 1100);
+            gradient.addColorStop(0, "#211d36");
+            gradient.addColorStop(.55, "#4a2c50");
+            gradient.addColorStop(1, "#6f3d66");
+            context.fillStyle = gradient;
+            context.fillRect(0, 0, 900, 1100);
+            context.fillStyle = "rgba(255,255,255,.08)";
+            roundedCanvasRect(context, 65, 65, 770, 970, 46);
+            context.fill();
+
+            /* Sonuç kartındaki küçük Petito portresi yalnızca Canvas şekilleriyle çizilir. */
+            context.fillStyle = "#1a1921";
+            context.beginPath(); context.arc(365, 208, 58, 0, Math.PI * 2); context.fill();
+            context.beginPath(); context.arc(535, 208, 58, 0, Math.PI * 2); context.fill();
+            context.fillStyle = "#f7f3fa";
+            context.beginPath(); context.arc(450, 260, 125, 0, Math.PI * 2); context.fill();
+            context.fillStyle = "#24222f";
+            context.beginPath(); context.ellipse(402, 248, 31, 44, -.35, 0, Math.PI * 2); context.fill();
+            context.beginPath(); context.ellipse(498, 248, 31, 44, .35, 0, Math.PI * 2); context.fill();
+            context.fillStyle = "#ffffff";
+            context.beginPath(); context.arc(409, 243, 9, 0, Math.PI * 2); context.fill();
+            context.beginPath(); context.arc(491, 243, 9, 0, Math.PI * 2); context.fill();
+            context.fillStyle = "#24222f";
+            context.beginPath(); context.arc(450, 298, 15, 0, Math.PI * 2); context.fill();
+            context.strokeStyle = "#dc6fa1";
+            context.lineWidth = 7;
+            context.beginPath(); context.arc(450, 304, 44, .25, Math.PI - .25); context.stroke();
+
+            context.textAlign = "center";
+            context.fillStyle = "#c7bdfb";
+            context.font = "800 25px system-ui";
+            context.fillText("PETITO ONAYLI EYLÜL–BERKAY TESTİ", 450, 440);
+            context.fillStyle = "#ffffff";
+            context.font = "950 108px system-ui";
+            context.fillText(`${latestCoupleResult.percent}%`, 450, 570);
+            context.fillStyle = "#f0b3d0";
+            context.font = "850 46px system-ui";
+            wrapCanvasText(context, latestCoupleResult.title, 450, 650, 690, 58);
+            context.fillStyle = "#ded8e8";
+            context.font = "500 27px system-ui";
+            wrapCanvasText(context, latestCoupleResult.text, 450, 770, 680, 40);
+            context.fillStyle = "#ffffff";
+            context.font = "750 28px system-ui";
+            context.fillText("Berkay seni çok seviyor Eylül.", 450, 975);
+            context.fillStyle = "#bdb5cf";
+            context.font = "600 21px system-ui";
+            context.fillText("Eylül'ün Gelişim Atölyesi", 450, 1015);
+            return canvas;
+        }
+
+        $("#restartCouple").addEventListener("click", startCouple);
+        $("#shareCoupleResult").addEventListener("click", async () => {
+            await shareOrDownloadCanvas(drawCoupleResultCard(), "eylul-berkay-uyum-karti.png", "Eylül–Berkay uyum sonucu");
+        });
+
+        /* =========================================================
+           22) TEK DOSYADA UYGULAMA KURULUM DESTEĞİ
            Manifest çalışma anında Blob olarak üretilir. GitHub Pages'te
            Chrome/Edge kurulum olayını sunarsa özel düğme açılır.
         ========================================================= */
@@ -2764,7 +3975,8 @@
             start_url: location.pathname,
             scope: "./",
             display: "standalone",
-            background_color: "#f7f6fb",
+            /* Uygulama ilk açılışta gece modunda olduğu için açılış rengi de koyudur. */
+            background_color: "#171522",
             theme_color: "#7667e8",
             icons: [{ src: iconUrl, sizes: "any", type: "image/svg+xml", purpose: "any maskable" }]
         };
@@ -2796,6 +4008,12 @@
         renderShop();
         renderRoom();
         renderNails();
+        renderAdventureMap();
+        renderGarden();
+        renderMoodHistory();
+        renderChallengeHighScores();
+        startDoctor();
+        startCouple();
         $$('[data-photo-bg]').forEach(item => item.classList.toggle("selected", item.dataset.photoBg === state.photo.background));
         $$('[data-photo-pose]').forEach(item => item.classList.toggle("selected", item.dataset.photoPose === state.photo.pose));
         drawPetitoPhoto();
