@@ -646,6 +646,86 @@
         .couple-result p { max-width: 620px; margin: 0 auto 20px; color: var(--muted); }
         .couple-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
 
+        /* Petito Akademisi */
+        .academy-layout { display: grid; grid-template-columns: .42fr .58fr; gap: 22px; }
+        .academy-sidebar, .academy-stage { padding: 30px; }
+        .academy-sidebar h2 { font-size: clamp(34px,5vw,50px); }
+        .academy-lessons { display: grid; grid-template-columns: repeat(2,1fr); gap: 9px; margin-top: 20px; }
+        .academy-lesson { min-height: 85px; padding: 13px; border: 1px solid var(--border); border-radius: 15px; background: var(--surface-2); text-align: left; font-weight: 850; }
+        .academy-lesson small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; font-weight: 650; }
+        .academy-lesson.selected { color: white; border-color: transparent; background: linear-gradient(135deg,var(--purple),var(--pink)); }
+        .academy-lesson.selected small { color: rgba(255,255,255,.78); }
+        .academy-lesson.completed::after { content: "ROZET"; display: inline-block; margin-top: 7px; padding: 3px 6px; border-radius: 99px; color: #173f33; background: #9be0cc; font-size: 8px; }
+        .badge-shelf { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+        .academy-badge { padding: 8px 10px; border: 1px dashed var(--border); border-radius: 99px; color: var(--muted); background: var(--surface-2); font-size: 10px; font-weight: 800; }
+        .academy-badge.earned { color: #9be0cc; border-style: solid; border-color: var(--green); background: var(--green-soft); }
+        .academy-stage { min-height: 520px; background: radial-gradient(circle at 100% 0,rgba(73,165,139,.16),transparent 40%),var(--surface); }
+        .academy-stage h3 { min-height: 78px; margin: 18px 0 22px; font-size: clamp(24px,4vw,34px); }
+        .academy-progress { display: flex; gap: 7px; margin: 18px 0; }
+        .academy-progress span { flex: 1; height: 8px; border-radius: 99px; background: var(--surface-2); }
+        .academy-progress span.done { background: linear-gradient(90deg,var(--purple),var(--pink)); }
+        .academy-options { display: grid; gap: 10px; }
+
+        /* Petito'nun Okulu */
+        .school-layout { display: grid; grid-template-columns: .38fr .62fr; gap: 22px; }
+        .school-teacher, .school-classroom { padding: 30px; }
+        .school-teacher h2 { font-size: clamp(34px,5vw,50px); }
+        .school-subjects { display: grid; gap: 8px; margin: 20px 0; }
+        .school-subject { min-height: 48px; padding: 10px 13px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); text-align: left; font-weight: 800; }
+        .school-subject.selected { color: white; border-color: var(--purple); background: var(--purple); }
+        .school-board { min-height: 190px; padding: 24px; border: 9px solid #76563b; border-radius: 18px; color: #f5f0df; background: linear-gradient(145deg,#24483d,#18362e); box-shadow: inset 0 0 35px rgba(0,0,0,.28); }
+        .school-board small { color: #bad6ca; }
+        .school-board h3 { min-height: 85px; margin-top: 14px; font-size: clamp(23px,4vw,32px); }
+        .school-students { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin: 16px 0; }
+        .student-seat { min-height: 72px; display: grid; place-items: center; padding: 8px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); text-align: center; font-size: 10px; font-weight: 800; }
+        .student-seat::before { content: "P"; width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; color: white; background: linear-gradient(135deg,#24222f,var(--purple)); font-size: 11px; }
+        .school-options { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+
+        /* Petito Mutfakta */
+        .kitchen-layout { display: grid; grid-template-columns: .42fr .58fr; gap: 22px; }
+        .recipe-book, .kitchen-counter { padding: 30px; }
+        .recipe-book h2 { font-size: clamp(34px,5vw,50px); }
+        .recipe-list { display: grid; grid-template-columns: repeat(2,1fr); gap: 9px; margin: 20px 0; }
+        .recipe-button { min-height: 92px; padding: 13px; border: 1px solid var(--border); border-radius: 15px; background: var(--surface-2); text-align: left; font-weight: 850; }
+        .recipe-button small { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; }
+        .recipe-button.selected { color: white; border-color: transparent; background: linear-gradient(135deg,var(--orange),var(--pink)); }
+        .recipe-button.selected small { color: rgba(255,255,255,.8); }
+        .recipe-button.completed { box-shadow: inset 0 0 0 2px var(--green); }
+        .kitchen-scene { position: relative; min-height: 220px; display: grid; place-items: center; overflow: hidden; border-radius: 20px; background: linear-gradient(#d8c2f4 0 55%,#9f7756 56%); }
+        body.dark-mode .kitchen-scene { background: linear-gradient(#39334f 0 55%,#523e34 56%); }
+        .kitchen-window { position: absolute; top: 25px; left: 28px; width: 95px; height: 80px; border: 8px solid white; border-radius: 10px; background: linear-gradient(#8fcbed,#dff3ff); opacity: .85; }
+        .kitchen-pot { position: relative; z-index: 2; width: 155px; height: 92px; margin-top: 65px; border: 7px solid #373342; border-radius: 15px 15px 48px 48px; background: linear-gradient(145deg,#d8d5df,#777282); box-shadow: 0 15px 25px rgba(0,0,0,.25); }
+        .kitchen-pot::before { content: "PETITO"; position: absolute; inset: 25px 0 auto; color: #33303d; text-align: center; font-size: 12px; font-weight: 950; }
+        .kitchen-pot.cooking { animation: potCook .35s ease; }
+        @keyframes potCook { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+        .recipe-steps { display: flex; flex-wrap: wrap; gap: 7px; margin: 17px 0; }
+        .recipe-step { padding: 7px 9px; border-radius: 99px; color: var(--muted); background: var(--surface-2); font-size: 10px; font-weight: 800; }
+        .recipe-step.done { color: #9be0cc; background: var(--green-soft); }
+        .ingredient-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; }
+        .ingredient-button { min-height: 64px; padding: 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); font-weight: 800; }
+        .ingredient-button.used { color: #9be0cc; border-color: var(--green); background: var(--green-soft); }
+
+        /* Petito Rüya Dünyası */
+        .dream-layout { display: grid; grid-template-columns: .38fr .62fr; gap: 22px; }
+        .dream-journal, .dream-stage { padding: 30px; }
+        .dream-journal h2 { font-size: clamp(34px,5vw,50px); }
+        .dream-ending-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0; }
+        .dream-ending-chip { padding: 8px 10px; border: 1px solid var(--border); border-radius: 99px; color: var(--muted); background: var(--surface-2); font-size: 10px; }
+        .dream-ending-chip.found { color: #e8d9ff; border-color: var(--purple); background: var(--purple-soft); }
+        .dream-stage { position: relative; min-height: 540px; overflow: hidden; color: #f8f5ff; background: radial-gradient(circle at 78% 15%,#f2d6ff 0 5%,transparent 6%),radial-gradient(circle at 20% 18%,rgba(255,255,255,.75) 0 2px,transparent 3px),radial-gradient(circle at 42% 30%,rgba(255,255,255,.55) 0 2px,transparent 3px),linear-gradient(145deg,#17152d,#382c67 55%,#6b3d73); }
+        .dream-stage::before, .dream-stage::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.08); }
+        .dream-stage::before { width: 220px; height: 220px; right: -60px; bottom: -50px; }
+        .dream-stage::after { width: 120px; height: 120px; left: -35px; top: 90px; }
+        .dream-content { position: relative; z-index: 2; }
+        .dream-content h3 { min-height: 85px; margin: 18px 0 12px; font-size: clamp(27px,5vw,40px); }
+        .dream-content p { min-height: 75px; color: #d7d0e6; }
+        .dream-petito { position: relative; width: 130px; height: 100px; margin: 18px auto 24px; border-radius: 55% 55% 45% 45%; background: radial-gradient(circle at 34% 42%,#24222f 0 12%,transparent 13%),radial-gradient(circle at 66% 42%,#24222f 0 12%,transparent 13%),radial-gradient(circle at 50% 58%,#24222f 0 8%,transparent 9%),#f7f4fa; box-shadow: 0 18px 40px rgba(0,0,0,.3); }
+        .dream-petito::before, .dream-petito::after { content: ""; position: absolute; top: -15px; width: 48px; height: 48px; border-radius: 50%; background: #24222f; }
+        .dream-petito::before { left: 2px; } .dream-petito::after { right: 2px; }
+        .dream-options { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 18px; }
+        .dream-choice { min-height: 68px; padding: 13px; border: 1px solid rgba(255,255,255,.18); border-radius: 15px; color: white; background: rgba(255,255,255,.10); backdrop-filter: blur(10px); font-weight: 800; }
+        .dream-choice:hover { background: rgba(255,255,255,.18); }
+
         /* =========================================================
            10) BİLDİRİM, MODAL, KONFETİ
         ========================================================= */
@@ -665,7 +745,7 @@
         @media (max-width: 1050px) {
             .header-inner { flex-wrap: wrap; justify-content: space-between; padding: 11px 0; }
             .nav { order: 3; width: 100%; overflow-x: auto; justify-content: flex-start; padding-bottom: 3px; }
-            .hero, .game-layout, .wheel-layout, .pet-layout, .popit-layout, .house-layout, .pet-game-shell, .nail-layout, .milestone-layout, .photo-layout, .garden-layout, .mood-layout, .challenge-layout, .doctor-layout { grid-template-columns: 1fr; }
+            .hero, .game-layout, .wheel-layout, .pet-layout, .popit-layout, .house-layout, .pet-game-shell, .nail-layout, .milestone-layout, .photo-layout, .garden-layout, .mood-layout, .challenge-layout, .doctor-layout, .academy-layout, .school-layout, .kitchen-layout, .dream-layout { grid-template-columns: 1fr; }
             .adventure-map { grid-template-columns: repeat(2,1fr); }
             .stats, .games-grid { grid-template-columns: repeat(2,1fr); }
         }
@@ -697,9 +777,9 @@
             .mobile-nav button { min-width: 0; min-height: 54px; display: grid; place-items: center; gap: 2px; padding: 5px 2px; border-radius: 16px; color: var(--muted); background: transparent; font-size: 9px; font-weight: 850; }
             .mobile-nav button::before { display: block; color: currentColor; font-size: 17px; font-weight: 950; line-height: 1; }
             .mobile-nav button:nth-child(1)::before { content: "⌂"; }
-            .mobile-nav button:nth-child(2)::before { content: "Q"; }
+            .mobile-nav button:nth-child(2)::before { content: "A"; }
             .mobile-nav button:nth-child(3)::before { content: "P"; }
-            .mobile-nav button:nth-child(4)::before { content: "M"; }
+            .mobile-nav button:nth-child(4)::before { content: "O"; }
             .mobile-nav button:nth-child(5)::before { content: "R"; }
             .mobile-nav button.active { color: white; background: linear-gradient(135deg,var(--purple),var(--purple-dark)); }
 
@@ -747,7 +827,7 @@
             .photo-actions button:last-child { grid-column: auto; }
             .adventure-map { grid-template-columns: 1fr; }
             .region-card { min-height: 190px; }
-            .adventure-stage, .garden-info, .mood-picker, .mood-result, .challenge-sidebar, .challenge-card, .doctor-info, .doctor-case, .couple-card { padding: 22px; }
+            .adventure-stage, .garden-info, .mood-picker, .mood-result, .challenge-sidebar, .challenge-card, .doctor-info, .doctor-case, .couple-card, .academy-sidebar, .academy-stage, .school-teacher, .school-classroom, .recipe-book, .kitchen-counter, .dream-journal, .dream-stage { padding: 22px; }
             .adventure-options, .challenge-options, .couple-options { grid-template-columns: 1fr; }
             .garden-grid { grid-template-columns: repeat(2,1fr); padding: 12px; }
             .garden-plot { min-height: 230px; }
@@ -755,6 +835,10 @@
             .lifelines { grid-template-columns: 1fr; }
             .doctor-case h3, .challenge-question, .couple-question { min-height: 0; }
             .couple-result-actions { display: grid; }
+            .academy-lessons, .recipe-list { grid-template-columns: 1fr; }
+            .school-options, .dream-options { grid-template-columns: 1fr; }
+            .ingredient-grid { grid-template-columns: repeat(2,1fr); }
+            .dream-stage { min-height: 580px; }
         }
         @media (max-width: 430px) {
             .memory-grid { grid-template-columns: repeat(2,1fr); }
@@ -766,6 +850,8 @@
             .garden-grid { grid-template-columns: 1fr; }
             .mood-buttons { grid-template-columns: 1fr; }
             .mood-button:last-child { grid-column: auto; }
+            .school-students { grid-template-columns: repeat(2,1fr); }
+            .ingredient-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -788,6 +874,7 @@
                 <button type="button" class="nav-button" data-open="memoryPage">Komik Hafıza</button>
                 <button type="button" class="nav-button" data-open="petPage">Petito</button>
                 <button type="button" class="nav-button" data-open="adventurePage">Macera</button>
+                <button type="button" class="nav-button" data-open="academyPage">Akademi</button>
                 <button type="button" class="nav-button" data-open="challengePage">Bilgi Yarışması</button>
             </nav>
 
@@ -833,7 +920,7 @@
 
             <div class="section-head">
                 <div><span class="eyebrow">Oyun merkezi</span><h2>Bugün hangisini oynayalım?</h2></div>
-                <p>Yirmi iki oyun, Petito ve bitmeyen bir atölye.</p>
+                <p>Yirmi altı oyun, Petito ve bitmeyen bir atölye.</p>
             </div>
 
             <section class="games-grid">
@@ -859,6 +946,10 @@
                 <article class="game-card"><span class="game-code">YARIŞMA</span><h3>Gelişim Arenası</h3><p>Kolaydan üçüncü sınıf ölüm moduna kadar yarış, jokerleri kullan.</p><button class="primary" data-open="challengePage">Arenaya gir</button></article>
                 <article class="game-card"><span class="game-code">DOKTOR</span><h3>Petito Doktoru</h3><p>Belirtileri incele, doğru bakımı seç ve Petito'yu iyileştir.</p><button class="primary" data-open="doctorPage">Muayeneyi aç</button></article>
                 <article class="game-card"><span class="game-code">BERKAY</span><h3>Eylül–Berkay Testi</h3><p>Komik çift sorularını cevapla ve size özel sonuç kartını çıkar.</p><button class="primary" data-open="couplePage">Testi çöz</button></article>
+                <article class="game-card"><span class="game-code">AKADEMİ</span><h3>Petito Akademisi</h3><p>Petito'ya beslenme, uyku, paylaşma ve temizlik alışkanlıklarını öğret; rozetleri topla.</p><button class="primary" data-open="academyPage">Derse başla</button></article>
+                <article class="game-card"><span class="game-code">OKUL</span><h3>Petito'nun Okulu</h3><p>Yoklamayı al, sınıfa ders anlat, yıldızları topla ve Petito'ya karne hazırla.</p><button class="primary" data-open="schoolPage">Sınıfı aç</button></article>
+                <article class="game-card"><span class="game-code">MUTFAK</span><h3>Petito Mutfakta</h3><p>Malzemeleri doğru sırayla seç; bambulu tarifleri Petito'yla birlikte hazırla.</p><button class="primary" data-open="kitchenPage">Yemek yap</button></article>
+                <article class="game-card"><span class="game-code">RÜYA</span><h3>Petito Rüya Dünyası</h3><p>Petito'yu uyut, rüyasında seçimler yap ve birbirinden farklı sonları keşfet.</p><button class="primary" data-open="dreamPage">Rüyaya gir</button></article>
             </section>
 
             <article class="berkay-card">
@@ -995,6 +1086,10 @@
                         <button type="button" class="secondary" data-open="adventurePage">Maceraya çık</button>
                         <button type="button" class="secondary" data-open="gardenPage">Bambu bahçesi</button>
                         <button type="button" class="secondary" data-open="doctorPage">Doktora götür</button>
+                        <button type="button" class="secondary" data-open="academyPage">Akademiye git</button>
+                        <button type="button" class="secondary" data-open="schoolPage">Okula götür</button>
+                        <button type="button" class="secondary" data-open="kitchenPage">Mutfağa gir</button>
+                        <button type="button" class="secondary" data-open="dreamPage">Rüyaya yatır</button>
                         <button type="button" class="primary" data-open="photoPage">Fotoğrafını çek</button>
                     </div>
                 </section>
@@ -1351,15 +1446,150 @@
                 </article>
             </div>
         </section>
+
+        <!-- =====================================================
+             PETITO AKADEMİSİ
+        ====================================================== -->
+        <section class="page" id="academyPage">
+            <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
+            <div class="academy-layout">
+                <aside class="academy-sidebar panel">
+                    <span class="eyebrow">Eylül öğretir, Petito öğrenir</span>
+                    <h2>Petito Akademisi</h2>
+                    <p style="color:var(--muted)">Bir ders seç ve üç küçük durumda Petito'ya doğru alışkanlığı öğret. Tamamlanan her ders kalıcı bir rozet açar.</p>
+                    <div class="game-meta">
+                        <div class="meta-box"><small>Kazanılan rozet</small><strong id="academyBadgeCount">0 / 4</strong></div>
+                        <div class="meta-box"><small>Tamamlanan ders</small><strong id="academyAttemptCount">0</strong></div>
+                    </div>
+                    <div class="academy-lessons">
+                        <button type="button" class="academy-lesson" data-academy-lesson="nutrition">Bambu Beslenmesi<small>Dengeli öğün ve su</small></button>
+                        <button type="button" class="academy-lesson" data-academy-lesson="sleep">Tatlı Uykular<small>Uyku ve dinlenme rutini</small></button>
+                        <button type="button" class="academy-lesson" data-academy-lesson="sharing">Paylaşma Kulübü<small>Sıra bekleme ve empati</small></button>
+                        <button type="button" class="academy-lesson" data-academy-lesson="cleaning">Pırıl Pırıl Petito<small>Temizlik ve öz bakım</small></button>
+                    </div>
+                    <div class="badge-shelf" id="academyBadgeShelf"></div>
+                </aside>
+                <article class="academy-stage panel">
+                    <span class="question-label" id="academyLessonLabel">Akademi kayıt masası</span>
+                    <div class="academy-progress" id="academyProgress"><span></span><span></span><span></span></div>
+                    <h3 id="academyQuestion">Soldan bir ders seç. Eylül öğretmen olunca Petito'nun öğrenemeyeceği şey yok.</h3>
+                    <div class="academy-options" id="academyOptions"></div>
+                    <div class="feedback" id="academyFeedback"></div>
+                    <button type="button" class="primary next-button hidden" id="academyNext">Sonraki durum</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PETITO'NUN OKULU
+        ====================================================== -->
+        <section class="page" id="schoolPage">
+            <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
+            <div class="school-layout">
+                <aside class="school-teacher panel">
+                    <span class="eyebrow">Öğretmen Eylül'ün sınıfı</span>
+                    <h2>Petito'nun Okulu</h2>
+                    <p style="color:var(--muted)">Ders alanını seç, yoklamayı al ve beş soruluk okul gününü tamamlayıp karneyi hazırla.</p>
+                    <div class="game-meta">
+                        <div class="meta-box"><small>Okul günü</small><strong id="schoolDayCount">0</strong></div>
+                        <div class="meta-box"><small>En iyi yıldız</small><strong id="schoolBestStars">0 / 5</strong></div>
+                    </div>
+                    <div class="school-subjects">
+                        <button type="button" class="school-subject selected" data-school-subject="mixed">Karışık Ders Günü</button>
+                        <button type="button" class="school-subject" data-school-subject="language">Dil ve Hikâye</button>
+                        <button type="button" class="school-subject" data-school-subject="math">Sayı ve Düşünme</button>
+                        <button type="button" class="school-subject" data-school-subject="social">Duygu ve Arkadaşlık</button>
+                        <button type="button" class="school-subject" data-school-subject="art">Oyun ve Sanat</button>
+                    </div>
+                    <button type="button" class="primary" id="startSchoolDay" style="width:100%">Yoklamayı al ve başla</button>
+                    <div class="meta-box" style="margin-top:10px"><small>Son karne</small><strong id="schoolLastGrade">Henüz yok</strong></div>
+                </aside>
+                <article class="school-classroom panel">
+                    <div class="school-board">
+                        <small id="schoolCounter">Ders başlamadı</small>
+                        <h3 id="schoolQuestion">Petito, Mino, Pofuduk ve Limon sıralarında Eylül öğretmeni bekliyor.</h3>
+                    </div>
+                    <div class="school-students" aria-label="Sınıftaki öğrenciler">
+                        <div class="student-seat">Petito</div><div class="student-seat">Mino</div><div class="student-seat">Pofuduk</div><div class="student-seat">Limon</div>
+                    </div>
+                    <div class="school-options" id="schoolOptions"></div>
+                    <div class="feedback" id="schoolFeedback"></div>
+                    <button type="button" class="primary next-button hidden" id="schoolNext">Sonraki soru</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PETITO MUTFAKTA
+        ====================================================== -->
+        <section class="page" id="kitchenPage">
+            <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
+            <div class="kitchen-layout">
+                <aside class="recipe-book panel">
+                    <span class="eyebrow">Sınırsız malzemeli panda mutfağı</span>
+                    <h2>Petito Mutfakta</h2>
+                    <p style="color:var(--muted)">Tarifi seç ve malzemeleri tarifteki sırayla tencereye ekle. Yanlış malzeme tencereyi biraz kızdırır.</p>
+                    <div class="game-meta">
+                        <div class="meta-box"><small>Hazırlanan yemek</small><strong id="kitchenMealCount">0</strong></div>
+                        <div class="meta-box"><small>Öğrenilen tarif</small><strong id="kitchenRecipeCount">0 / 4</strong></div>
+                    </div>
+                    <div class="recipe-list">
+                        <button type="button" class="recipe-button" data-recipe="smoothie">Bambu Smoothie<small>Serin ve tatlı</small></button>
+                        <button type="button" class="recipe-button" data-recipe="cookie">Panda Kurabiyesi<small>Minik panda yüzleri</small></button>
+                        <button type="button" class="recipe-button" data-recipe="fruit">Renkli Meyve Tabağı<small>Dört renkli tabak</small></button>
+                        <button type="button" class="recipe-button" data-recipe="soup">Bambu Çorbası<small>Sıcacık bir kase</small></button>
+                    </div>
+                    <button type="button" class="secondary" id="kitchenReset" style="width:100%">Tarifi baştan hazırla</button>
+                </aside>
+                <article class="kitchen-counter panel">
+                    <div class="kitchen-scene"><div class="kitchen-window"></div><div class="kitchen-pot" id="kitchenPot"></div></div>
+                    <span class="question-label" id="kitchenRecipeLabel" style="display:block;margin-top:18px">Tarif defteri kapalı</span>
+                    <h3 id="kitchenInstruction" style="margin-top:8px;font-size:clamp(24px,4vw,34px)">Soldan Petito'yla yapmak istediğin tarifi seç.</h3>
+                    <div class="recipe-steps" id="recipeSteps"></div>
+                    <div class="ingredient-grid" id="ingredientGrid"></div>
+                    <div class="feedback" id="kitchenFeedback"></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PETITO RÜYA DÜNYASI
+        ====================================================== -->
+        <section class="page" id="dreamPage">
+            <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
+            <div class="dream-layout">
+                <aside class="dream-journal panel">
+                    <span class="eyebrow">Her uykuda başka bir hikâye</span>
+                    <h2>Petito Rüya Dünyası</h2>
+                    <p style="color:var(--muted)">Petito'yu uyut, rüyadaki seçimleri yap ve on iki farklı rüya sonunu günlüğe ekle.</p>
+                    <div class="game-meta">
+                        <div class="meta-box"><small>Rüya yolculuğu</small><strong id="dreamJourneyCount">0</strong></div>
+                        <div class="meta-box"><small>Bulunan son</small><strong id="dreamEndingCount">0 / 12</strong></div>
+                    </div>
+                    <div class="dream-ending-list" id="dreamEndingList"></div>
+                    <button type="button" class="primary" id="startDream" style="width:100%">Petito'yu uyut</button>
+                    <button type="button" class="secondary" id="dreamSoundToggle" style="width:100%;margin-top:8px">Ninni sesi: Açık</button>
+                </aside>
+                <article class="dream-stage panel">
+                    <div class="dream-content">
+                        <span class="question-label" id="dreamWorldLabel" style="color:#c9bdf5">Rüya kapısı kapalı</span>
+                        <div class="dream-petito"></div>
+                        <h3 id="dreamTitle">Petito yastığına kıvrılmış, Eylül'ün onu uyutmasını bekliyor.</h3>
+                        <p id="dreamText">Her yolculukta rastgele bir rüya dünyası açılır. Seçimlerin rüyanın sonunu değiştirir.</p>
+                        <div class="dream-options" id="dreamOptions"></div>
+                    </div>
+                </article>
+            </div>
+        </section>
     </main>
 
     <!-- iPhone'da başparmakla kolay kullanım için sabit alt gezinme -->
     <nav class="mobile-nav" aria-label="Mobil hızlı menü">
         <button type="button" class="active" data-open="homePage">Ana</button>
-        <button type="button" data-open="challengePage">Yarışma</button>
+        <button type="button" data-open="academyPage">Akademi</button>
         <button type="button" data-open="petPage">Petito</button>
-        <button type="button" data-open="adventurePage">Macera</button>
-        <button type="button" data-open="moodPage">Ruhum</button>
+        <button type="button" data-open="schoolPage">Okul</button>
+        <button type="button" data-open="dreamPage">Rüya</button>
     </nav>
 
     <div class="toast" id="toast" aria-live="polite"></div>
@@ -1400,7 +1630,7 @@
 
         /* ---------- Oyuncu kaydı ---------- */
         const defaultState = {
-            storageVersion: 4,
+            storageVersion: 5,
             xp: 0,
             games: 0,
             correct: 0,
@@ -1434,7 +1664,12 @@
             garden: { inventory: 0, plots: [null, null, null, null, null, null] },
             mood: { last: null, history: [] },
             challengeHighScores: { easy: 0, medium: 0, hard: 0, death: 0 },
-            coupleBest: 0
+            coupleBest: 0,
+            /* Petito'nun yeni eğitim ve yaşam alanlarındaki kalıcı ilerleme. */
+            academy: { completed: [], attempts: 0 },
+            school: { days: 0, bestStars: 0, lastGrade: "Henüz yok" },
+            kitchen: { completed: [], meals: 0 },
+            dream: { endings: [], journeys: 0 }
         };
 
         function loadState() {
@@ -1443,11 +1678,10 @@
                 /* JSON kopyası eski iPhone/Safari sürümlerinde structuredClone'dan daha uyumludur. */
                 const freshState = JSON.parse(JSON.stringify(defaultState));
                 if (!saved) return freshState;
-                /* Eski sürümden gelen kaydı yeni varsayılan gece moduna bir kez taşır. */
-                if (saved && saved.storageVersion !== 4) {
-                    saved.storageVersion = 4;
-                    saved.dark = true;
-                }
+                /* Yalnızca gece modu eklenmeden önceki kayıtlar karanlık temaya taşınır. */
+                const previousStorageVersion = Number(saved.storageVersion || 0);
+                if (previousStorageVersion < 4) saved.dark = true;
+                saved.storageVersion = 5;
                 const result = {
                     ...freshState,
                     ...saved,
@@ -1472,7 +1706,23 @@
                         ...(saved.mood || {}),
                         history: Array.isArray(saved.mood?.history) ? saved.mood.history.slice(0, 7) : []
                     },
-                    challengeHighScores: { ...defaultState.challengeHighScores, ...(saved.challengeHighScores || {}) }
+                    challengeHighScores: { ...defaultState.challengeHighScores, ...(saved.challengeHighScores || {}) },
+                    academy: {
+                        ...defaultState.academy,
+                        ...(saved.academy || {}),
+                        completed: Array.isArray(saved.academy?.completed) ? [...new Set(saved.academy.completed)] : []
+                    },
+                    school: { ...defaultState.school, ...(saved.school || {}) },
+                    kitchen: {
+                        ...defaultState.kitchen,
+                        ...(saved.kitchen || {}),
+                        completed: Array.isArray(saved.kitchen?.completed) ? [...new Set(saved.kitchen.completed)] : []
+                    },
+                    dream: {
+                        ...defaultState.dream,
+                        ...(saved.dream || {}),
+                        endings: Array.isArray(saved.dream?.endings) ? [...new Set(saved.dream.endings)].slice(0, 12) : []
+                    }
                 };
                 if (result.dailyDate !== new Date().toDateString()) {
                     result.dailyDate = new Date().toDateString();
@@ -1561,6 +1811,10 @@
             if (pageId === "gardenPage") renderGarden();
             if (pageId === "moodPage") renderMoodHistory();
             if (pageId === "challengePage") renderChallengeHighScores();
+            if (pageId === "academyPage") renderAcademy();
+            if (pageId === "schoolPage") renderSchoolStats();
+            if (pageId === "kitchenPage") renderKitchenStats();
+            if (pageId === "dreamPage") renderDreamJournal();
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
@@ -3960,6 +4214,577 @@
         });
 
         /* =========================================================
+           25) PETITO AKADEMİSİ
+           Dört dersin her biri üç kısa durumdan oluşur. En az iki doğru
+           cevap veren Eylül, ilgili rozeti kalıcı olarak Petito'ya kazandırır.
+        ========================================================= */
+        const academyLessons = {
+            nutrition: {
+                title: "Bambu Beslenmesi", badge: "Bambu Ustası", boost: { fullness: 18 },
+                questions: [
+                    { q: "Petito oyun oynarken öğle öğününü unuttu. Ona ne öğretmelisin?", choices: ["Oyuna kısa mola verip düzenli öğününü yemeyi", "Akşama kadar hiçbir şey yememeyi", "Sadece şekerle doymayı", "Yemeği ceza olarak görmeyi"], a: 0, note: "Düzenli öğün, oyun ve dinlenme rutininin önemli bir parçasıdır." },
+                    { q: "Koşudan dönen Petito'nun ilk ihtiyacı hangisidir?", choices: ["Temiz su içmek ve biraz dinlenmek", "Susuz biçimde yeniden koşmak", "Suyunu saklamak", "Yalnızca tatlı yemek"], a: 0, note: "Hareket sonrasında su ve dinlenme vücudun toparlanmasına yardım eder." },
+                    { q: "Petito tabağındaki yeni yiyeceği denemekten çekiniyor. En iyi yaklaşım nedir?", choices: ["Küçük bir miktarı baskı kurmadan denemesine fırsat vermek", "Zorla yedirmek", "Yemezse onunla alay etmek", "Bütün öğünleri kaldırmak"], a: 0, note: "Yeni yiyecekler sakin, sabırlı ve baskısız biçimde tanıtılabilir." }
+                ]
+            },
+            sleep: {
+                title: "Tatlı Uykular", badge: "Uyku Bulutu", boost: { energy: 20 },
+                questions: [
+                    { q: "Uyku saati yaklaşınca Petito'nun odasında ne yapmalısın?", choices: ["Işığı azaltıp sakin bir rutin başlatmak", "En hareketli oyunu açmak", "Her gece farklı saatte yatırmak", "Yüksek sesli müzik açmak"], a: 0, note: "Öngörülebilir ve sakin rutin uykuya geçişi kolaylaştırır." },
+                    { q: "Petito yatağa girdi ama oyuncağını bırakmak istemiyor. Ne öğretirsin?", choices: ["Oyuncağına iyi geceler deyip sabah yeniden oynayabileceğini", "Uyumaması gerektiğini", "Bütün oyuncakları çöpe atmayı", "Yatağı ceza olarak kullanmayı"], a: 0, note: "Geçişi açıklamak ve güven vermek uyku rutinini destekler." },
+                    { q: "Petito sabah hâlâ çok yorgun uyanıyor. Günlük düzende neye bakarsın?", choices: ["Yeterli ve düzenli uyuyup uyumadığına", "Daha geç yatmasına", "Hiç mola vermemesine", "Gece boyunca oyun oynamasına"], a: 0, note: "Yeterli süre ve tutarlı saatler dinlendirici uykunun temelidir." }
+                ]
+            },
+            sharing: {
+                title: "Paylaşma Kulübü", badge: "İyi Arkadaş", boost: { happiness: 20 },
+                questions: [
+                    { q: "Mino, Petito'nun topuyla oynamak istiyor. Petito ne yapabilir?", choices: ["Sırayla oynamayı teklif edebilir", "Topu saklayıp arkadaşını itebilir", "Mino'yla alay edebilir", "Oyunu tamamen bozabilir"], a: 0, note: "Sıra sistemi hem sınırı korur hem ortak oyunu mümkün kılar." },
+                    { q: "Arkadaşı oyunda kaybettiği için üzülüyor. Petito'ya ne öğretirsin?", choices: ["Duygusunu fark edip yanında olmayı", "Onunla dalga geçmeyi", "Hemen uzaklaşmayı", "Üzgün olmasını yasaklamayı"], a: 0, note: "Duyguyu fark etmek ve destek olmak empatinin parçasıdır." },
+                    { q: "İki panda aynı boya kalemini istiyor. En uygun çözüm hangisidir?", choices: ["Sırayla kullanmak veya başka renk seçmek", "Kalemi kırmak", "Birbirine bağırmak", "Resim etkinliğini iptal etmek"], a: 0, note: "Alternatif üretmek çocukların sosyal problem çözmesini destekler." }
+                ]
+            },
+            cleaning: {
+                title: "Pırıl Pırıl Petito", badge: "Temizlik Yıldızı", boost: { cleanliness: 22 },
+                questions: [
+                    { q: "Bahçeden gelen Petito'nun patileri çamurlu. İlk işi ne olmalı?", choices: ["Patilerini nazikçe temizlemek", "Çamurla yatağa girmek", "Kirli patisini yüzüne sürmek", "Temizliği günlerce ertelemek"], a: 0, note: "Dışarıdan sonra el ve pati temizliği sağlıklı bir alışkanlıktır." },
+                    { q: "Petito yemek hazırlamadan önce ne yapmalı?", choices: ["Patilerini yıkamalı", "Oyuncaklarını tencereye koymalı", "Masayı kirletmeli", "Suyunu yere dökmeli"], a: 0, note: "Yemek öncesi temizlik basit ama önemli bir öz bakım adımıdır." },
+                    { q: "Oyun bitince sınıftaki malzemeler dağınık kaldı. Petito ne yapmalı?", choices: ["Malzemeleri yerlerine koymaya yardım etmeli", "Hepsini yerde bırakmalı", "Başkasını suçlamalı", "Üstlerine basmalı"], a: 0, note: "Kullandığı malzemeyi toplamak sorumluluk ve düzen alışkanlığı kazandırır." }
+                ]
+            }
+        };
+
+        let academyLessonKey = null;
+        let academyQuestionIndex = 0;
+        let academyCorrect = 0;
+        let academyLocked = true;
+
+        function renderAcademy() {
+            const completed = state.academy.completed || [];
+            $("#academyBadgeCount").textContent = `${completed.length} / 4`;
+            $("#academyAttemptCount").textContent = state.academy.attempts || 0;
+            $$("[data-academy-lesson]").forEach(button => {
+                button.classList.toggle("completed", completed.includes(button.dataset.academyLesson));
+                button.classList.toggle("selected", button.dataset.academyLesson === academyLessonKey);
+            });
+            const shelf = $("#academyBadgeShelf");
+            shelf.innerHTML = "";
+            Object.entries(academyLessons).forEach(([key, lesson]) => {
+                const badge = document.createElement("span");
+                badge.className = `academy-badge ${completed.includes(key) ? "earned" : ""}`;
+                badge.textContent = completed.includes(key) ? lesson.badge : "Kilitli rozet";
+                shelf.appendChild(badge);
+            });
+        }
+
+        function startAcademyLesson(key) {
+            academyLessonKey = key;
+            academyQuestionIndex = 0;
+            academyCorrect = 0;
+            academyLocked = false;
+            renderAcademy();
+            renderAcademyQuestion();
+        }
+
+        function renderAcademyQuestion() {
+            const lesson = academyLessons[academyLessonKey];
+            const current = lesson.questions[academyQuestionIndex];
+            academyLocked = false;
+            $("#academyLessonLabel").textContent = `${lesson.title} • Durum ${academyQuestionIndex + 1} / 3`;
+            $("#academyQuestion").textContent = current.q;
+            $("#academyFeedback").textContent = "";
+            $("#academyFeedback").className = "feedback";
+            $("#academyNext").classList.add("hidden");
+            $$("#academyProgress span").forEach((dot, index) => dot.classList.toggle("done", index < academyQuestionIndex));
+            const options = $("#academyOptions");
+            options.innerHTML = "";
+            shuffle(current.choices.map((text, originalIndex) => ({ text, originalIndex }))).forEach(item => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "option";
+                button.textContent = item.text;
+                button.dataset.answerIndex = item.originalIndex;
+                button.addEventListener("click", () => answerAcademy(item.originalIndex));
+                options.appendChild(button);
+            });
+        }
+
+        function answerAcademy(selectedIndex) {
+            if (academyLocked || !academyLessonKey) return;
+            academyLocked = true;
+            const current = academyLessons[academyLessonKey].questions[academyQuestionIndex];
+            const correct = selectedIndex === current.a;
+            $$(".option", $("#academyOptions")).forEach(button => {
+                button.disabled = true;
+                const index = Number(button.dataset.answerIndex);
+                if (index === current.a) button.classList.add("correct");
+                if (index === selectedIndex && !correct) button.classList.add("wrong");
+            });
+            if (correct) academyCorrect += 1;
+            $("#academyFeedback").textContent = `${correct ? "Petito doğru öğrendi." : "Petito bu kez biraz karıştırdı."} ${current.note}`;
+            $("#academyFeedback").className = `feedback show ${correct ? "success" : "error"}`;
+            $("#academyNext").textContent = academyQuestionIndex === 2 ? "Dersi tamamla" : "Sonraki durum";
+            $("#academyNext").classList.remove("hidden");
+            if (correct) playPetSound("happy");
+        }
+
+        function finishAcademyLesson() {
+            const lesson = academyLessons[academyLessonKey];
+            const passed = academyCorrect >= 2;
+            state.academy.attempts += 1;
+            if (passed && !state.academy.completed.includes(academyLessonKey)) state.academy.completed.push(academyLessonKey);
+            if (passed) {
+                Object.entries(lesson.boost).forEach(([need, amount]) => state.pet[need] = clamp(state.pet[need] + amount));
+                state.pet.lastUpdate = Date.now();
+                state.pet.lastProblem = null;
+            }
+            saveState();
+            renderPet();
+            renderAcademy();
+            $$("#academyProgress span").forEach(dot => dot.classList.add("done"));
+            $("#academyLessonLabel").textContent = passed ? "Yeni rozet kazanıldı" : "Ders tekrarı hazır";
+            $("#academyQuestion").textContent = passed ? `${lesson.badge} rozeti Petito'nun akademi defterine işlendi.` : `Petito ${academyCorrect} doğru yaptı. Rozet için bu dersi bir kez daha deneyebilirsiniz.`;
+            $("#academyOptions").innerHTML = "";
+            $("#academyFeedback").textContent = passed ? "Öğretmen Eylül bu işi biliyor." : "Ders kartına dokunarak hemen yeniden başlayabilirsin.";
+            $("#academyFeedback").className = `feedback show ${passed ? "success" : ""}`;
+            $("#academyNext").classList.add("hidden");
+            rewardGame(passed ? 12 : 4, 0, academyCorrect, `${lesson.title} tamamlandı`);
+            if (passed) { confetti(); playPetSound("happy"); }
+        }
+
+        $$("[data-academy-lesson]").forEach(button => button.addEventListener("click", () => startAcademyLesson(button.dataset.academyLesson)));
+        $("#academyNext").addEventListener("click", () => {
+            if (academyQuestionIndex >= 2) finishAcademyLesson();
+            else { academyQuestionIndex += 1; renderAcademyQuestion(); }
+        });
+
+        /* =========================================================
+           26) PETITO'NUN OKULU
+           Beş soruluk okul günü seçilen ders havuzundan hazırlanır. Sonuç,
+           yıldız sayısı ve karne bilgisi cihazda saklanır.
+        ========================================================= */
+        const schoolQuestions = [
+            { subject: "language", q: "'Küçük panda bahçede bambu topladı.' cümlesinde işi yapan kimdir?", choices: ["Küçük panda", "Bahçe", "Bambu", "Toplamak"], a: 0, note: "Cümlede bambu toplama işini yapan küçük pandadır." },
+            { subject: "language", q: "Bir hikâyeyi anlatırken olayların doğru dizilimi hangisidir?", choices: ["Başlangıç, gelişme, sonuç", "Sonuç, başlangıç, gelişme", "Yalnızca sonuç", "Karışık sahneler"], a: 0, note: "Sıralı anlatım hikâyenin anlaşılmasını kolaylaştırır." },
+            { subject: "language", q: "'Mutlu' sözcüğüne en yakın anlamlı sözcük hangisidir?", choices: ["Neşeli", "Kızgın", "Yorgun", "Karanlık"], a: 0, note: "Neşeli ve mutlu benzer duyguları anlatır." },
+            { subject: "language", q: "Petito bir masala nasıl başlayabilir?", choices: ["Bir varmış bir yokmuş", "Sonra hepsi bitti", "Cevap dört", "Sessiz olun"], a: 0, note: "Masallar çoğu zaman dikkat çeken bir başlangıç kalıbıyla açılır." },
+            { subject: "language", q: "Uyaklı olan sözcük çifti hangisidir?", choices: ["Top–pop", "Panda–masa", "Su–kalem", "Ev–bambu"], a: 0, note: "Top ve pop sözcüklerinin son sesleri aynıdır." },
+            { subject: "language", q: "Petito arkadaşına bir şey sorarken cümlenin sonuna hangi işaret gelir?", choices: ["Soru işareti", "Virgül", "İki nokta", "Kesme işareti"], a: 0, note: "Soru bildiren cümleler soru işaretiyle tamamlanır." },
+            { subject: "math", q: "Petito'nun 3 bambusu vardı, Eylül 2 bambu daha verdi. Toplam kaç oldu?", choices: ["5", "4", "6", "1"], a: 0, note: "Üç ile ikinin toplamı beştir." },
+            { subject: "math", q: "Dört pandadan biri uykuya gitti. Sınıfta kaç panda kaldı?", choices: ["3", "2", "4", "5"], a: 0, note: "Dörtten bir çıkınca üç kalır." },
+            { subject: "math", q: "2, 4, 6 dizisinde sıradaki sayı hangisidir?", choices: ["8", "7", "10", "5"], a: 0, note: "Dizi her adımda iki artıyor." },
+            { subject: "math", q: "Hangisi diğerlerinden daha uzundur?", choices: ["10 santimetrelik kalem", "5 santimetrelik silgi", "3 santimetrelik küp", "2 santimetrelik taş"], a: 0, note: "On santimetre diğer ölçülerden büyüktür." },
+            { subject: "math", q: "Bir üçgenin kaç köşesi vardır?", choices: ["3", "2", "4", "5"], a: 0, note: "Üçgenin üç kenarı ve üç köşesi vardır." },
+            { subject: "math", q: "Petito iki tabağa dörder çilek koydu. Toplam kaç çilek kullandı?", choices: ["8", "6", "4", "10"], a: 0, note: "Dört artı dört sekiz eder." },
+            { subject: "social", q: "Mino konuşurken Petito ne yapmalı?", choices: ["Sözünü bitirmesini dinlemeli", "Sürekli araya girmeli", "Arkasını dönmeli", "Onunla dalga geçmeli"], a: 0, note: "Sırayla konuşmak ve dinlemek saygılı iletişimin parçasıdır." },
+            { subject: "social", q: "Pofuduk oyuncağını kaybetti ve üzgün. Petito ne söyleyebilir?", choices: ["İstersen birlikte arayabiliriz", "Bana ne", "Ağlama", "Bir daha getirme"], a: 0, note: "Yardım teklif etmek empati ve arkadaşlığı destekler." },
+            { subject: "social", q: "Petito sinirlendiğinde ilk olarak ne deneyebilir?", choices: ["Durup yavaş nefes almak", "Arkadaşını itmek", "Eşyaları fırlatmak", "Bağırmaya devam etmek"], a: 0, note: "Durmak ve nefese odaklanmak sakinleşmek için güvenli bir başlangıçtır." },
+            { subject: "social", q: "Oyunda kurala uymayan bir arkadaşına nasıl yaklaşabilir?", choices: ["Kuralı sakin biçimde hatırlatabilir", "Onu oyundan itebilir", "Hakaret edebilir", "Oyuncağı kırabilir"], a: 0, note: "Açık ve sakin iletişim çatışmayı büyütmeden çözüm arar." },
+            { subject: "social", q: "Limon yeni geldiği için çekiniyor. Petito ne yapabilir?", choices: ["Onu oyuna davet edebilir", "Görmezden gelebilir", "Adıyla dalga geçebilir", "Tek başına bırakabilir"], a: 0, note: "Oyuna davet etmek yeni gelen çocuğun gruba katılmasını kolaylaştırır." },
+            { subject: "social", q: "İki arkadaş aynı anda kaydırağa binmek istiyor. Çözüm nedir?", choices: ["Sıraya girmek", "Birbirini çekmek", "Kaydırağı kapatmak", "Kavga etmek"], a: 0, note: "Sıra beklemek ortak alanın güvenli kullanılmasını sağlar." },
+            { subject: "art", q: "Kırmızı ve sarı boya karışınca hangi renk oluşur?", choices: ["Turuncu", "Yeşil", "Mor", "Siyah"], a: 0, note: "Kırmızı ile sarı karıştığında turuncu oluşur." },
+            { subject: "art", q: "Oyun hamurunu sıkmak ve yuvarlamak en çok neyi çalıştırır?", choices: ["El kaslarını", "İşitmeyi", "Koku almayı", "Koşu hızını"], a: 0, note: "Hamur çalışmaları küçük kasları ve el kontrolünü destekler." },
+            { subject: "art", q: "Müzik hızlanınca Petito hareketini nasıl değiştirebilir?", choices: ["Ritme uygun hızlandırabilir", "Tamamen donabilir", "Müziği duymamış gibi yapabilir", "Malzemeleri atabilir"], a: 0, note: "Beden hareketini ritme uyarlamak müzik ve hareket farkındalığıdır." },
+            { subject: "art", q: "Bir resmi tamamlamanın tek bir doğru yolu var mıdır?", choices: ["Hayır, farklı fikirler kullanılabilir", "Evet, herkes aynı resmi yapmalı", "Yalnızca öğretmen çizebilir", "Renk kullanmak yasaktır"], a: 0, note: "Sanat etkinlikleri özgün seçim ve yaratıcılığa alan açar." },
+            { subject: "art", q: "Makas kullanırken en önemli kural hangisidir?", choices: ["Oturup dikkatli kullanmak ve ucunu kimseye çevirmemek", "Koşarken kesmek", "Makasla şaka yapmak", "Kapalı gözle kesmek"], a: 0, note: "Araç güvenliği sanat etkinliğinin ilk koşuludur." },
+            { subject: "art", q: "Davul, marakas ve zilin ortak özelliği nedir?", choices: ["Ritim oluşturmaları", "Resim çizmeleri", "Yenilmeleri", "Suyu taşımaları"], a: 0, note: "Bu araçların tümü ritim üretmek için kullanılabilir." }
+        ];
+
+        const schoolSubjectLabels = { mixed: "Karışık Ders Günü", language: "Dil ve Hikâye", math: "Sayı ve Düşünme", social: "Duygu ve Arkadaşlık", art: "Oyun ve Sanat" };
+        let schoolSubject = "mixed";
+        let schoolRound = [];
+        let schoolIndex = 0;
+        let schoolStars = 0;
+        let schoolLocked = true;
+        let schoolRunning = false;
+
+        function renderSchoolStats() {
+            $("#schoolDayCount").textContent = state.school.days || 0;
+            $("#schoolBestStars").textContent = `${state.school.bestStars || 0} / 5`;
+            $("#schoolLastGrade").textContent = state.school.lastGrade || "Henüz yok";
+        }
+
+        function startSchoolDay() {
+            const pool = schoolSubject === "mixed" ? schoolQuestions : schoolQuestions.filter(item => item.subject === schoolSubject);
+            schoolRound = shuffle(pool).slice(0, 5);
+            schoolIndex = 0;
+            schoolStars = 0;
+            schoolRunning = true;
+            schoolLocked = false;
+            $("#startSchoolDay").textContent = "Okul gününü yeniden başlat";
+            showToast("Yoklama tamam: Petito, Mino, Pofuduk ve Limon sınıfta");
+            renderSchoolQuestion();
+        }
+
+        function renderSchoolQuestion() {
+            const current = schoolRound[schoolIndex];
+            schoolLocked = false;
+            $("#schoolCounter").textContent = `${schoolSubjectLabels[schoolSubject]} • ${schoolIndex + 1} / 5 • ${schoolStars} yıldız`;
+            $("#schoolQuestion").textContent = current.q;
+            $("#schoolFeedback").textContent = "";
+            $("#schoolFeedback").className = "feedback";
+            $("#schoolNext").classList.add("hidden");
+            const options = $("#schoolOptions");
+            options.innerHTML = "";
+            shuffle(current.choices.map((text, originalIndex) => ({ text, originalIndex }))).forEach(item => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "option";
+                button.textContent = item.text;
+                button.dataset.answerIndex = item.originalIndex;
+                button.addEventListener("click", () => answerSchool(item.originalIndex));
+                options.appendChild(button);
+            });
+        }
+
+        function answerSchool(selectedIndex) {
+            if (!schoolRunning || schoolLocked) return;
+            schoolLocked = true;
+            const current = schoolRound[schoolIndex];
+            const correct = selectedIndex === current.a;
+            $$(".option", $("#schoolOptions")).forEach(button => {
+                button.disabled = true;
+                const index = Number(button.dataset.answerIndex);
+                if (index === current.a) button.classList.add("correct");
+                if (index === selectedIndex && !correct) button.classList.add("wrong");
+            });
+            if (correct) schoolStars += 1;
+            $("#schoolFeedback").textContent = `${correct ? "Sınıftan bir yıldız geldi." : "Sınıf bu soruyu birlikte öğrendi."} ${current.note}`;
+            $("#schoolFeedback").className = `feedback show ${correct ? "success" : "error"}`;
+            $("#schoolNext").textContent = schoolIndex === 4 ? "Karneyi hazırla" : "Sonraki soru";
+            $("#schoolNext").classList.remove("hidden");
+            if (correct) playPetSound("happy");
+        }
+
+        function finishSchoolDay() {
+            schoolRunning = false;
+            schoolLocked = true;
+            const grade = schoolStars === 5 ? "Pekiyi" : schoolStars === 4 ? "Çok iyi" : schoolStars === 3 ? "İyi" : schoolStars === 2 ? "Gelişiyor" : "Birlikte tekrar";
+            state.school.days += 1;
+            state.school.bestStars = Math.max(state.school.bestStars || 0, schoolStars);
+            state.school.lastGrade = `${grade} • ${schoolStars}/5 yıldız`;
+            state.pet.happiness = clamp(state.pet.happiness + 8 + schoolStars);
+            state.pet.energy = clamp(state.pet.energy - 4);
+            state.pet.lastUpdate = Date.now();
+            saveState();
+            renderPet();
+            renderSchoolStats();
+            $("#schoolCounter").textContent = "Okul günü tamamlandı";
+            $("#schoolQuestion").textContent = `Petito'nun karnesi: ${grade}. Eylül öğretmenden ${schoolStars} yıldız aldı.`;
+            $("#schoolOptions").innerHTML = "";
+            $("#schoolFeedback").textContent = schoolStars >= 4 ? "Petito eve giderken karnesini herkese gösteriyor." : "Yarın yeni sorularla okul yeniden açılacak.";
+            $("#schoolFeedback").className = `feedback show ${schoolStars >= 3 ? "success" : ""}`;
+            $("#schoolNext").classList.add("hidden");
+            rewardGame(7 + schoolStars * 2, 0, schoolStars, "Petito'nun okul günü tamamlandı");
+            if (schoolStars >= 4) confetti();
+        }
+
+        $$("[data-school-subject]").forEach(button => button.addEventListener("click", () => {
+            if (schoolRunning) return showToast("Ders devam ediyor; alanı sonraki okul gününde değiştirebilirsin");
+            schoolSubject = button.dataset.schoolSubject;
+            $$("[data-school-subject]").forEach(item => item.classList.toggle("selected", item === button));
+        }));
+        $("#startSchoolDay").addEventListener("click", startSchoolDay);
+        $("#schoolNext").addEventListener("click", () => {
+            if (!schoolRunning) return;
+            if (schoolIndex >= 4) finishSchoolDay();
+            else { schoolIndex += 1; renderSchoolQuestion(); }
+        });
+
+        /* =========================================================
+           27) PETITO MUTFAKTA
+           Tarifler dokunmatik kullanıma uygun biçimde malzemeye dokunarak
+           hazırlanır. Sıra doğru olduğunda tarif ve Petito'nun ihtiyacı kaydolur.
+        ========================================================= */
+        const kitchenRecipes = {
+            smoothie: { title: "Bambu Smoothie", steps: ["Taze bambu", "Muz", "Yoğurt", "Bal"], finish: "Blenderı çalıştır ve soğuk servis et", color: "#77c9ad" },
+            cookie: { title: "Panda Kurabiyesi", steps: ["Un", "Muz", "Kakao", "Süt"], finish: "Hamuru panda şekline getir ve pişir", color: "#c58a5a" },
+            fruit: { title: "Renkli Meyve Tabağı", steps: ["Elma", "Muz", "Çilek", "Yaban mersini"], finish: "Meyveleri renk sırasıyla tabağa diz", color: "#dc6fa1" },
+            soup: { title: "Bambu Çorbası", steps: ["Bambu filizi", "Havuç", "Su", "Zencefil"], finish: "Karıştır ve ılık bir kaseye doldur", color: "#e89556" }
+        };
+        const kitchenPantry = ["Taze bambu", "Muz", "Yoğurt", "Bal", "Un", "Kakao", "Süt", "Elma", "Çilek", "Yaban mersini", "Bambu filizi", "Havuç", "Su", "Zencefil", "Limon", "Tarçın"];
+        let kitchenRecipeKey = null;
+        let kitchenStepIndex = 0;
+        let kitchenCompletedCurrent = false;
+
+        function renderKitchenStats() {
+            $("#kitchenMealCount").textContent = state.kitchen.meals || 0;
+            $("#kitchenRecipeCount").textContent = `${state.kitchen.completed.length} / 4`;
+            $$("[data-recipe]").forEach(button => {
+                button.classList.toggle("selected", button.dataset.recipe === kitchenRecipeKey);
+                button.classList.toggle("completed", state.kitchen.completed.includes(button.dataset.recipe));
+            });
+        }
+
+        function selectKitchenRecipe(key) {
+            kitchenRecipeKey = key;
+            kitchenStepIndex = 0;
+            kitchenCompletedCurrent = false;
+            renderKitchen();
+        }
+
+        function renderKitchen() {
+            renderKitchenStats();
+            const stepsArea = $("#recipeSteps");
+            const ingredients = $("#ingredientGrid");
+            stepsArea.innerHTML = "";
+            ingredients.innerHTML = "";
+            $("#kitchenFeedback").textContent = "";
+            $("#kitchenFeedback").className = "feedback";
+            if (!kitchenRecipeKey) {
+                $("#kitchenRecipeLabel").textContent = "Tarif defteri kapalı";
+                $("#kitchenInstruction").textContent = "Soldan Petito'yla yapmak istediğin tarifi seç.";
+                return;
+            }
+            const recipe = kitchenRecipes[kitchenRecipeKey];
+            $("#kitchenRecipeLabel").textContent = `${recipe.title} • Adım ${Math.min(kitchenStepIndex + 1, 4)} / 4`;
+            $("#kitchenInstruction").textContent = kitchenCompletedCurrent ? recipe.finish : `Sıradaki malzemeyi tencereye ekle: ${recipe.steps[kitchenStepIndex]}`;
+            recipe.steps.forEach((step, index) => {
+                const chip = document.createElement("span");
+                chip.className = `recipe-step ${index < kitchenStepIndex || kitchenCompletedCurrent ? "done" : ""}`;
+                chip.textContent = `${index + 1}. ${step}`;
+                stepsArea.appendChild(chip);
+            });
+            const distractors = shuffle(kitchenPantry.filter(item => !recipe.steps.includes(item))).slice(0, 4);
+            shuffle([...recipe.steps, ...distractors]).forEach(name => {
+                const recipeIndex = recipe.steps.indexOf(name);
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = `ingredient-button ${recipeIndex >= 0 && recipeIndex < kitchenStepIndex ? "used" : ""}`;
+                button.textContent = name;
+                button.disabled = kitchenCompletedCurrent || (recipeIndex >= 0 && recipeIndex < kitchenStepIndex);
+                button.addEventListener("click", () => addKitchenIngredient(name));
+                ingredients.appendChild(button);
+            });
+            $("#kitchenPot").style.background = `linear-gradient(145deg,#e9e6ef,${recipe.color})`;
+        }
+
+        function addKitchenIngredient(name) {
+            if (!kitchenRecipeKey || kitchenCompletedCurrent) return;
+            const recipe = kitchenRecipes[kitchenRecipeKey];
+            const expected = recipe.steps[kitchenStepIndex];
+            const pot = $("#kitchenPot");
+            pot.classList.remove("cooking");
+            void pot.offsetWidth;
+            pot.classList.add("cooking");
+            setTimeout(() => pot.classList.remove("cooking"), 380);
+            if (name !== expected) {
+                $("#kitchenFeedback").textContent = `${name} daha sonra lazım olabilir. Şimdi sırada ${expected} var.`;
+                $("#kitchenFeedback").className = "feedback show error";
+                playPetSound("sad");
+                return;
+            }
+            kitchenStepIndex += 1;
+            playPetSound("happy");
+            if (kitchenStepIndex >= recipe.steps.length) finishKitchenRecipe();
+            else {
+                renderKitchen();
+                $("#kitchenFeedback").textContent = `${name} eklendi. Petito tencereyi dikkatle karıştırıyor.`;
+                $("#kitchenFeedback").className = "feedback show success";
+            }
+        }
+
+        function finishKitchenRecipe() {
+            const recipe = kitchenRecipes[kitchenRecipeKey];
+            kitchenCompletedCurrent = true;
+            state.kitchen.meals += 1;
+            const firstCompletion = !state.kitchen.completed.includes(kitchenRecipeKey);
+            if (firstCompletion) state.kitchen.completed.push(kitchenRecipeKey);
+            state.pet.fullness = clamp(state.pet.fullness + 24);
+            state.pet.happiness = clamp(state.pet.happiness + 14);
+            state.pet.lastUpdate = Date.now();
+            state.pet.lastProblem = null;
+            saveState();
+            renderPet();
+            renderKitchen();
+            $("#kitchenRecipeLabel").textContent = "Şef Eylül'ün tarifi hazır";
+            $("#kitchenInstruction").textContent = `${recipe.title} tamamlandı. ${recipe.finish}.`;
+            $("#kitchenFeedback").textContent = firstCompletion ? "Yeni tarif Petito'nun yemek defterine eklendi." : "Petito aynı tarifi yine afiyetle yedi.";
+            $("#kitchenFeedback").className = "feedback show success";
+            rewardGame(firstCompletion ? 13 : 7, 0, 0, `${recipe.title} hazırlandı`);
+            confetti();
+        }
+
+        $$("[data-recipe]").forEach(button => button.addEventListener("click", () => selectKitchenRecipe(button.dataset.recipe)));
+        $("#kitchenReset").addEventListener("click", () => {
+            if (!kitchenRecipeKey) return showToast("Önce bir tarif seç");
+            selectKitchenRecipe(kitchenRecipeKey);
+            showToast("Tarifin malzemeleri yeniden hazırlandı");
+        });
+
+        /* =========================================================
+           28) PETITO RÜYA DÜNYASI
+           Dört dünya ve her dünyada üç sonuç bulunur. Üç seçim boyunca
+           toplanan rüya puanı sonu belirler; keşifler yerel günlüğe yazılır.
+        ========================================================= */
+        const dreamWorlds = [
+            {
+                id: "cloud", title: "Bulut Şehri", intro: "Petito pamuk gibi bir bulutun üzerinde uyandı. Uzakta kaybolmuş küçük bir yıldız ağlıyordu.",
+                scenes: [
+                    { text: "Yıldıza ulaşmak için iki yol var. Petito hangisini seçsin?", choices: [{ text: "Gökkuşağı köprüsünden dikkatle geç", value: 2 }, { text: "Zıplayan bulutlara güven", value: 0 }] },
+                    { text: "Rüzgâr yıldızın ışığını söndürüyor. Petito ne yapsın?", choices: [{ text: "Onu atkısıyla sarıp korusun", value: 2 }, { text: "Rüzgâra karşı komik surat yapsın", value: 1 }] },
+                    { text: "Yıldız eve dönmek için Petito'dan son bir yardım istiyor.", choices: [{ text: "Gökyüzü haritasını birlikte okuyun", value: 2 }, { text: "En parlak yöne doğru koşun", value: 0 }] }
+                ],
+                endings: [
+                    { title: "Bulutların Komik Pilotu", text: "Petito yolu biraz karıştırdı ama yıldızı kahkahalarla evine ulaştırdı." },
+                    { title: "Gökkuşağı Yolcusu", text: "Petito cesareti ve neşesiyle Bulut Şehri'nin en renkli yolunu açtı." },
+                    { title: "Yıldızların Koruyucusu", text: "Petito sakin kararlarıyla kayıp yıldızı gökyüzündeki ailesine kavuşturdu." }
+                ]
+            },
+            {
+                id: "ocean", title: "Ay Işıklı Okyanus", intro: "Petito suyun altında nefes alabildiğini fark etti. İnci Sarayı'nın kapısı ise kapanmak üzereydi.",
+                scenes: [
+                    { text: "Saraya giden yol yosun ormanı ve baloncuk tüneli olarak ikiye ayrılıyor.", choices: [{ text: "Yosun işaretlerini takip et", value: 2 }, { text: "Baloncukların peşinden yüz", value: 0 }] },
+                    { text: "Minik denizatı akıntıda sürükleniyor. Petito ne yapsın?", choices: [{ text: "Elini uzatıp güvenli koya götür", value: 2 }, { text: "Ona hızlı yüzmesini söyle", value: 0 }] },
+                    { text: "İnci Sarayı'nın kapısı yalnızca bir sesle açılıyor.", choices: [{ text: "Dalgaların ritmini dinleyip tekrar et", value: 2 }, { text: "Kapıya üç kez vur", value: 1 }] }
+                ],
+                endings: [
+                    { title: "Baloncuk Korsanı", text: "Petito sarayı bulana kadar bütün okyanusu dolaştı ve yeni balık arkadaşlar edindi." },
+                    { title: "Mercanların Arkadaşı", text: "Petito denizatını kurtarıp mercan bahçesinin özel misafiri oldu." },
+                    { title: "İnci Sarayı Kahramanı", text: "Petito ritmi çözdü, sarayı açtı ve okyanusun ışığını yeniden yaktı." }
+                ]
+            },
+            {
+                id: "space", title: "Bambu Galaksisi", intro: "Petito'nun yatağı bir uzay gemisine dönüştü. Bambu Galaksisi'ndeki bütün gezegenler ışıklarını kaybetmişti.",
+                scenes: [
+                    { text: "Geminin yakıtı azalıyor. Petito hangi düğmeye bassın?", choices: [{ text: "Enerji haritasını açıp en kısa rotayı seç", value: 2 }, { text: "Üzerinde panda resmi olan düğmeye bas", value: 0 }] },
+                    { text: "Küçük bir robot yardım sinyali gönderiyor.", choices: [{ text: "Durup robotu gemiye al", value: 2 }, { text: "Sinyale el salla ve devam et", value: 0 }] },
+                    { text: "Galaksinin ışık kristali iki parçaya ayrılmış.", choices: [{ text: "Robotla birlikte parçaları eşleştir", value: 2 }, { text: "Kristali bambuyla yapıştırmayı dene", value: 1 }] }
+                ],
+                endings: [
+                    { title: "Uzayda Kaybolan Panda", text: "Petito yanlış gezegene indi ama orada dünyanın en güzel bambu pikniğini buldu." },
+                    { title: "Robotların Kaptanı", text: "Petito robotlarla takım kurdu ve galaksinin yarısını yeniden aydınlattı." },
+                    { title: "Galaksinin Işık Ustası", text: "Petito plan yapıp kristali onardı; bütün gezegenler yeniden parladı." }
+                ]
+            },
+            {
+                id: "forest", title: "Şekerli Bambu Ormanı", intro: "Petito dev çileklerin ve şarkı söyleyen bambuların olduğu pembe bir ormana düştü. Ormanın melodisi kaybolmuştu.",
+                scenes: [
+                    { text: "Melodinin ilk notası nehrin öbür tarafında. Petito nasıl geçsin?", choices: [{ text: "Taşları sayıp güvenli sırayla ilerle", value: 2 }, { text: "Dev çileğin üstünde zıpla", value: 0 }] },
+                    { text: "Uykucu tavşan ikinci notayı hatırlıyor ama konuşmak istemiyor.", choices: [{ text: "Yanına sakinçe oturup bekle", value: 2 }, { text: "Onu gıdıklayıp uyandır", value: 1 }] },
+                    { text: "Son nota şarkı söyleyen bambuların arasında saklı.", choices: [{ text: "Bambuların ritmini dikkatle dinle", value: 2 }, { text: "Hepsine aynı anda vur", value: 0 }] }
+                ],
+                endings: [
+                    { title: "Çilek Üstünde Uçan Panda", text: "Petito melodiyi bulamadı ama dev çilekle bütün ormanı gezdi." },
+                    { title: "Bambu Orkestrası Şefi", text: "Petito tavşan ve bambularla komik ama güzel bir konser verdi." },
+                    { title: "Ormanın Melodi Bekçisi", text: "Petito bütün notaları doğru sıraya koydu ve ormanın şarkısını geri getirdi." }
+                ]
+            }
+        ];
+
+        const allDreamEndings = dreamWorlds.flatMap(world => world.endings.map(ending => ending.title));
+        let dreamWorld = null;
+        let dreamSceneIndex = 0;
+        let dreamScore = 0;
+        let dreamSoundEnabled = true;
+        let dreamLocked = true;
+
+        function renderDreamJournal() {
+            $("#dreamJourneyCount").textContent = state.dream.journeys || 0;
+            $("#dreamEndingCount").textContent = `${state.dream.endings.length} / 12`;
+            const list = $("#dreamEndingList");
+            list.innerHTML = "";
+            allDreamEndings.forEach(title => {
+                const found = state.dream.endings.includes(title);
+                const chip = document.createElement("span");
+                chip.className = `dream-ending-chip ${found ? "found" : ""}`;
+                chip.textContent = found ? title : "Kilitli rüya sonu";
+                list.appendChild(chip);
+            });
+        }
+
+        function playDreamLullaby() {
+            if (!dreamSoundEnabled) return;
+            const AudioClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioClass) return;
+            if (!petAudioContext) petAudioContext = new AudioClass();
+            if (petAudioContext.state === "suspended") petAudioContext.resume();
+            const now = petAudioContext.currentTime;
+            [392, 330, 294, 262].forEach((frequency, index) => {
+                const oscillator = petAudioContext.createOscillator();
+                const gain = petAudioContext.createGain();
+                const start = now + index * .22;
+                oscillator.type = "sine";
+                oscillator.frequency.setValueAtTime(frequency, start);
+                gain.gain.setValueAtTime(.035, start);
+                gain.gain.exponentialRampToValueAtTime(.001, start + .38);
+                oscillator.connect(gain);
+                gain.connect(petAudioContext.destination);
+                oscillator.start(start);
+                oscillator.stop(start + .4);
+            });
+        }
+
+        function startDreamJourney() {
+            dreamWorld = randomItem(dreamWorlds);
+            dreamSceneIndex = 0;
+            dreamScore = 0;
+            dreamLocked = false;
+            $("#startDream").textContent = "Başka bir rüya başlat";
+            playDreamLullaby();
+            renderDreamScene(true);
+        }
+
+        function renderDreamScene(showIntro = false) {
+            const scene = dreamWorld.scenes[dreamSceneIndex];
+            dreamLocked = false;
+            $("#dreamWorldLabel").textContent = `${dreamWorld.title} • Seçim ${dreamSceneIndex + 1} / 3`;
+            $("#dreamTitle").textContent = showIntro ? dreamWorld.intro : scene.text;
+            $("#dreamText").textContent = showIntro ? scene.text : "Petito kararını Eylül'ün seçimine göre verecek.";
+            const options = $("#dreamOptions");
+            options.innerHTML = "";
+            scene.choices.forEach(choice => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "dream-choice";
+                button.textContent = choice.text;
+                button.addEventListener("click", () => chooseDreamPath(choice.value));
+                options.appendChild(button);
+            });
+        }
+
+        function chooseDreamPath(value) {
+            if (!dreamWorld || dreamLocked) return;
+            /* iPhone'da hızlı çift dokunmanın iki seçim birden ilerletmesini önler. */
+            dreamLocked = true;
+            dreamScore += value;
+            dreamSceneIndex += 1;
+            playPetSound("happy");
+            if (dreamSceneIndex >= dreamWorld.scenes.length) finishDreamJourney();
+            else renderDreamScene(false);
+        }
+
+        function finishDreamJourney() {
+            const endingIndex = dreamScore >= 5 ? 2 : dreamScore >= 3 ? 1 : 0;
+            const ending = dreamWorld.endings[endingIndex];
+            const newEnding = !state.dream.endings.includes(ending.title);
+            if (newEnding) state.dream.endings.push(ending.title);
+            state.dream.journeys += 1;
+            state.pet.energy = clamp(state.pet.energy + 28);
+            state.pet.happiness = clamp(state.pet.happiness + 16);
+            state.pet.lastUpdate = Date.now();
+            state.pet.lastProblem = null;
+            saveState();
+            renderPet();
+            renderDreamJournal();
+            $("#dreamWorldLabel").textContent = newEnding ? "Yeni rüya sonu keşfedildi" : "Tanıdık ve güzel bir rüya";
+            $("#dreamTitle").textContent = ending.title;
+            $("#dreamText").textContent = `${ending.text} Petito uyandığında enerjisi ve mutluluğu yükseldi.`;
+            $("#dreamOptions").innerHTML = "";
+            rewardGame(newEnding ? 15 : 8, 0, 0, "Petito'nun rüyası tamamlandı");
+            if (newEnding) confetti();
+            playDreamLullaby();
+            dreamWorld = null;
+            dreamLocked = true;
+        }
+
+        $("#startDream").addEventListener("click", startDreamJourney);
+        $("#dreamSoundToggle").addEventListener("click", () => {
+            dreamSoundEnabled = !dreamSoundEnabled;
+            $("#dreamSoundToggle").textContent = `Ninni sesi: ${dreamSoundEnabled ? "Açık" : "Kapalı"}`;
+            if (dreamSoundEnabled) playDreamLullaby();
+        });
+
+        /* =========================================================
            22) TEK DOSYADA UYGULAMA KURULUM DESTEĞİ
            Manifest çalışma anında Blob olarak üretilir. GitHub Pages'te
            Chrome/Edge kurulum olayını sunarsa özel düğme açılır.
@@ -4014,6 +4839,10 @@
         renderChallengeHighScores();
         startDoctor();
         startCouple();
+        renderAcademy();
+        renderSchoolStats();
+        renderKitchen();
+        renderDreamJournal();
         $$('[data-photo-bg]').forEach(item => item.classList.toggle("selected", item.dataset.photoBg === state.photo.background));
         $$('[data-photo-pose]').forEach(item => item.classList.toggle("selected", item.dataset.photoPose === state.photo.pose));
         drawPetitoPhoto();
