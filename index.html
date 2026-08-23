@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#171522" id="themeColorMeta">
-    <meta name="description" content="Eylül için çocuk gelişimi, eğlence ve rahatlama oyunları.">
+    <meta name="description" content="Berkay'ın Eylül için hazırladığı çocuk gelişimi, eğlence, Petito ve beraber oyun alanı.">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Eylül'ün Atölyesi">
+    <meta name="apple-mobile-web-app-title" content="Eylül'ün Dünyası">
     <link rel="manifest" id="manifestLink">
     <link rel="icon" id="faviconLink">
-    <title>Eylül'ün Gelişim Atölyesi</title>
+    <title>Eylül'ün Dünyası • Berkay'dan</title>
 
     <style>
         /* =========================================================
@@ -194,6 +194,10 @@
         .daily-card strong { display: block; margin-bottom: 8px; font-size: 22px; }
         .daily-card p { margin-bottom: 20px; color: var(--muted); font-size: 13px; }
         .daily-card small { display: block; margin-top: 9px; color: var(--muted); }
+        .berkay-note { display:grid; grid-template-columns:auto 1fr; gap:15px; align-items:center; margin-top:20px; padding:20px 23px; border:1px solid rgba(220,111,161,.24); border-radius:20px; background:linear-gradient(135deg,var(--purple-soft),var(--pink-soft)); }
+        .berkay-note-mark { width:48px; height:48px; display:grid; place-items:center; border-radius:16px; color:white; background:linear-gradient(135deg,var(--purple),var(--pink)); font-size:20px; font-weight:950; box-shadow:0 10px 22px rgba(118,103,232,.2); }
+        .berkay-note strong,.berkay-note span { display:block; }
+        .berkay-note span { margin-top:3px; color:var(--muted); font-size:12px; }
         .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 20px; }
         .stat { display: flex; align-items: center; gap: 14px; padding: 19px; }
         .stat-mark { width: 43px; height: 43px; display: grid; place-items: center; flex: none; border-radius: 13px; color: var(--purple); background: var(--purple-soft); font-size: 11px; font-weight: 900; }
@@ -766,8 +770,18 @@
         .room-control > p { color:var(--muted); font-size:13px; }
         .identity-picker { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; margin:20px 0; }
         .identity-button { min-height:58px; border:1px solid var(--border); border-radius:15px; background:var(--surface-2); font-weight:850; }
+        .identity-button small { color:var(--muted); font-size:9px; font-weight:650; }
+        .identity-button.selected small { color:rgba(255,255,255,.78); }
         .identity-button.selected { color:white; border-color:transparent; background:linear-gradient(135deg,var(--together-blue),var(--together-pink)); }
         .room-main-actions { display:grid; gap:9px; }
+        .together-guide { display:grid; gap:8px; margin:17px 0; }
+        .guide-step { display:grid; grid-template-columns:31px 1fr; gap:10px; align-items:start; padding:11px; border:1px solid var(--border); border-radius:13px; background:var(--surface-2); }
+        .guide-step b { width:31px; height:31px; display:grid; place-items:center; border-radius:10px; color:white; background:linear-gradient(135deg,var(--purple),var(--pink)); font-size:12px; }
+        .guide-step strong,.guide-step small { display:block; }
+        .guide-step small { margin-top:2px; color:var(--muted); font-size:9px; }
+        .manual-join { border:1px dashed var(--border); border-radius:13px; background:var(--surface-2); }
+        .manual-join summary { padding:12px; color:var(--muted); cursor:pointer; font-size:10px; font-weight:800; }
+        .manual-join .room-code-form { padding:0 10px 10px; }
         .room-code-form { display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:9px; }
         .room-code-form input, .invite-link-row input, .draw-guess-form input, .story-form textarea {
             min-width:0; border:1px solid var(--border); color:var(--text); background:var(--surface-2); font-size:16px;
@@ -787,10 +801,11 @@
         .presence-card strong { margin-top:3px; font-size:12px; }
         .presence-card.online { border-color:rgba(73,165,139,.45); background:var(--green-soft); }
 
-        .together-tabs { display:grid; grid-template-columns:repeat(5,minmax(105px,1fr)); gap:8px; margin-bottom:22px; overflow-x:auto; scrollbar-width:none; }
+        .together-tabs { display:grid; grid-template-columns:repeat(6,minmax(105px,1fr)); gap:8px; margin-bottom:22px; overflow-x:auto; scrollbar-width:none; }
         .together-tabs::-webkit-scrollbar { display:none; }
         .together-tab { min-height:55px; padding:9px; border:1px solid var(--border); border-radius:14px; color:var(--muted); background:var(--surface-2); font-size:11px; font-weight:850; }
         .together-tab.active { color:white; border-color:transparent; background:linear-gradient(135deg,var(--together-blue),var(--together-pink)); }
+        .together-tab.has-unread::after { content:"•"; display:inline-grid; place-items:center; width:16px; height:16px; margin-left:4px; border-radius:50%; color:white; background:var(--pink); font-size:17px; line-height:1; }
         .together-tab:disabled { opacity:.38; }
         .together-view { display:none; }
         .together-view.active { display:block; animation:pageIn .25s ease; }
@@ -918,6 +933,33 @@
         .math-option.selected { color:white; border-color:var(--purple); background:var(--purple); }
         .math-option.correct { color:white; border-color:var(--green); background:var(--green); }
 
+        /* Canlı sohbet: Mesajlar yalnızca bağlı özel odada, iki cihaz arasında taşınır. */
+        .chat-shell { overflow:hidden; border:1px solid var(--border); border-radius:22px; background:var(--surface-2); }
+        .chat-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 16px; border-bottom:1px solid var(--border); background:linear-gradient(135deg,var(--purple-soft),var(--pink-soft)); }
+        .chat-head strong,.chat-head small { display:block; }
+        .chat-head small { color:var(--muted); font-size:9px; }
+        .chat-live-dot { display:flex; align-items:center; gap:7px; color:var(--green); font-size:10px; font-weight:850; }
+        .chat-live-dot::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 4px rgba(73,165,139,.13); }
+        .chat-messages { height:min(52vh,480px); min-height:360px; overflow:auto; display:flex; flex-direction:column; gap:9px; padding:18px; overscroll-behavior:contain; }
+        .chat-empty { margin:auto; max-width:330px; color:var(--muted); text-align:center; font-size:12px; }
+        .chat-message { max-width:82%; align-self:flex-start; }
+        .chat-message[data-author="eylul"] { align-self:flex-end; }
+        .chat-message.mine { align-self:flex-end; }
+        .chat-message:not(.mine) { align-self:flex-start; }
+        .chat-author { display:block; margin:0 7px 3px; color:var(--muted); font-size:9px; font-weight:800; }
+        .chat-message.mine .chat-author { text-align:right; }
+        .chat-bubble { padding:10px 13px; border-radius:16px 16px 16px 5px; background:var(--surface); box-shadow:var(--shadow-small); overflow-wrap:anywhere; white-space:pre-wrap; }
+        .chat-message.mine .chat-bubble { color:white; border-radius:16px 16px 5px 16px; background:linear-gradient(135deg,var(--purple),var(--pink)); }
+        .chat-message.emoji .chat-bubble { padding:7px 12px; background:transparent; box-shadow:none; font-size:36px; line-height:1.2; }
+        .chat-time { display:block; margin-top:4px; color:var(--muted); font-size:8px; }
+        .chat-message.mine .chat-time { color:rgba(255,255,255,.74); text-align:right; }
+        .chat-quick-row { display:flex; gap:7px; overflow-x:auto; padding:10px 13px; border-top:1px solid var(--border); scrollbar-width:none; }
+        .chat-quick-row::-webkit-scrollbar { display:none; }
+        .chat-emoji { flex:0 0 46px; min-height:44px; border:1px solid var(--border); border-radius:13px; background:var(--surface); font-size:21px; }
+        .chat-form { display:grid; grid-template-columns:1fr auto; gap:8px; padding:0 13px 13px; }
+        .chat-form textarea { width:100%; min-height:52px; max-height:130px; resize:vertical; padding:13px; border:1px solid var(--border); border-radius:15px; color:var(--text); background:var(--surface); font:inherit; font-size:16px; }
+        .chat-form button { align-self:stretch; }
+
         /* =========================================================
            10) BİLDİRİM, MODAL, KONFETİ
         ========================================================= */
@@ -979,6 +1021,7 @@
             .hero h1 { font-size: clamp(36px,11vw,44px); letter-spacing: -2px; overflow-wrap: anywhere; }
             .hero-copy > p { margin-top: 17px; font-size: 15px; }
             .hero-actions { display: grid; grid-template-columns: 1fr; margin-top: 22px; }
+            .berkay-note { grid-template-columns:1fr; }
             .daily-card { padding: 22px; }
             .stats, .games-grid, .options, .color-shop, .accessory-shop { grid-template-columns: 1fr; }
             .section-head, .memory-head, .arcade-head { align-items: flex-start; flex-direction: column; }
@@ -1068,6 +1111,9 @@
             .connect-board { gap:3px; padding:7px; }
             .connect-cell { border-width:2px; }
             .math-options { grid-template-columns:1fr; }
+            .chat-form { grid-template-columns:1fr; }
+            .chat-form button { width:100%; }
+            .chat-messages { min-height:330px; height:48vh; }
         }
     </style>
 </head>
@@ -1081,7 +1127,7 @@
         <div class="header-inner">
             <button type="button" class="logo" id="logoButton" data-open="homePage" aria-label="Ana sayfa">
                 <span class="logo-mark">EG</span>
-                <span><strong>Eylül'ün</strong><small>Gelişim Atölyesi</small></span>
+                <span><strong>Eylül'ün</strong><small>Berkay'dan sana</small></span>
             </button>
 
             <nav class="nav" aria-label="Ana menü">
@@ -1110,24 +1156,29 @@
         <section class="page active" id="homePage">
             <div class="hero">
                 <div class="hero-copy">
-                    <span class="eyebrow">Çocuk Gelişimi • Eğlence • Rahatlama</span>
-                    <h1>Canın sıkılınca <span>doğru yerdesin.</span></h1>
-                    <p>Bilgini tazele, komik oyunlar oyna, çizim yap, balon patlat ve panda Petito'yla ilgilen.</p>
+                    <span class="eyebrow">Berkay'dan Eylül'e • Sadece sana özel</span>
+                    <h1>Canın sıkılınca <span>ben buradayım.</span></h1>
+                    <p>Eylül'üm; bilgini tazele, saçma oyunlara gül, çizim yap, kafanı dağıt ve sana aldığım panda Petito'yla ilgilen. Bu sitenin her köşesini senin için hazırladım.</p>
                     <div class="hero-actions">
-                        <button type="button" class="primary" data-open="memoryPage">Komik hafızayı oyna</button>
-                        <button type="button" class="secondary" data-open="petPage">Petito'yu ziyaret et</button>
-                        <button type="button" class="secondary" data-open="togetherPage">Berkay'la birlikte oyna</button>
+                        <button type="button" class="primary" data-open="memoryPage">Biraz gülelim</button>
+                        <button type="button" class="secondary" data-open="petPage">Petito seni bekliyor</button>
+                        <button type="button" class="secondary" data-open="togetherPage">Benimle birlikte oyna</button>
                     </div>
                 </div>
 
                 <article class="daily-card panel">
-                    <span class="eyebrow">Bugünün hedefi</span>
-                    <strong>En az 3 oyun tamamla</strong>
-                    <p>Her oyun XP kazandırır. Petito mağazasında sınırsız kredin var; bütün kıyafetler ücretsiz.</p>
+                    <span class="eyebrow">Berkay'ın bugünkü keyif görevi</span>
+                    <strong>Benim için 3 oyun tamamla</strong>
+                    <p>Her oyun sana XP kazandırır. Petito mağazasında sana sınırsız kredi verdim; canın ne isterse al.</p>
                     <div class="progress"><span id="dailyProgress"></span></div>
                     <small id="dailyText">0 / 3 oyun tamamlandı</small>
                 </article>
             </div>
+
+            <aside class="berkay-note" aria-label="Berkay'dan Eylül'e not">
+                <span class="berkay-note-mark">B</span>
+                <div><strong>Eylül'üm, burası senin küçük dünyan.</strong><span>Canın sıkıldığında, kafan dolduğunda veya beni özlediğinde gir diye yaptım. Bir oyunda gülsen bile benim için görev tamamdır. — Berkay</span></div>
+            </aside>
 
             <section class="stats" aria-label="Oyuncu bilgileri">
                 <article class="stat panel"><span class="stat-mark">XP</span><div><small>Toplam puan</small><strong id="xpStat">0 XP</strong></div></article>
@@ -1137,43 +1188,43 @@
             </section>
 
             <div class="section-head">
-                <div><span class="eyebrow">Oyun merkezi</span><h2>Bugün hangisini oynayalım?</h2></div>
-                <p>Yirmi altı oyun, Petito ve canlı Berkay–Eylül ortak alanı.</p>
+                <div><span class="eyebrow">Eylül'ün oyun merkezi</span><h2>Bugün ne yapmak istersin güzelim?</h2></div>
+                <p>Oyunların, Petito'n ve ikimize ait canlı ortak alan burada.</p>
             </div>
 
             <section class="games-grid">
-                <article class="game-card"><span class="game-code">BİLGİ</span><h3>Gelişim Alanını Bul</h3><p>Davranışın hangi gelişim alanına ait olduğunu seç.</p><button class="primary" data-open="developmentPage">Oyunu aç</button></article>
-                <article class="game-card"><span class="game-code">YAŞ</span><h3>Yaşı Tahmin Et</h3><p>Gelişim özelliklerinden uygun yaş aralığını bul.</p><button class="primary" data-open="agePage">Oyunu aç</button></article>
-                <article class="game-card"><span class="game-code">KOMİK</span><h3>Bok–Çiş Hafızası</h3><p>Bokları boklarla, çişleri çişlerle eşleştir. Ciddiyet yasak.</p><button class="primary" data-open="memoryPage">Eşleştir</button></article>
-                <article class="game-card"><span class="game-code">YARATICI</span><h3>Etkinlik Çarkı</h3><p>Rastgele yaş, alan, materyal ve etkinlik oluştur.</p><button class="primary" data-open="wheelPage">Çarkı çevir</button></article>
-                <article class="game-card"><span class="game-code">HIZ</span><h3>Doğru mu Yanlış mı?</h3><p>Süre dolmadan mümkün olduğunca çok doğru cevap ver.</p><button class="primary" data-open="trueFalsePage">Başlat</button></article>
-                <article class="game-card"><span class="game-code">VAKA</span><h3>Vaka Dedektifi</h3><p>Kısa çocuk vakalarını çöz ve doğru yaklaşımı seç.</p><button class="primary" data-open="casePage">Vakayı çöz</button></article>
-                <article class="game-card"><span class="game-code">KELİME</span><h3>Karışık Kelimeler</h3><p>Harfleri karışmış çocuk gelişimi kavramlarını bul.</p><button class="primary" data-open="wordPage">Kelime bul</button></article>
-                <article class="game-card"><span class="game-code">REFLEKS</span><h3>Balon Patlatma</h3><p>Yirmi saniyede yakalayabildiğin kadar balon yakala.</p><button class="primary" data-open="balloonPage">Balonları aç</button></article>
-                <article class="game-card"><span class="game-code">ÇİZİM</span><h3>Dijital Boyama</h3><p>Renk seç, serbestçe çiz ve resmini cihazına kaydet.</p><button class="primary" data-open="paintPage">Boyamaya git</button></article>
-                <article class="game-card"><span class="game-code">RAHATLA</span><h3>Dijital Pop-it</h3><p>Baloncukları patlat, sesini dinle ve kafanı dağıt.</p><button class="primary" data-open="popitPage">Pop-it aç</button></article>
-                <article class="game-card"><span class="game-code">PETİTO</span><h3>Petito'yu Giydir</h3><p>Panda Petito'yu besle, eğlendir ve mağazadan kıyafet giydir.</p><button class="primary" data-open="petPage">Petito'nun odası</button></article>
-                <article class="game-card"><span class="game-code">EV</span><h3>Petito'nun Evi</h3><p>Duvar kâğıdını, yatağını ve oyuncaklarını sınırsız krediyle değiştir.</p><button class="primary" data-open="housePage">Evi düzenle</button></article>
-                <article class="game-card"><span class="game-code">MİNİ</span><h3>Petito Mini Oyunları</h3><p>Bambu yakala, köpük temizle, uyku hazırlığı yap ve parkta yürü.</p><button class="primary" data-open="petGamesPage">Oyunları aç</button></article>
-                <article class="game-card"><span class="game-code">TIRNAK</span><h3>Tırnak Tasarım Atölyesi</h3><p>Şekil, renk ve desen seç; tasarımını iPhone'una kaydet.</p><button class="primary" data-open="nailPage">Tırnak tasarla</button></article>
-                <article class="game-card"><span class="game-code">BEBEK</span><h3>Gelişim Sıralaması</h3><p>Bebeklerin gelişim basamaklarını doğru yaş dönemlerine yerleştir.</p><button class="primary" data-open="milestonePage">Sıralamayı aç</button></article>
-                <article class="game-card"><span class="game-code">FOTO</span><h3>Petito Fotoğraf Kabini</h3><p>Arka plan ve poz seç; Petito'nun fotoğrafını cihazına kaydet.</p><button class="primary" data-open="photoPage">Kabine gir</button></article>
-                <article class="game-card"><span class="game-code">MACERA</span><h3>Petito Macera Haritası</h3><p>Orman, sahil, okul ve uzay görevlerini tamamlayıp damgaları topla.</p><button class="primary" data-open="adventurePage">Haritayı aç</button></article>
-                <article class="game-card"><span class="game-code">BAHÇE</span><h3>Bambu Bahçesi</h3><p>Bambu ek, sula, gerçek zamanda büyüt ve hasadı Petito'ya ver.</p><button class="primary" data-open="gardenPage">Bahçeye git</button></article>
-                <article class="game-card"><span class="game-code">RUH HALİ</span><h3>Bugün Nasılsın?</h3><p>Ruh hâlini seç; Petito ve Berkay sana uygun bir şey önersin.</p><button class="primary" data-open="moodPage">Ruh hâlini seç</button></article>
-                <article class="game-card"><span class="game-code">YARIŞMA</span><h3>Gelişim Arenası</h3><p>Kolaydan üçüncü sınıf ölüm moduna kadar yarış, jokerleri kullan.</p><button class="primary" data-open="challengePage">Arenaya gir</button></article>
-                <article class="game-card"><span class="game-code">DOKTOR</span><h3>Petito Doktoru</h3><p>Belirtileri incele, doğru bakımı seç ve Petito'yu iyileştir.</p><button class="primary" data-open="doctorPage">Muayeneyi aç</button></article>
-                <article class="game-card"><span class="game-code">BERKAY</span><h3>Eylül–Berkay Testi</h3><p>Komik çift sorularını cevapla ve size özel sonuç kartını çıkar.</p><button class="primary" data-open="couplePage">Testi çöz</button></article>
-                <article class="game-card"><span class="game-code">AKADEMİ</span><h3>Petito Akademisi</h3><p>Petito'ya beslenme, uyku, paylaşma ve temizlik alışkanlıklarını öğret; rozetleri topla.</p><button class="primary" data-open="academyPage">Derse başla</button></article>
-                <article class="game-card"><span class="game-code">OKUL</span><h3>Petito'nun Okulu</h3><p>Yoklamayı al, sınıfa ders anlat, yıldızları topla ve Petito'ya karne hazırla.</p><button class="primary" data-open="schoolPage">Sınıfı aç</button></article>
-                <article class="game-card"><span class="game-code">MUTFAK</span><h3>Petito Mutfakta</h3><p>Malzemeleri doğru sırayla seç; bambulu tarifleri Petito'yla birlikte hazırla.</p><button class="primary" data-open="kitchenPage">Yemek yap</button></article>
-                <article class="game-card"><span class="game-code">RÜYA</span><h3>Petito Rüya Dünyası</h3><p>Petito'yu uyut, rüyasında seçimler yap ve birbirinden farklı sonları keşfet.</p><button class="primary" data-open="dreamPage">Rüyaya gir</button></article>
-                <article class="game-card"><span class="game-code">CANLI</span><h3>Aynı Gökyüzü</h3><p>Özel oda aç; Kim Daha, XOX, Dört Taş, çiz-bil ve diğer canlı çift oyunlarını birlikte oyna.</p><button class="primary" data-open="togetherPage">Ortak alana gir</button></article>
+                <article class="game-card"><span class="game-code">BİLGİ</span><h3>Gelişim Alanını Bul</h3><p>Derslerinde işine yarasın diye bilgiyi küçük bir oyuna çevirdim.</p><button class="primary" data-open="developmentPage">Bilgini göster</button></article>
+                <article class="game-card"><span class="game-code">YAŞ</span><h3>Yaşı Tahmin Et</h3><p>Çocuk gelişimci Eylül için gelişim özelliklerinden doğru yaşı bulma oyunu.</p><button class="primary" data-open="agePage">Tahminini yap</button></article>
+                <article class="game-card"><span class="game-code">KOMİK</span><h3>Bok–Çiş Hafızası</h3><p>Bunu özellikle sen gülesin diye yaptım: bok bokla, çiş çişle eşleşecek.</p><button class="primary" data-open="memoryPage">Saçmalamaya başla</button></article>
+                <article class="game-card"><span class="game-code">YARATICI</span><h3>Etkinlik Çarkı</h3><p>Ödev veya etkinlik fikri lazım olduğunda çark senin yerine düşünsün.</p><button class="primary" data-open="wheelPage">Fikir üret</button></article>
+                <article class="game-card"><span class="game-code">HIZ</span><h3>Doğru mu Yanlış mı?</h3><p>Bilgine güveniyorum güzelim; bakalım süre içinde kaç tane yapacaksın.</p><button class="primary" data-open="trueFalsePage">Berkay'a göster</button></article>
+                <article class="game-card"><span class="game-code">VAKA</span><h3>Vaka Dedektifi</h3><p>Geleceğin çocuk gelişimcisi vakaları incelesin ve en doğru yaklaşımı seçsin.</p><button class="primary" data-open="casePage">Vakayı çöz</button></article>
+                <article class="game-card"><span class="game-code">KELİME</span><h3>Karışık Kelimeler</h3><p>Ders kavramlarını biraz karıştırdım; benim zeki kızım yeniden düzeltsin.</p><button class="primary" data-open="wordPage">Kelimeleri çöz</button></article>
+                <article class="game-card"><span class="game-code">REFLEKS</span><h3>Balon Patlatma</h3><p>Canını sıkan ne varsa balonmuş gibi patlatıp rahatla.</p><button class="primary" data-open="balloonPage">Hepsini patlat</button></article>
+                <article class="game-card"><span class="game-code">ÇİZİM</span><h3>Dijital Boyama</h3><p>Aklından geçeni çiz; beğenirsen resmini iPhone'una kaydet.</p><button class="primary" data-open="paintPage">Benim için çiz</button></article>
+                <article class="game-card"><span class="game-code">RAHATLA</span><h3>Dijital Pop-it</h3><p>Kafan dolduysa baloncukları patlat, sesini dinle ve biraz rahatla.</p><button class="primary" data-open="popitPage">Kafanı dağıt</button></article>
+                <article class="game-card"><span class="game-code">PETİTO</span><h3>Petito'yu Giydir</h3><p>Sana aldığım panda Petito'yu besle, sev ve istediğin kadar şımart.</p><button class="primary" data-open="petPage">Petito'na git</button></article>
+                <article class="game-card"><span class="game-code">EV</span><h3>Petito'nun Evi</h3><p>Sen nasıl istersen öyle olsun diye evindeki her şeyi değiştirebilirsin.</p><button class="primary" data-open="housePage">Evi güzelleştir</button></article>
+                <article class="game-card"><span class="game-code">MİNİ</span><h3>Petito Mini Oyunları</h3><p>Ben yanında değilken Petito'yla bambu yakala, gez ve uykuya hazırlan.</p><button class="primary" data-open="petGamesPage">Petito'yla oyna</button></article>
+                <article class="game-card"><span class="game-code">TIRNAK</span><h3>Tırnak Tasarım Atölyesi</h3><p>Tırnaklarına yakışacak şekli, rengi ve deseni birlikte seçelim.</p><button class="primary" data-open="nailPage">Tırnak tasarla</button></article>
+                <article class="game-card"><span class="game-code">BEBEK</span><h3>Gelişim Sıralaması</h3><p>Üçüncü sınıf Eylül gelişim basamaklarını doğru dönemlere yerleştirsin.</p><button class="primary" data-open="milestonePage">Bilgini dene</button></article>
+                <article class="game-card"><span class="game-code">FOTO</span><h3>Petito Fotoğraf Kabini</h3><p>Petito'ya poz seç, fotoğrafını çek ve ikimizin albümüne kaydet.</p><button class="primary" data-open="photoPage">Fotoğrafını çek</button></article>
+                <article class="game-card"><span class="game-code">MACERA</span><h3>Petito Macera Haritası</h3><p>Petito'yla birlikte ormandan uzaya uzanan görevleri tamamla.</p><button class="primary" data-open="adventurePage">Maceraya çık</button></article>
+                <article class="game-card"><span class="game-code">BAHÇE</span><h3>Bambu Bahçesi</h3><p>Petito aç kalmasın diye bambu ek, sula ve büyüyünce ona yedir.</p><button class="primary" data-open="gardenPage">Bambu yetiştir</button></article>
+                <article class="game-card"><span class="game-code">RUH HALİ</span><h3>Bugün Nasılsın?</h3><p>Nasıl hissedersen hisset, Petito da ben de senin tarafındayız.</p><button class="primary" data-open="moodPage">Bana nasıl olduğunu söyle</button></article>
+                <article class="game-card"><span class="game-code">YARIŞMA</span><h3>Gelişim Arenası</h3><p>Seni biraz zorlamak için kolaydan üçüncü sınıf ölüm moduna kadar hazırladım.</p><button class="primary" data-open="challengePage">Meydan okumayı kabul et</button></article>
+                <article class="game-card"><span class="game-code">DOKTOR</span><h3>Petito Doktoru</h3><p>Bizim minik pandamız sorun çıkarınca belirtilerini inceleyip onu iyileştir.</p><button class="primary" data-open="doctorPage">Petito'ya bak</button></article>
+                <article class="game-card"><span class="game-code">BERKAY</span><h3>Bizim Testimiz</h3><p>Bizi anlatan komik soruları cevapla; bakalım sistem ilişkimizi nasıl yorumlayacak.</p><button class="primary" data-open="couplePage">Bizi test et</button></article>
+                <article class="game-card"><span class="game-code">AKADEMİ</span><h3>Petito Akademisi</h3><p>Çocuk gelişimci annesi Eylül, Petito'ya güzel alışkanlıklar öğretsin.</p><button class="primary" data-open="academyPage">Petito'yu eğit</button></article>
+                <article class="game-card"><span class="game-code">OKUL</span><h3>Petito'nun Okulu</h3><p>Öğretmen Eylül sınıfı açsın, ders anlatsın ve Petito'ya karne hazırlasın.</p><button class="primary" data-open="schoolPage">Sınıfına gir</button></article>
+                <article class="game-card"><span class="game-code">MUTFAK</span><h3>Petito Mutfakta</h3><p>Petito'yla bambulu tarifler yap; ben de tadına bakmaya geleyim.</p><button class="primary" data-open="kitchenPage">Bize yemek yap</button></article>
+                <article class="game-card"><span class="game-code">RÜYA</span><h3>Petito Rüya Dünyası</h3><p>Petito'yu uyut; rüyasında ikimizi bulacağı farklı yolları keşfet.</p><button class="primary" data-open="dreamPage">Rüyasına gir</button></article>
+                <article class="game-card"><span class="game-code">CANLI</span><h3>Aynı Gökyüzü</h3><p>Beni özlediğinde buraya gel; sohbet edelim, oyun oynayalım ve birlikte hikâye yazalım.</p><button class="primary" data-open="togetherPage">Berkay'a bağlan</button></article>
             </section>
 
             <article class="berkay-card">
                 <span>Berkay'dan sana</span>
-                <h3 id="berkayMessage">Berkay seni çok seviyor.</h3>
+                <h3 id="berkayMessage">Seni çok seviyorum Eylül'üm.</h3>
                 <button type="button" class="secondary" id="newMessageButton">Başka mesaj getir</button>
             </article>
         </section>
@@ -1185,8 +1236,8 @@
             <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
             <div class="game-layout">
                 <aside class="game-info panel">
-                    <span class="eyebrow">Bilgi oyunu</span><h2>Gelişim Alanını Bul</h2>
-                    <p>Davranışı oku ve ağırlıklı olarak ilişkili olduğu gelişim alanını seç.</p>
+                    <span class="eyebrow">Berkay'dan çocuk gelişimci Eylül'e</span><h2>Gelişim Alanını Bul</h2>
+                    <p>Ders bilgilerin paslanmasın diye hazırladım. Davranışı oku ve ilişkili olduğu gelişim alanını seç.</p>
                     <div class="game-meta"><div class="meta-box"><small>Soru</small><strong id="developmentCounter">1 / 10</strong></div><div class="meta-box"><small>Puan</small><strong id="developmentScore">0</strong></div></div>
                 </aside>
                 <article class="question-card panel">
@@ -1203,7 +1254,7 @@
         <section class="page" id="agePage">
             <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
             <div class="game-layout">
-                <aside class="game-info panel"><span class="eyebrow">Tahmin oyunu</span><h2>Yaşı Tahmin Et</h2><p>Gelişim özelliklerinin en uygun olduğu yaklaşık yaş aralığını seç.</p><div class="game-meta"><div class="meta-box"><small>Soru</small><strong id="ageCounter">1 / 6</strong></div><div class="meta-box"><small>Puan</small><strong id="ageScore">0</strong></div></div></aside>
+                <aside class="game-info panel"><span class="eyebrow">Eylül'ün tahmin oyunu</span><h2>Yaşı Tahmin Et</h2><p>Ben özellikleri vereyim, benim çocuk gelişimcim en uygun yaş aralığını bulsun.</p><div class="game-meta"><div class="meta-box"><small>Soru</small><strong id="ageCounter">1 / 6</strong></div><div class="meta-box"><small>Puan</small><strong id="ageScore">0</strong></div></div></aside>
                 <article class="question-card panel"><span class="question-label">Uygun yaş aralığını seç</span><h3 id="ageQuestion"></h3><div class="options" id="ageOptions"></div><div class="feedback" id="ageFeedback"></div><button type="button" class="primary next-button hidden" id="ageNext">Sonraki soru</button></article>
             </div>
         </section>
@@ -1212,7 +1263,7 @@
         <section class="page" id="memoryPage">
             <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
             <div class="memory-head">
-                <div><span class="eyebrow">Aşırı ciddi eğitim oyunu</span><h2>Bok–Çiş Hafızası</h2><p>Aynı saçmalıkları birbiriyle eşleştir. Bok bokla, çiş çişle.</p></div>
+                <div><span class="eyebrow">Berkay'ın aşırı ciddi eğitim oyunu</span><h2>Bok–Çiş Hafızası</h2><p>Eylül gülsün diye aynı saçmalıkları eşleştiriyoruz: bok bokla, çiş çişle.</p></div>
                 <div class="memory-stats"><div class="meta-box panel"><small>Hamle</small><strong id="memoryMoves">0</strong></div><button type="button" class="secondary" id="restartMemory">Yeniden başlat</button></div>
             </div>
             <div class="memory-grid" id="memoryGrid"></div>
@@ -1262,7 +1313,7 @@
         <!-- DİJİTAL BOYAMA -->
         <section class="page" id="paintPage">
             <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
-            <div class="arcade-head"><div><span class="eyebrow">Serbest çizim</span><h2>Dijital Boyama</h2><p>Fareyle veya parmağınla çiz; istersen resmini kaydet.</p></div></div>
+            <div class="arcade-head"><div><span class="eyebrow">Berkay için bir şey çiz</span><h2>Dijital Boyama</h2><p>Parmağınla aklına geleni çiz; beğenirsen bana atmak için iPhone'una kaydet.</p></div></div>
             <div class="paint-tools panel"><div class="palette" id="palette"></div><label>Kalem <input type="range" id="brushSize" min="2" max="38" value="10"></label><button type="button" class="secondary" id="eraserButton">Silgi</button><button type="button" class="secondary" id="clearCanvas">Temizle</button><button type="button" class="primary" id="saveCanvas">Resmi kaydet</button></div>
             <div class="canvas-wrap panel"><canvas id="paintCanvas" width="1100" height="620"></canvas></div>
         </section>
@@ -1270,7 +1321,7 @@
         <!-- POP-IT -->
         <section class="page" id="popitPage">
             <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
-            <div class="popit-layout"><aside class="popit-info panel"><span class="eyebrow">Rahatlama oyunu</span><h2>Dijital Pop-it</h2><p>Her baloncukta hafif farklı bir pop sesi çıkar. Bütününü bitirince tahta yenilenir.</p><div class="meta-box"><small>Kalan baloncuk</small><strong id="popitRemaining">36</strong></div><button type="button" class="secondary" id="resetPopit" style="margin-top:15px">Tahtayı yenile</button><button type="button" class="secondary" id="popSoundButton" style="margin-top:8px">Ses: Açık</button></aside><div class="popit-board" id="popitBoard"></div></div>
+            <div class="popit-layout"><aside class="popit-info panel"><span class="eyebrow">Eylül biraz rahatlasın</span><h2>Dijital Pop-it</h2><p>Kafan dolduğunda sesini açıp baloncukları patlat. Hepsini bitirince sana yeni bir tahta vereceğim.</p><div class="meta-box"><small>Kalan baloncuk</small><strong id="popitRemaining">36</strong></div><button type="button" class="secondary" id="resetPopit" style="margin-top:15px">Tahtayı yenile</button><button type="button" class="secondary" id="popSoundButton" style="margin-top:8px">Ses: Açık</button></aside><div class="popit-board" id="popitBoard"></div></div>
         </section>
 
         <!-- SANAL KARAKTER -->
@@ -1312,7 +1363,7 @@
                         <button type="button" class="primary" data-open="photoPage">Fotoğrafını çek</button>
                     </div>
                 </section>
-                <aside class="shop panel"><span class="eyebrow">Petito'nun dolabı</span><h2>Petito'yu giydir</h2><p>Eylül'e özel sınırsız kredi tanımlandı. Bakiyen: <strong id="shopCoins">∞</strong>. Her şey ücretsiz.</p><span class="shop-title">Tişört renkleri</span><div class="color-shop" id="colorShop"></div><span class="shop-title">Aksesuarlar</span><div class="accessory-shop" id="accessoryShop"></div></aside>
+                <aside class="shop panel"><span class="eyebrow">Berkay'dan Eylül'e sınırsız alışveriş</span><h2>Petito'yu giydir</h2><p>Sana burada da sınırsız kredi tanımladım. Bakiyen: <strong id="shopCoins">∞</strong>. Petito'ya canın ne isterse al; hesabı ben ödüyorum.</p><span class="shop-title">Tişört renkleri</span><div class="color-shop" id="colorShop"></div><span class="shop-title">Aksesuarlar</span><div class="accessory-shop" id="accessoryShop"></div></aside>
             </div>
         </section>
 
@@ -1324,7 +1375,7 @@
             <div class="feature-page-head">
                 <span class="eyebrow">Sınırsız krediyle dekorasyon</span>
                 <h2>Petito'nun Evi</h2>
-                <p>Duvar kâğıdını, yatağı ve oyuncağı değiştir. Seçimlerin otomatik kaydolur.</p>
+                <p>Sana aldığım Petito'nun evini kendi zevkine göre düzenle. Ne seçersen otomatik kaydedeceğim.</p>
             </div>
             <div class="house-layout">
                 <section class="room-scene" id="roomScene" data-wallpaper="stars" data-toy="ball">
@@ -1360,7 +1411,7 @@
             <div class="feature-page-head">
                 <span class="eyebrow">Petito ile dört mini oyun</span>
                 <h2>Petito Oyun Parkı</h2>
-                <p>Bir oyun seç, başlat ve Petito'nun ihtiyaçlarını eğlenerek doldur.</p>
+                <p>Ben uzaktayken Petito sana eşlik etsin. Bir oyun seçip onunla biraz vakit geçir.</p>
             </div>
             <div class="mini-game-picker" id="petMiniPicker">
                 <button type="button" class="active" data-mini-game="bamboo">Bambu Yakala</button>
@@ -1393,7 +1444,7 @@
             <div class="feature-page-head">
                 <span class="eyebrow">Eylül'ün tırnak salonu</span>
                 <h2>Tırnak Tasarım Atölyesi</h2>
-                <p>Şekli, rengi ve deseni seç. Beğendiğinde tasarım kartını iPhone'una kaydet.</p>
+                <p>Eylül'üm; tırnaklarına yakışacak şekli, rengi ve deseni seç. Beğenirsen bana atmak için iPhone'una kaydet.</p>
             </div>
             <div class="nail-layout">
                 <section class="hand-panel panel">
@@ -1462,7 +1513,7 @@
             <div class="feature-page-head">
                 <span class="eyebrow">Petito poz veriyor</span>
                 <h2>Petito Fotoğraf Kabini</h2>
-                <p>Arka planı ve pozu seç. Petito, üzerinde seçtiğin kıyafetle fotoğrafa gelir.</p>
+                <p>Arka planı ve pozu sen seç. Petito'yu hazırlayıp ikimizin albümüne yakışacak fotoğrafını çek.</p>
             </div>
             <div class="photo-layout">
                 <section class="photo-preview panel"><canvas id="petPhotoCanvas" width="900" height="900"></canvas></section>
@@ -1499,7 +1550,7 @@
             <div class="feature-page-head">
                 <span class="eyebrow">Dört bölge • On iki görev</span>
                 <h2>Petito Macera Haritası</h2>
-                <p>Bir bölge seç, üç görevi tamamla ve Petito'nun pasaportuna bölge damgasını ekle.</p>
+                <p>Petito'yla bir bölge seç, görevleri birlikte tamamlayın; ben de maceranızı buradan takip edeyim.</p>
             </div>
             <div class="adventure-summary">
                 <div class="meta-box panel"><small>Toplanan damga</small><strong id="adventureStampCount">0 / 4</strong></div>
@@ -1534,7 +1585,7 @@
                 <aside class="garden-info panel">
                     <span class="eyebrow">Gerçek zamanlı Petito bahçesi</span>
                     <h2>Bambu Bahçesi</h2>
-                    <p>Boş saksıya bambu ek. Suladıkça daha hızlı büyür; olgunlaşınca hasat edip Petito'ya verebilirsin.</p>
+                    <p>Petito'muz aç kalmasın güzelim. Bambu ek, sula; büyüdüğünde hasadı ona ver.</p>
                     <div class="garden-inventory"><small>Hasat deposu</small><strong id="bambooInventory">0 bambu</strong></div>
                     <button type="button" class="primary" id="plantAllBamboo" style="width:100%">Boş saksıların hepsine ek</button>
                     <button type="button" class="secondary" id="feedGardenBamboo" style="width:100%;margin-top:9px">Petito'ya bir bambu ver</button>
@@ -1551,7 +1602,7 @@
             <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
             <div class="mood-layout">
                 <aside class="mood-picker panel">
-                    <span class="eyebrow">Petito seni dinliyor</span>
+                    <span class="eyebrow">Petito da ben de seni dinliyoruz</span>
                     <h2>Bugün nasılsın?</h2>
                     <div class="mood-buttons">
                         <button type="button" class="mood-button" data-mood="happy">Mutluyum</button>
@@ -1565,11 +1616,11 @@
                 <article class="mood-result panel" id="moodResult">
                     <span class="eyebrow">Eylül'e özel öneri</span>
                     <h2 id="moodResultTitle">Petito seni bekliyor.</h2>
-                    <p class="mood-result-copy" id="moodResultCopy">Nasıl hissettiğini seç; sana uygun bir oyun ve Berkay mesajı gelsin.</p>
+                    <p class="mood-result-copy" id="moodResultCopy">Eylül'üm nasıl hissediyorsan seç; sana iyi gelebilecek bir oyun ve benden küçük bir mesaj gelsin.</p>
                     <div class="mood-recommendation">
                         <small>Şimdi iyi gelebilecek şey</small>
                         <strong id="moodRecommendation">Bir ruh hâli seç</strong>
-                        <span id="moodBerkayMessage">Berkay her hâlinle seni çok seviyor.</span>
+                        <span id="moodBerkayMessage">Her hâlinle seni çok seviyorum.</span>
                     </div>
                     <button type="button" class="primary" id="moodActionButton" style="margin-top:18px" disabled>Öneriyi aç</button>
                 </article>
@@ -1639,21 +1690,21 @@
         </section>
 
         <!-- =====================================================
-             EYLÜL–BERKAY TESTİ
+             BERKAY & EYLÜL'ÜN TESTİ
         ====================================================== -->
         <section class="page" id="couplePage">
             <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
             <div class="couple-shell">
                 <article class="couple-card panel">
-                    <span class="eyebrow">Tamamen bilim dışı ama çok ciddi test</span>
-                    <h2>Eylül–Berkay Testi</h2>
+                    <span class="eyebrow">Berkay'ın ikimiz için hazırladığı tamamen bilim dışı test</span>
+                    <h2>Bizim Testimiz</h2>
                     <div id="coupleQuizArea">
                         <div class="couple-progress"><div class="progress"><span id="coupleProgressBar"></span></div><small id="coupleCounter">1 / 8</small></div>
                         <h3 class="couple-question" id="coupleQuestion"></h3>
                         <div class="couple-options" id="coupleOptions"></div>
                     </div>
                     <div class="couple-result hidden" id="coupleResult">
-                        <small>Eylül–Berkay uyum sonucu</small>
+                        <small>Berkay ile Eylül'ün uyum sonucu</small>
                         <strong id="couplePercent">100%</strong>
                         <h3 id="coupleResultTitle">Birbirini yiyen çift</h3>
                         <p id="coupleResultText"></p>
@@ -1811,9 +1862,9 @@
 
             <section class="together-hero">
                 <div class="together-hero-content">
-                    <span class="eyebrow">Berkay & Eylül ortak alanı</span>
+                    <span class="eyebrow">Berkay'dan Eylül'e uzanan özel alan</span>
                     <h2>Aynı Gökyüzü</h2>
-                    <p>Arada kilometreler olabilir; aynı özel odaya girince sorularınız, oyunlarınız, çizimleriniz ve hikâyeniz iki telefonda birden canlı akar.</p>
+                    <p>Eylül'üm, ben Gelibolu'da sen İstanbul'da olsan da buraya girince yan yanayız. Sohbetimiz, oyunlarımız, çizimlerimiz ve hikâyemiz iki telefonda birden canlı akar.</p>
                     <div class="distance-line" aria-label="Gelibolu ile İstanbul arasındaki ortak bağlantı">
                         <span>Berkay • Gelibolu</span><i></i><span>Eylül • İstanbul</span>
                     </div>
@@ -1824,20 +1875,29 @@
             <div class="together-room-grid">
                 <aside class="room-control panel">
                     <span class="eyebrow">Özel bağlantı odası</span>
-                    <h3>Önce sen kimsin?</h3>
-                    <p>Biriniz oda açar ve çıkan özel bağlantıyı diğerine WhatsApp'tan gönderir. İkinci kişi bağlantıyı açıp katılır.</p>
+                    <h3>Bağlanmak çok kolay</h3>
+                    <p>Eylül hiçbir kodla uğraşmayacak. Berkay odayı açıp bağlantıyı gönderir; Eylül bağlantıya dokununca site onu otomatik olarak odaya alır.</p>
+
+                    <div class="together-guide" aria-label="Ortak odaya bağlanma adımları">
+                        <div class="guide-step"><b>1</b><div><strong>Berkay odayı açar</strong><small>Aşağıdan Berkay'ı seçip mor düğmeye dokunur.</small></div></div>
+                        <div class="guide-step"><b>2</b><div><strong>Bağlantıyı Eylül'e yollar</strong><small>WhatsApp / Paylaş düğmesi hazır bağlantıyı gönderir.</small></div></div>
+                        <div class="guide-step"><b>3</b><div><strong>Eylül sadece bağlantıyı açar</strong><small>Kimlik seçimi ve odaya katılma otomatik yapılır.</small></div></div>
+                    </div>
 
                     <div class="identity-picker" aria-label="Oyuncu seçimi">
-                        <button type="button" class="identity-button" data-together-identity="berkay">Ben Berkay'ım</button>
-                        <button type="button" class="identity-button" data-together-identity="eylul">Ben Eylül'üm</button>
+                        <button type="button" class="identity-button" data-together-identity="berkay">Ben Berkay'ım<br><small>Odayı açacağım</small></button>
+                        <button type="button" class="identity-button" data-together-identity="eylul">Ben Eylül'üm<br><small>Davetle geldim</small></button>
                     </div>
 
                     <div class="room-main-actions">
-                        <button type="button" class="primary" id="createTogetherRoom">Yeni özel oda oluştur</button>
-                        <div class="room-code-form">
-                            <input type="text" id="togetherJoinCode" placeholder="Davet bağlantısındaki oda kodu" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ortak oda kodu">
-                            <button type="button" class="secondary" id="joinTogetherRoom">Odaya katıl</button>
-                        </div>
+                        <button type="button" class="primary" id="createTogetherRoom">Berkay: Özel odayı oluştur</button>
+                        <details class="manual-join">
+                            <summary>Bağlantı otomatik çalışmadıysa buraya dokun</summary>
+                            <div class="room-code-form">
+                                <input type="text" id="togetherJoinCode" placeholder="Davet bağlantısını veya oda kodunu yapıştır" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ortak oda kodu">
+                                <button type="button" class="secondary" id="joinTogetherRoom">Elle katıl</button>
+                            </div>
+                        </details>
                     </div>
 
                     <div class="invite-box hidden" id="togetherInviteBox">
@@ -1865,6 +1925,7 @@
                         <button type="button" class="together-tab" data-together-tab="who" disabled>Kim Daha?</button>
                         <button type="button" class="together-tab" data-together-tab="draw" disabled>Çiz ve Bil</button>
                         <button type="button" class="together-tab" data-together-tab="mini" disabled>Mini Oyunlar</button>
+                        <button type="button" class="together-tab" data-together-tab="chat" disabled>Sohbet</button>
                         <button type="button" class="together-tab" data-together-tab="story" disabled>Ortak Hikâye</button>
                     </div>
 
@@ -2019,7 +2080,36 @@
                         </section>
                     </div>
 
-                    <!-- 5. aktivite: Her cümleden sonra yazma sırası otomatik olarak diğer kişiye geçer. -->
+                    <!-- 5. aktivite: Mesajlar ve emojiler yalnızca özel oda üzerinden canlı gider. -->
+                    <div class="together-view" id="togetherChatView">
+                        <div class="together-view-head">
+                            <div><span class="eyebrow">Berkay ile Eylül'ün özel köşesi</span><h3>Yan Yana Sohbet</h3><p>Gelibolu ile İstanbul arasındaki mesafeyi birkaç mesaj, kalp ve Petito kapatsın.</p></div>
+                        </div>
+                        <section class="chat-shell">
+                            <div class="chat-head"><div><strong>Özel oda sohbeti</strong><small>Oda kapanınca mesajlar da silinir</small></div><span class="chat-live-dot" id="chatLiveStatus">Canlı</span></div>
+                            <div class="chat-messages" id="togetherChatMessages" aria-live="polite"><div class="chat-empty">Ortak odaya bağlanınca ilk mesajınızı buradan gönderebilirsiniz.</div></div>
+                            <div class="chat-quick-row" aria-label="Hızlı emoji gönder">
+                                <button type="button" class="chat-emoji" data-chat-emoji="💜" aria-label="Mor kalp gönder">💜</button>
+                                <button type="button" class="chat-emoji" data-chat-emoji="❤️" aria-label="Kalp gönder">❤️</button>
+                                <button type="button" class="chat-emoji" data-chat-emoji="😘" aria-label="Öpücük gönder">😘</button>
+                                <button type="button" class="chat-emoji" data-chat-emoji="🥰" aria-label="Sevgi gönder">🥰</button>
+                                <button type="button" class="chat-emoji" data-chat-emoji="🫂" aria-label="Sarılma gönder">🫂</button>
+                                <button type="button" class="chat-emoji" data-chat-emoji="🐼" aria-label="Petito gönder">🐼</button>
+                                <button type="button" class="chat-emoji" data-chat-emoji="🎋" aria-label="Bambu gönder">🎋</button>
+                                <button type="button" class="chat-emoji" data-chat-emoji="😂" aria-label="Gülme gönder">😂</button>
+                                <button type="button" class="chat-emoji" data-chat-emoji="🙄" aria-label="Göz devirme gönder">🙄</button>
+                                <button type="button" class="chat-emoji" data-chat-emoji="🥺" aria-label="Üzgün bakış gönder">🥺</button>
+                                <button type="button" class="chat-emoji" data-chat-emoji="💩" aria-label="Komik emoji gönder">💩</button>
+                                <button type="button" class="chat-emoji" data-chat-emoji="✨" aria-label="Parıltı gönder">✨</button>
+                            </div>
+                            <form class="chat-form" id="togetherChatForm">
+                                <textarea id="togetherChatInput" maxlength="280" rows="2" placeholder="Eylül'e veya Berkay'a bir şey yaz..." disabled></textarea>
+                                <button type="submit" class="primary" id="sendTogetherChat" disabled>Gönder</button>
+                            </form>
+                        </section>
+                    </div>
+
+                    <!-- 6. aktivite: Her cümleden sonra yazma sırası otomatik olarak diğer kişiye geçer. -->
                     <div class="together-view" id="togetherStoryView">
                         <div class="together-view-head">
                             <div><span class="eyebrow">Bir cümle Berkay'dan, bir cümle Eylül'den</span><h3>Sırayla Ortak Hikâye</h3><p>Başlangıç fikrini seçin; hikâyeyi iki şehirden birlikte tamamlayın.</p></div>
@@ -2053,7 +2143,7 @@
 
     <!-- Gizli Berkay mesajı: logoya beş kez basınca açılır. -->
     <div class="modal-layer hidden" id="secretModal">
-        <div class="modal"><button type="button" class="modal-close" id="modalClose">×</button><span class="eyebrow">Gizli mesaj bulundu</span><h2>Eylül'e özel</h2><p>Berkay seni çok seviyor, öpüyor, ısırıyor ve biraz da yiyor. Canın her sıkıldığında bu siteye gir; burada sana ayrılmış kocaman bir köşe var.</p><button type="button" class="primary" id="modalOkay">Mesajı aldım</button></div>
+        <div class="modal"><button type="button" class="modal-close" id="modalClose">×</button><span class="eyebrow">Benden sana gizli mesaj</span><h2>Eylül'üm</h2><p>Seni çok seviyorum; öpüyorum, ısırıyorum ve biraz da yiyorum. Canın her sıkıldığında buraya gir. Bu sitenin tamamı senin ve her köşesinde benden bir parça var. — Berkay</p><button type="button" class="primary" id="modalOkay">Mesajını aldım Berkay</button></div>
     </div>
 
     <!--
@@ -2290,20 +2380,20 @@
 
         /* ---------- Berkay mesajları ---------- */
         const berkayMessages = [
-            "Berkay seni çok seviyor.",
-            "Berkay seni öpüyor.",
-            "Berkay seni yiyor.",
-            "Berkay şu an seni düşünüyor.",
-            "Berkay seni görünce içi kıpır kıpır oluyor.",
-            "Berkay'ın dünyadaki en tatlı belası sensin.",
-            "Berkay seni gıdıklıyor; kaçış yok.",
-            "Berkay seni çok özledi.",
-            "Berkay sana kocaman sarılıyor.",
-            "Berkay seni ısırmak istiyor.",
-            "Berkay'ın minik Eylül'ü bugün de çok güzel.",
-            "Berkay seni dünyalar kadar seviyor.",
-            "Berkay'ın sana aldığı Petito seni bekliyor.",
-            "Petito da Berkay da Eylül'ü çok seviyor."
+            "Seni çok seviyorum Eylül'üm.",
+            "Şu an seni öpüyorum.",
+            "Seni yiyorum; kaçışın yok.",
+            "Şu an yine seni düşünüyorum.",
+            "Seni görünce hâlâ içim kıpır kıpır oluyor.",
+            "Dünyadaki en tatlı belam sensin.",
+            "Seni gıdıklıyorum; kaçış yok.",
+            "Seni çok özledim güzelim.",
+            "Sana Gelibolu'dan kocaman sarılıyorum.",
+            "O minik yanaklarını ısırmak istiyorum.",
+            "Benim minik Eylül'üm bugün de çok güzel.",
+            "Seni dünyalar kadar seviyorum.",
+            "Sana aldığım Petito seni bekliyor.",
+            "Petito da ben de seni çok seviyoruz."
         ];
 
         function changeBerkayMessage() {
@@ -4074,11 +4164,11 @@
            18) RUH HÂLİ KÖŞESİ
         ========================================================= */
         const moodOptions = {
-            happy: { name: "Mutlu", title: "Bu enerjiyi kutlayalım.", copy: "Petito da seninle sevindi. Eğlenceli ve hareketli bir şey tam zamanı.", recommendation: "Petito ile maceraya çık", target: "adventurePage", berkay: "Berkay seni böyle mutlu görünce daha da çok yiyor." },
-            bored: { name: "Sıkılmış", title: "Sıkıntıyı hemen dağıtıyoruz.", copy: "Kısa ve hızlı bir oyun zihnini başka yere taşıyabilir.", recommendation: "Bambu Yakala oyna", target: "petGamesPage", berkay: "Berkay seni öpüyor ve can sıkıntını çalıyor." },
-            sad: { name: "Üzgün", title: "Biraz yavaşlayabiliriz.", copy: "Önce Petito'ya sarıl; sonra hiçbir şeyi yetiştirmek zorunda olmadığını hatırla.", recommendation: "Petito'ya sarıl", target: "petPage", berkay: "Berkay sana sessizce sarılıyor ve yanında kalıyor." },
-            angry: { name: "Sinirli", title: "Önce gerginliği boşaltalım.", copy: "Hızlı dokunma oyunu ve pop sesleri öfkenin şiddetini azaltmaya yardımcı olabilir.", recommendation: "Sesli Pop-it aç", target: "popitPage", berkay: "Berkay şu an haklı olsan da olmasan da seni öpüyor." },
-            tired: { name: "Yorgun", title: "Bugün düşük enerji modu.", copy: "Kendini zorlamadan sakin bir etkinlik seç. Petito da seninle dinlensin.", recommendation: "Petito'yu uyut", target: "petPage", berkay: "Berkay üstünü örtüyor, Petito da başucunda bekliyor." }
+            happy: { name: "Mutlu", title: "Bu enerjiyi kutlayalım.", copy: "Petito da seninle sevindi. Eğlenceli ve hareketli bir şey tam zamanı.", recommendation: "Petito ile maceraya çık", target: "adventurePage", berkay: "Seni böyle mutlu görünce daha da çok yemek istiyorum." },
+            bored: { name: "Sıkılmış", title: "Sıkıntıyı hemen dağıtıyoruz.", copy: "Kısa ve hızlı bir oyun zihnini başka yere taşıyabilir.", recommendation: "Bambu Yakala oyna", target: "petGamesPage", berkay: "Seni öpüyorum ve can sıkıntını senden çalıyorum." },
+            sad: { name: "Üzgün", title: "Biraz yavaşlayabiliriz.", copy: "Önce Petito'ya sarıl; sonra hiçbir şeyi yetiştirmek zorunda olmadığını hatırla.", recommendation: "Petito'ya sarıl", target: "petPage", berkay: "Sana sessizce sarılıyorum; konuşmak istemesen de yanında kalıyorum." },
+            angry: { name: "Sinirli", title: "Önce gerginliği boşaltalım.", copy: "Hızlı dokunma oyunu ve pop sesleri öfkenin şiddetini azaltmaya yardımcı olabilir.", recommendation: "Sesli Pop-it aç", target: "popitPage", berkay: "Haklı olsan da olmasan da seni öpüyorum; sakinleşince anlatırsın." },
+            tired: { name: "Yorgun", title: "Bugün düşük enerji modu.", copy: "Kendini zorlamadan sakin bir etkinlik seç. Petito da seninle dinlensin.", recommendation: "Petito'yu uyut", target: "petPage", berkay: "Üstünü örtüyorum, Petito'yu da başucuna bırakıyorum. Biraz dinlen güzelim." }
         };
         let moodTargetPage = null;
 
@@ -4667,7 +4757,7 @@
             wrapCanvasText(context, latestCoupleResult.text, 450, 770, 680, 40);
             context.fillStyle = "#ffffff";
             context.font = "750 28px system-ui";
-            context.fillText("Berkay seni çok seviyor Eylül.", 450, 975);
+            context.fillText("Seni çok seviyorum Eylül'üm. — Berkay", 450, 975);
             context.fillStyle = "#bdb5cf";
             context.font = "600 21px system-ui";
             context.fillText("Eylül'ün Gelişim Atölyesi", 450, 1015);
@@ -5330,6 +5420,8 @@
             "Berkay ve Eylül bir günlüğüne birbirlerinin düşüncelerini duyabildiklerini fark etti..."
         ];
 
+        const togetherChatEmojis = ["💜", "❤️", "😘", "🥰", "🫂", "🐼", "🎋", "😂", "🙄", "🥺", "💩", "✨"];
+
         function createWhoMoreState() {
             return { active: false, finished: false, order: [], index: 0, votes: { berkay: null, eylul: null }, revealed: false, agreements: 0, stats: { berkay: 0, eylul: 0, both: 0 } };
         }
@@ -5358,6 +5450,7 @@
                 who: createWhoMoreState(),
                 drawing: { segments: [], scores: { berkay: 0, eylul: 0 }, game: { active: false, drawer: null, wordIndex: null, guesses: [], winner: null } },
                 story: { promptIndex: null, lines: [], turn: "berkay" },
+                chat: { messages: [] },
                 mini: createTogetherMiniState()
             };
         }
@@ -5368,6 +5461,7 @@
             const fallback = createTogetherState();
             incoming.players = { ...fallback.players, ...(incoming.players || {}) };
             incoming.who = incoming.who || createWhoMoreState();
+            incoming.chat = incoming.chat || { messages: [] };
             incoming.mini = incoming.mini || createTogetherMiniState();
             incoming.mini.scores = { ...fallback.mini.scores, ...(incoming.mini.scores || {}) };
             incoming.mini.xo = incoming.mini.xo || fallback.mini.xo;
@@ -5392,6 +5486,15 @@
         let togetherDrawingPointer = false;
         let togetherLastPoint = null;
         let togetherReflexReadyTimer = null;
+        let togetherChatUnread = false;
+
+        function notifyTogetherChatMessage(sender) {
+            if (togetherActiveTab !== "chat") togetherChatUnread = true;
+            showToast(`${togetherNames[sender]} sana mesaj gönderdi`);
+            playPetSound("happy");
+            if (navigator.vibrate) navigator.vibrate(35);
+            renderTogetherTabs();
+        }
 
         function setTogetherMessage(message, type = "Bilgi") {
             $("#togetherRoomMessage").innerHTML = `<strong>${type}:</strong> ${message}`;
@@ -5448,6 +5551,8 @@
         function buildTogetherInvite(peerId) {
             const invite = new URL(location.href);
             invite.searchParams.set("beraber", peerId);
+            invite.searchParams.set("kim", togetherOther(togetherIdentity));
+            invite.searchParams.set("otomatik", "1");
             invite.hash = "beraber";
             return invite.toString();
         }
@@ -5528,13 +5633,17 @@
                 return;
             }
             if (packet.kind === "state" && !hostSide && packet.state) {
+                const previousLastId = togetherState.chat && togetherState.chat.messages.length ? togetherState.chat.messages.at(-1).id : null;
                 togetherState = upgradeTogetherState(packet.state);
+                const newest = togetherState.chat.messages.at(-1);
                 renderTogetherAll();
+                if (newest && newest.id !== previousLastId && newest.from !== togetherIdentity) notifyTogetherChatMessage(newest.from);
                 return;
             }
             if (packet.kind === "action" && hostSide) {
                 /* Gönderen adı paketten değil, bağlantıya atanmış oyuncudan alınır. */
                 applyTogetherAction({ type: packet.type, payload: packet.payload || {}, from: togetherRemoteIdentity });
+                if (packet.type === "chatSend") notifyTogetherChatMessage(togetherRemoteIdentity);
                 return;
             }
             if (packet.kind === "draw" && packet.segment) {
@@ -5567,6 +5676,8 @@
             $("#togetherInviteBox").classList.add("hidden");
             const url = new URL(location.href);
             url.searchParams.delete("beraber");
+            url.searchParams.delete("kim");
+            url.searchParams.delete("otomatik");
             history.replaceState(null, "", `${url.pathname}${url.search}${url.hash === "#beraber" ? "" : url.hash}`);
             if (showNotice) {
                 setTogetherMessage("Odadan ayrıldın. İstediğiniz zaman yeni bir özel oda açabilirsiniz.");
@@ -5652,6 +5763,7 @@
             const who = togetherState.who;
             const drawing = togetherState.drawing;
             const story = togetherState.story;
+            const chat = togetherState.chat;
             const mini = togetherState.mini;
 
             if (type === "quizStart") {
@@ -5743,6 +5855,16 @@
                     story.lines.push({ from, text });
                     story.lines = story.lines.slice(-60);
                     story.turn = togetherOther(from);
+                }
+            }
+
+            if (type === "chatSend") {
+                const messageType = payload.messageType === "emoji" ? "emoji" : "text";
+                let text = String(payload.text || "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim().slice(0, 280);
+                if (messageType === "emoji" && !togetherChatEmojis.includes(text)) text = "";
+                if (text) {
+                    chat.messages.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2,8)}`, from, text, messageType, time: Date.now() });
+                    chat.messages = chat.messages.slice(-150);
                 }
             }
 
@@ -5887,11 +6009,19 @@
                 card.classList.toggle("online", online);
                 $("strong", card).textContent = `${togetherNames[identity]} ${online ? "çevrimiçi" : "çevrimdışı"}`;
             });
+            $$("[data-together-identity]").forEach(button => button.disabled = Boolean(togetherPeer));
+            $("#createTogetherRoom").disabled = Boolean(togetherPeer) || !togetherIdentity;
+            $("#joinTogetherRoom").disabled = Boolean(togetherPeer);
+            $("#togetherJoinCode").disabled = Boolean(togetherPeer);
+            $("#createTogetherRoom").textContent = togetherConnected ? "Berkay ve Eylül bağlandı" : togetherPeer ? "Eylül'ün bağlanması bekleniyor…" : togetherIdentity === "berkay" ? "Berkay: Özel odayı oluştur" : "Yeni özel oda oluştur";
             $$("[data-together-tab]").forEach(button => button.disabled = !togetherConnected);
             $("#startTogetherQuiz").disabled = !togetherConnected;
             $("#startWhoMore").disabled = !togetherConnected;
             $("#startDrawRound").disabled = !togetherConnected;
             $("#startTogetherStory").disabled = !togetherConnected;
+            $("#togetherChatInput").disabled = !togetherConnected;
+            $("#sendTogetherChat").disabled = !togetherConnected;
+            $$("[data-chat-emoji]").forEach(button => button.disabled = !togetherConnected);
             ["startLiveXo", "startLiveConnect", "startLiveChain", "startLiveReflex", "startLiveMath"].forEach(id => $(`#${id}`).disabled = !togetherConnected);
             $$("[data-live-mini]").forEach(button => button.disabled = !togetherConnected);
             $("#leaveTogetherRoom").classList.toggle("hidden", !togetherPeer);
@@ -5899,10 +6029,13 @@
 
         function renderTogetherTabs() {
             $$("[data-together-tab]").forEach(button => button.classList.toggle("active", button.dataset.togetherTab === togetherActiveTab));
+            const chatTab = $("[data-together-tab='chat']");
+            chatTab.classList.toggle("has-unread", togetherChatUnread);
             $("#togetherQuizView").classList.toggle("active", togetherActiveTab === "quiz");
             $("#togetherWhoView").classList.toggle("active", togetherActiveTab === "who");
             $("#togetherDrawView").classList.toggle("active", togetherActiveTab === "draw");
             $("#togetherMiniView").classList.toggle("active", togetherActiveTab === "mini");
+            $("#togetherChatView").classList.toggle("active", togetherActiveTab === "chat");
             $("#togetherStoryView").classList.toggle("active", togetherActiveTab === "story");
         }
 
@@ -6066,6 +6199,18 @@
             requestAnimationFrame(() => { lines.scrollTop = lines.scrollHeight; });
         }
 
+        function renderTogetherChat() {
+            const messages = togetherState.chat.messages;
+            const container = $("#togetherChatMessages");
+            $("#chatLiveStatus").textContent = togetherConnected ? "İkiniz de burada" : "Bağlantı bekleniyor";
+            container.innerHTML = messages.length ? messages.map(message => {
+                const mine = message.from === togetherIdentity;
+                const time = new Date(message.time).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+                return `<article class="chat-message ${mine ? "mine" : ""} ${message.messageType === "emoji" ? "emoji" : ""}" data-author="${message.from}"><small class="chat-author">${togetherNames[message.from]}</small><div class="chat-bubble">${escapeTogetherHtml(message.text)}<small class="chat-time">${time}</small></div></article>`;
+            }).join("") : `<div class="chat-empty">${togetherConnected ? "İlk mesajı gönder. Burası yalnızca Berkay ile Eylül'ün özel sohbeti." : "Ortak odaya bağlanınca ilk mesajınızı buradan gönderebilirsiniz."}</div>`;
+            requestAnimationFrame(() => { container.scrollTop = container.scrollHeight; });
+        }
+
         function renderLiveXo() {
             const game = togetherState.mini.xo;
             $("#liveXoBoard").innerHTML = game.board.map((owner, index) => `<button type="button" class="xo-cell" data-owner="${owner || ""}" data-xo-cell="${index}" aria-label="${index + 1}. XOX karesi" ${!game.active || game.turn !== togetherIdentity || owner ? "disabled" : ""}>${owner === "berkay" ? "X" : owner === "eylul" ? "O" : ""}</button>`).join("");
@@ -6193,6 +6338,7 @@
             renderTogetherQuiz();
             renderWhoMore();
             renderTogetherDraw();
+            renderTogetherChat();
             renderTogetherStory();
             renderTogetherMini();
         }
@@ -6200,6 +6346,7 @@
         /* Ortak alan sekmeleri bağlantı kesilmeden aynı sayfa içinde değişir. */
         $$("[data-together-tab]").forEach(button => button.addEventListener("click", () => {
             togetherActiveTab = button.dataset.togetherTab;
+            if (togetherActiveTab === "chat") togetherChatUnread = false;
             renderTogetherTabs();
         }));
 
@@ -6234,6 +6381,16 @@
             if (text) dispatchTogetherAction("chainWord", { text });
             input.value = "";
         });
+
+        $("#togetherChatForm").addEventListener("submit", event => {
+            event.preventDefault();
+            const input = $("#togetherChatInput");
+            const text = input.value.trim();
+            if (text) dispatchTogetherAction("chatSend", { text, messageType: "text" });
+            input.value = "";
+            input.focus();
+        });
+        $$("[data-chat-emoji]").forEach(button => button.addEventListener("click", () => dispatchTogetherAction("chatSend", { text: button.dataset.chatEmoji, messageType: "emoji" })));
 
         $("#drawGuessForm").addEventListener("submit", event => {
             event.preventDefault();
@@ -6272,7 +6429,7 @@
             if (!url) return;
             if (navigator.share) {
                 try {
-                    await navigator.share({ title: "Aynı Gökyüzü", text: "Eylül, ortak odamıza gelsene 💜", url });
+                    await navigator.share({ title: "Aynı Gökyüzü", text: togetherIdentity === "berkay" ? "Eylül'üm, senin için yaptığım özel odamıza gelsene 💜" : "Berkay, Aynı Gökyüzü odamıza gelsene 💜", url });
                     return;
                 } catch (error) {
                     if (error.name === "AbortError") return;
@@ -6356,11 +6513,16 @@
         function initializeTogetherArea() {
             if (togetherIdentity) setTogetherIdentity(togetherIdentity, false);
             redrawTogetherCanvas();
-            const invitedRoom = new URL(location.href).searchParams.get("beraber");
+            const inviteUrl = new URL(location.href);
+            const invitedRoom = inviteUrl.searchParams.get("beraber");
+            const invitedIdentity = inviteUrl.searchParams.get("kim");
             if (invitedRoom) {
                 $("#togetherJoinCode").value = invitedRoom;
+                if (togetherNames[invitedIdentity]) setTogetherIdentity(invitedIdentity, false);
                 openPage("togetherPage");
-                setTogetherMessage(togetherIdentity ? "Davet bulundu. Odaya katıl düğmesine dokun." : "Davet bulundu. Önce Berkay veya Eylül olduğunu seç, sonra odaya katıl.", "Davet");
+                setTogetherMessage(togetherIdentity ? `${togetherNames[togetherIdentity]} olarak seçildin; özel odaya otomatik bağlanıyorsun…` : "Davet bulundu. Önce Berkay veya Eylül olduğunu seç, sonra elle katıl.", "Hoş geldin");
+                /* Berkay'ın gönderdiği bağlantıyı açan Eylül hiçbir kod veya düğmeyle uğraşmaz. */
+                if (togetherIdentity && inviteUrl.searchParams.get("otomatik") === "1") setTimeout(joinTogetherRoom, 450);
             }
             renderTogetherAll();
         }
@@ -6375,9 +6537,9 @@
         $("#faviconLink").href = iconUrl;
         const manifest = {
             id: location.pathname,
-            name: "Eylül'ün Gelişim Atölyesi",
-            short_name: "Eylül Atölye",
-            description: "Eylül için eğlenceli çocuk gelişimi ve rahatlama oyunları.",
+            name: "Eylül'ün Dünyası — Berkay'dan",
+            short_name: "Eylül'ün Dünyası",
+            description: "Berkay'ın Eylül için hazırladığı oyun, Petito ve beraber vakit geçirme alanı.",
             start_url: location.pathname,
             scope: "./",
             display: "standalone",
