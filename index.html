@@ -727,6 +727,198 @@
         .dream-choice:hover { background: rgba(255,255,255,.18); }
 
         /* =========================================================
+           AYNI GÖKYÜZÜ — BERKAY & EYLÜL ORTAK ALANI
+           Bu bölüm iki farklı telefonda aynı anda kullanılacağı için büyük
+           dokunma hedefleri, net bağlantı durumları ve taşmayan paneller içerir.
+        ========================================================= */
+        .together-page { --together-blue:#7588ff; --together-pink:#f07eb6; }
+        .together-hero {
+            position: relative; overflow: hidden; min-height: 330px; padding: 40px;
+            color: white; border: 1px solid rgba(255,255,255,.13); border-radius: 30px;
+            background:
+                radial-gradient(circle at 83% 20%,rgba(255,255,255,.24) 0 4px,transparent 5px),
+                radial-gradient(circle at 72% 42%,rgba(255,255,255,.18) 0 3px,transparent 4px),
+                radial-gradient(circle at 92% 68%,rgba(255,255,255,.14) 0 3px,transparent 4px),
+                linear-gradient(135deg,#292349,#514486 52%,#8d4e80);
+            box-shadow: 0 24px 75px rgba(31,22,64,.34);
+        }
+        .together-hero::before, .together-hero::after { content:""; position:absolute; border-radius:50%; pointer-events:none; }
+        .together-hero::before { width:280px; height:280px; right:-90px; top:-100px; background:rgba(240,126,182,.18); }
+        .together-hero::after { width:190px; height:190px; right:120px; bottom:-135px; background:rgba(117,136,255,.22); }
+        .together-hero-content { position:relative; z-index:2; max-width:790px; }
+        .together-hero .eyebrow { color:#d8d2ff; }
+        .together-hero h2 { max-width:760px; font-size:clamp(42px,7vw,74px); letter-spacing:-3px; }
+        .together-hero p { max-width:720px; margin-top:16px; color:#d9d4e7; font-size:16px; }
+        .distance-line { display:flex; align-items:center; gap:10px; margin-top:24px; color:#f4eefa; font-size:12px; font-weight:850; }
+        .distance-line span { padding:9px 12px; border:1px solid rgba(255,255,255,.15); border-radius:99px; background:rgba(255,255,255,.08); backdrop-filter:blur(8px); }
+        .distance-line i { flex:1; max-width:120px; height:1px; position:relative; background:linear-gradient(90deg,var(--together-blue),var(--together-pink)); }
+        .distance-line i::after { content:""; position:absolute; right:-3px; top:-3px; width:7px; height:7px; border-radius:50%; background:#f6b1d1; box-shadow:0 0 16px #f6b1d1; }
+        .connection-pill { display:inline-flex; align-items:center; gap:8px; margin-top:22px; padding:9px 12px; border-radius:99px; color:#d7d1e7; background:rgba(0,0,0,.18); font-size:11px; font-weight:850; }
+        .connection-pill::before { content:""; width:9px; height:9px; border-radius:50%; background:#858092; box-shadow:0 0 0 4px rgba(133,128,146,.13); }
+        .connection-pill.waiting::before { background:#f2b35f; box-shadow:0 0 0 4px rgba(242,179,95,.14); animation:connectionPulse 1.2s infinite; }
+        .connection-pill.connected::before { background:#73d7b7; box-shadow:0 0 0 4px rgba(115,215,183,.15); }
+        .connection-pill.error::before { background:#ff8491; box-shadow:0 0 0 4px rgba(255,132,145,.15); }
+        @keyframes connectionPulse { 50% { opacity:.42; transform:scale(.8); } }
+
+        .together-room-grid { display:grid; grid-template-columns:.42fr .58fr; gap:22px; margin-top:22px; }
+        .room-control, .together-workspace { padding:30px; }
+        .room-control h3 { margin-bottom:8px; font-size:30px; }
+        .room-control > p { color:var(--muted); font-size:13px; }
+        .identity-picker { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; margin:20px 0; }
+        .identity-button { min-height:58px; border:1px solid var(--border); border-radius:15px; background:var(--surface-2); font-weight:850; }
+        .identity-button.selected { color:white; border-color:transparent; background:linear-gradient(135deg,var(--together-blue),var(--together-pink)); }
+        .room-main-actions { display:grid; gap:9px; }
+        .room-code-form { display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:9px; }
+        .room-code-form input, .invite-link-row input, .draw-guess-form input, .story-form textarea {
+            min-width:0; border:1px solid var(--border); color:var(--text); background:var(--surface-2); font-size:16px;
+        }
+        .room-code-form input, .invite-link-row input, .draw-guess-form input { min-height:48px; padding:0 13px; border-radius:13px; }
+        .invite-box { margin-top:16px; padding:16px; border:1px solid rgba(117,136,255,.25); border-radius:17px; background:linear-gradient(135deg,var(--purple-soft),var(--pink-soft)); }
+        .invite-box small, .invite-box strong { display:block; }
+        .invite-box small { color:var(--muted); }
+        .invite-box strong { margin:3px 0 10px; }
+        .invite-link-row { display:grid; grid-template-columns:1fr auto; gap:8px; }
+        .room-help { margin-top:14px; padding:13px; border-radius:13px; color:var(--muted); background:var(--surface-2); font-size:11px; }
+        .room-help strong { color:var(--text); }
+        .room-presence { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:14px; }
+        .presence-card { padding:12px; border:1px solid var(--border); border-radius:13px; background:var(--surface-2); }
+        .presence-card small, .presence-card strong { display:block; }
+        .presence-card small { color:var(--muted); font-size:9px; }
+        .presence-card strong { margin-top:3px; font-size:12px; }
+        .presence-card.online { border-color:rgba(73,165,139,.45); background:var(--green-soft); }
+
+        .together-tabs { display:grid; grid-template-columns:repeat(5,minmax(105px,1fr)); gap:8px; margin-bottom:22px; overflow-x:auto; scrollbar-width:none; }
+        .together-tabs::-webkit-scrollbar { display:none; }
+        .together-tab { min-height:55px; padding:9px; border:1px solid var(--border); border-radius:14px; color:var(--muted); background:var(--surface-2); font-size:11px; font-weight:850; }
+        .together-tab.active { color:white; border-color:transparent; background:linear-gradient(135deg,var(--together-blue),var(--together-pink)); }
+        .together-tab:disabled { opacity:.38; }
+        .together-view { display:none; }
+        .together-view.active { display:block; animation:pageIn .25s ease; }
+        .together-empty { min-height:360px; display:grid; place-items:center; padding:30px; border:1px dashed var(--border); border-radius:20px; color:var(--muted); background:var(--surface-2); text-align:center; }
+        .together-view-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:18px; }
+        .together-view-head h3 { font-size:clamp(27px,4vw,38px); }
+        .together-view-head p { margin-top:5px; color:var(--muted); font-size:12px; }
+
+        /* Canlı uyum testi */
+        .live-quiz-card { padding:24px; border:1px solid var(--border); border-radius:20px; background:var(--surface-2); }
+        .live-quiz-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--muted); font-size:11px; font-weight:800; }
+        .live-quiz-card h4 { min-height:80px; margin:18px 0; font-size:clamp(24px,4vw,34px); }
+        .live-quiz-options { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+        .live-quiz-option { min-height:62px; padding:13px; border:2px solid var(--border); border-radius:15px; background:var(--surface); font-weight:800; }
+        .live-quiz-option.selected { color:white; border-color:var(--together-blue); background:var(--together-blue); }
+        .live-quiz-option.match { color:#9be0cc; border-color:var(--green); background:var(--green-soft); }
+        .answer-presence { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:14px; }
+        .answer-state { padding:11px; border-radius:12px; color:var(--muted); background:var(--surface); font-size:10px; }
+        .answer-state.ready { color:#9be0cc; background:var(--green-soft); }
+        .quiz-reveal { margin-top:14px; padding:15px; border-radius:14px; color:var(--muted); background:var(--surface); }
+        .quiz-reveal strong { color:var(--text); }
+        .live-result { padding:28px; border:1px solid rgba(240,126,182,.25); border-radius:20px; background:linear-gradient(135deg,var(--pink-soft),var(--purple-soft)); text-align:center; }
+        .live-result strong { display:block; color:var(--pink); font-size:clamp(46px,8vw,78px); }
+
+        /* Canlı Çiz-Bil */
+        .draw-game-grid { display:grid; grid-template-columns:1fr .42fr; gap:16px; }
+        .shared-canvas-shell { overflow:hidden; border:1px solid var(--border); border-radius:20px; background:#fff; box-shadow:inset 0 0 28px rgba(40,34,70,.07); }
+        #togetherCanvas { display:block; width:100%; aspect-ratio:4/3; background:#fff; touch-action:none; }
+        .draw-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:7px; padding:10px; border-top:1px solid var(--border); background:var(--surface-2); }
+        .draw-color { width:34px; min-height:34px; border:3px solid transparent; border-radius:50%; background:var(--draw-color); }
+        .draw-color.selected { border-color:var(--text); transform:scale(.92); }
+        .draw-toolbar input[type="range"] { flex:1; min-width:90px; }
+        .draw-side { display:flex; flex-direction:column; gap:10px; }
+        .draw-word-card { padding:17px; border-radius:16px; color:white; background:linear-gradient(135deg,var(--purple),var(--pink)); }
+        .draw-word-card small, .draw-word-card strong { display:block; }
+        .draw-word-card strong { margin-top:4px; font-size:22px; }
+        .draw-guess-form { display:grid; grid-template-columns:1fr auto; gap:7px; }
+        .guess-feed { max-height:180px; overflow:auto; display:grid; gap:6px; }
+        .guess-line { padding:9px 10px; border-radius:10px; color:var(--muted); background:var(--surface-2); font-size:10px; }
+        .guess-line.correct { color:#9be0cc; background:var(--green-soft); }
+        .draw-score-row { display:grid; grid-template-columns:repeat(2,1fr); gap:7px; }
+
+        /* Sırayla yazılan ortak hikâye */
+        .story-prompt { padding:17px; border:1px solid rgba(117,136,255,.24); border-radius:16px; background:linear-gradient(135deg,var(--purple-soft),var(--pink-soft)); }
+        .story-prompt small { display:block; color:var(--muted); }
+        .story-prompt strong { display:block; margin-top:4px; }
+        .story-lines { min-height:260px; max-height:440px; overflow:auto; display:flex; flex-direction:column; gap:9px; margin:14px 0; padding:14px; border:1px solid var(--border); border-radius:18px; background:var(--surface-2); }
+        .story-line { max-width:84%; padding:11px 13px; border-radius:15px 15px 15px 4px; color:var(--text); background:var(--surface); box-shadow:var(--shadow-small); }
+        .story-line[data-author="eylul"] { align-self:flex-end; border-radius:15px 15px 4px 15px; background:var(--pink-soft); }
+        .story-line small { display:block; margin-bottom:3px; color:var(--muted); font-size:9px; font-weight:850; }
+        .story-line p { overflow-wrap:anywhere; font-size:13px; }
+        .story-form textarea { width:100%; min-height:92px; resize:vertical; padding:13px; border-radius:14px; }
+        .story-form-bottom { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; }
+        .story-turn { color:var(--muted); font-size:11px; font-weight:800; }
+        .story-turn.mine { color:var(--pink); }
+        .story-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+
+        /* Canlı "Kim Daha?" oyunu */
+        .who-card { overflow:hidden; padding:24px; border:1px solid var(--border); border-radius:22px; background:linear-gradient(145deg,var(--surface-2),var(--purple-soft)); }
+        .who-card-top { display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:11px; font-weight:850; }
+        .who-question { min-height:104px; display:grid; place-items:center; padding:22px 0; text-align:center; font-size:clamp(27px,5vw,42px); line-height:1.08; }
+        .who-options { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+        .who-choice { min-height:92px; padding:14px 9px; border:2px solid var(--border); border-radius:18px; background:var(--surface); font-weight:900; }
+        .who-choice span { display:block; margin-top:5px; color:var(--muted); font-size:10px; font-weight:650; }
+        .who-choice.selected { color:white; border-color:transparent; background:linear-gradient(135deg,var(--together-blue),var(--together-pink)); transform:translateY(-2px); }
+        .who-choice.agreed { border-color:var(--green); box-shadow:0 0 0 4px rgba(73,165,139,.12); }
+        .who-reveal { margin-top:14px; padding:17px; border-radius:16px; background:var(--surface); text-align:center; }
+        .who-reveal strong,.who-reveal span { display:block; }
+        .who-reveal span { margin-top:5px; color:var(--muted); font-size:11px; }
+        .who-result-bars { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:18px; }
+        .who-result-bars div { padding:14px 7px; border-radius:14px; background:var(--surface); text-align:center; }
+        .who-result-bars strong,.who-result-bars small { display:block; }
+        .who-result-bars strong { color:var(--pink); font-size:27px; }
+
+        /* Beş farklı iki kişilik mini oyun aynı canlı oda durumunu paylaşır. */
+        .versus-header { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; margin-bottom:16px; }
+        .versus-player { padding:13px; border:1px solid var(--border); border-radius:15px; background:var(--surface-2); text-align:center; }
+        .versus-player strong,.versus-player small { display:block; }
+        .versus-player strong { color:var(--pink); font-size:28px; }
+        .versus-mark { color:var(--muted); font-size:12px; font-weight:900; }
+        .live-mini-picker { display:grid; grid-template-columns:repeat(5,minmax(112px,1fr)); gap:8px; margin-bottom:17px; overflow-x:auto; scrollbar-width:none; }
+        .live-mini-picker::-webkit-scrollbar { display:none; }
+        .live-mini-picker button { min-height:58px; padding:8px 10px; border:1px solid var(--border); border-radius:14px; color:var(--muted); background:var(--surface-2); font-size:10px; font-weight:850; }
+        .live-mini-picker button.active { color:white; border-color:transparent; background:linear-gradient(135deg,var(--purple),var(--pink)); }
+        .live-mini-game { display:none; }
+        .live-mini-game.active { display:block; animation:pageIn .2s ease; }
+        .live-game-shell { padding:20px; border:1px solid var(--border); border-radius:21px; background:var(--surface-2); }
+        .live-game-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:15px; }
+        .live-game-heading p { margin-top:4px; color:var(--muted); font-size:11px; }
+        .live-game-status { margin-top:13px; padding:12px; border-radius:13px; color:var(--muted); background:var(--surface); text-align:center; font-size:11px; font-weight:750; }
+
+        /* XOX */
+        .xo-board { width:min(410px,100%); display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 auto; }
+        .xo-cell { aspect-ratio:1; min-height:0; border:1px solid var(--border); border-radius:19px; color:var(--purple); background:var(--surface); font-size:clamp(34px,10vw,64px); font-weight:950; }
+        .xo-cell[data-owner="eylul"] { color:var(--pink); }
+        .xo-cell:disabled { opacity:1; }
+
+        /* Dört Taş: Her hücre aynı sütuna hamle yapar; parmak hedefi geniş kalır. */
+        .connect-board { width:min(620px,100%); display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin:0 auto; padding:10px; border-radius:20px; background:linear-gradient(145deg,#6355d6,#8173ef); }
+        .connect-cell { aspect-ratio:1; min-height:0; padding:0; border:3px solid rgba(255,255,255,.15); border-radius:50%; background:#e9e6f5; box-shadow:inset 0 3px 7px rgba(35,31,65,.25); }
+        .connect-cell[data-owner="berkay"] { background:#75d3ff; }
+        .connect-cell[data-owner="eylul"] { background:#ff83ba; }
+        .connect-cell:disabled { opacity:1; }
+
+        /* Kelime Zinciri */
+        .word-chain { min-height:220px; max-height:350px; overflow:auto; display:flex; flex-wrap:wrap; align-content:flex-start; gap:8px; padding:15px; border:1px solid var(--border); border-radius:17px; background:var(--surface); }
+        .chain-word { padding:9px 11px; border-radius:12px; background:var(--purple-soft); font-size:11px; font-weight:800; }
+        .chain-word.eylul { background:var(--pink-soft); }
+        .chain-form { display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:10px; }
+        .chain-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+
+        /* Refleks Düellosu */
+        .reflex-arena { min-height:330px; display:grid; place-items:center; padding:20px; border-radius:22px; background:radial-gradient(circle at 50% 30%,rgba(117,136,255,.2),transparent 60%),var(--surface); }
+        .reflex-button { width:min(310px,80vw); aspect-ratio:1; border:8px solid rgba(255,255,255,.08); border-radius:50%; color:white; background:#49445a; box-shadow:0 20px 50px rgba(0,0,0,.2); font-size:clamp(23px,7vw,38px); font-weight:950; touch-action:manipulation; }
+        .reflex-button.waiting { background:#d58c43; animation:connectionPulse 1s infinite; }
+        .reflex-button.ready { background:#45aa83; box-shadow:0 0 45px rgba(69,170,131,.45); transform:scale(1.03); }
+        .reflex-button.result { background:linear-gradient(135deg,var(--purple),var(--pink)); }
+
+        /* Hızlı Matematik */
+        .math-duel-card { padding:24px; border:1px solid var(--border); border-radius:19px; background:var(--surface); text-align:center; }
+        .math-duel-meta { display:flex; justify-content:space-between; color:var(--muted); font-size:11px; font-weight:800; }
+        .math-question { margin:24px 0; font-size:clamp(42px,10vw,72px); font-weight:950; letter-spacing:-3px; }
+        .math-options { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; }
+        .math-option { min-height:64px; border:2px solid var(--border); border-radius:15px; background:var(--surface-2); font-size:19px; font-weight:900; }
+        .math-option.selected { color:white; border-color:var(--purple); background:var(--purple); }
+        .math-option.correct { color:white; border-color:var(--green); background:var(--green); }
+
+        /* =========================================================
            10) BİLDİRİM, MODAL, KONFETİ
         ========================================================= */
         .toast { position: fixed; right: 24px; bottom: 24px; z-index: 400; max-width: 340px; padding: 14px 18px; border-radius: 13px; color: white; background: #252338; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(18px); transition: .28s ease; }
@@ -745,7 +937,7 @@
         @media (max-width: 1050px) {
             .header-inner { flex-wrap: wrap; justify-content: space-between; padding: 11px 0; }
             .nav { order: 3; width: 100%; overflow-x: auto; justify-content: flex-start; padding-bottom: 3px; }
-            .hero, .game-layout, .wheel-layout, .pet-layout, .popit-layout, .house-layout, .pet-game-shell, .nail-layout, .milestone-layout, .photo-layout, .garden-layout, .mood-layout, .challenge-layout, .doctor-layout, .academy-layout, .school-layout, .kitchen-layout, .dream-layout { grid-template-columns: 1fr; }
+            .hero, .game-layout, .wheel-layout, .pet-layout, .popit-layout, .house-layout, .pet-game-shell, .nail-layout, .milestone-layout, .photo-layout, .garden-layout, .mood-layout, .challenge-layout, .doctor-layout, .academy-layout, .school-layout, .kitchen-layout, .dream-layout, .together-room-grid, .draw-game-grid { grid-template-columns: 1fr; }
             .adventure-map { grid-template-columns: repeat(2,1fr); }
             .stats, .games-grid { grid-template-columns: repeat(2,1fr); }
         }
@@ -780,7 +972,7 @@
             .mobile-nav button:nth-child(2)::before { content: "A"; }
             .mobile-nav button:nth-child(3)::before { content: "P"; }
             .mobile-nav button:nth-child(4)::before { content: "O"; }
-            .mobile-nav button:nth-child(5)::before { content: "R"; }
+            .mobile-nav button:nth-child(5)::before { content: "B"; }
             .mobile-nav button.active { color: white; background: linear-gradient(135deg,var(--purple),var(--purple-dark)); }
 
             .hero { min-height: auto; padding: 27px 20px; gap: 25px; border-radius: 26px; }
@@ -839,6 +1031,18 @@
             .school-options, .dream-options { grid-template-columns: 1fr; }
             .ingredient-grid { grid-template-columns: repeat(2,1fr); }
             .dream-stage { min-height: 580px; }
+            .together-hero { min-height:auto; padding:27px 21px; border-radius:25px; }
+            .together-hero h2 { font-size:clamp(38px,11vw,52px); letter-spacing:-2px; }
+            .distance-line { align-items:flex-start; flex-direction:column; }
+            .distance-line i { width:80px; flex:none; }
+            .room-control, .together-workspace { padding:21px; }
+            .together-tabs { position:sticky; top:78px; z-index:20; padding:6px; border:1px solid var(--border); border-radius:17px; background:color-mix(in srgb,var(--surface) 94%,transparent); backdrop-filter:blur(18px); }
+            .together-view-head { flex-direction:column; }
+            .live-quiz-options { grid-template-columns:1fr; }
+            .story-line { max-width:92%; }
+            .live-game-heading { flex-direction:column; }
+            .live-game-heading button { width:100%; }
+            .who-card,.live-game-shell,.math-duel-card { padding:17px; }
         }
         @media (max-width: 430px) {
             .memory-grid { grid-template-columns: repeat(2,1fr); }
@@ -852,6 +1056,18 @@
             .mood-button:last-child { grid-column: auto; }
             .school-students { grid-template-columns: repeat(2,1fr); }
             .ingredient-grid { grid-template-columns: 1fr; }
+            .room-code-form, .invite-link-row, .draw-guess-form { grid-template-columns:1fr; }
+            .identity-picker, .room-presence, .answer-presence { grid-template-columns:1fr; }
+            .together-tab { padding:7px 4px; font-size:9px; }
+            .story-form-bottom { align-items:stretch; flex-direction:column; }
+            .story-form-bottom button { width:100%; }
+            .who-options { gap:6px; }
+            .who-choice { min-height:82px; padding:10px 5px; font-size:11px; }
+            .who-result-bars { gap:5px; }
+            .chain-form { grid-template-columns:1fr; }
+            .connect-board { gap:3px; padding:7px; }
+            .connect-cell { border-width:2px; }
+            .math-options { grid-template-columns:1fr; }
         }
     </style>
 </head>
@@ -875,6 +1091,7 @@
                 <button type="button" class="nav-button" data-open="petPage">Petito</button>
                 <button type="button" class="nav-button" data-open="adventurePage">Macera</button>
                 <button type="button" class="nav-button" data-open="academyPage">Akademi</button>
+                <button type="button" class="nav-button" data-open="togetherPage">Beraber</button>
                 <button type="button" class="nav-button" data-open="challengePage">Bilgi Yarışması</button>
             </nav>
 
@@ -899,6 +1116,7 @@
                     <div class="hero-actions">
                         <button type="button" class="primary" data-open="memoryPage">Komik hafızayı oyna</button>
                         <button type="button" class="secondary" data-open="petPage">Petito'yu ziyaret et</button>
+                        <button type="button" class="secondary" data-open="togetherPage">Berkay'la birlikte oyna</button>
                     </div>
                 </div>
 
@@ -920,7 +1138,7 @@
 
             <div class="section-head">
                 <div><span class="eyebrow">Oyun merkezi</span><h2>Bugün hangisini oynayalım?</h2></div>
-                <p>Yirmi altı oyun, Petito ve bitmeyen bir atölye.</p>
+                <p>Yirmi altı oyun, Petito ve canlı Berkay–Eylül ortak alanı.</p>
             </div>
 
             <section class="games-grid">
@@ -950,6 +1168,7 @@
                 <article class="game-card"><span class="game-code">OKUL</span><h3>Petito'nun Okulu</h3><p>Yoklamayı al, sınıfa ders anlat, yıldızları topla ve Petito'ya karne hazırla.</p><button class="primary" data-open="schoolPage">Sınıfı aç</button></article>
                 <article class="game-card"><span class="game-code">MUTFAK</span><h3>Petito Mutfakta</h3><p>Malzemeleri doğru sırayla seç; bambulu tarifleri Petito'yla birlikte hazırla.</p><button class="primary" data-open="kitchenPage">Yemek yap</button></article>
                 <article class="game-card"><span class="game-code">RÜYA</span><h3>Petito Rüya Dünyası</h3><p>Petito'yu uyut, rüyasında seçimler yap ve birbirinden farklı sonları keşfet.</p><button class="primary" data-open="dreamPage">Rüyaya gir</button></article>
+                <article class="game-card"><span class="game-code">CANLI</span><h3>Aynı Gökyüzü</h3><p>Özel oda aç; Kim Daha, XOX, Dört Taş, çiz-bil ve diğer canlı çift oyunlarını birlikte oyna.</p><button class="primary" data-open="togetherPage">Ortak alana gir</button></article>
             </section>
 
             <article class="berkay-card">
@@ -1581,6 +1800,244 @@
                 </article>
             </div>
         </section>
+
+        <!-- =====================================================
+             AYNI GÖKYÜZÜ — BERKAY & EYLÜL ORTAK ALANI
+             Oda, test, çizim ve hikâye aynı sayfada tutulur. Böylece
+             iPhone'da sayfalar arasında dolaşırken canlı bağlantı kopmaz.
+        ====================================================== -->
+        <section class="page together-page" id="togetherPage">
+            <button type="button" class="back-button" data-open="homePage">← Ana sayfaya dön</button>
+
+            <section class="together-hero">
+                <div class="together-hero-content">
+                    <span class="eyebrow">Berkay & Eylül ortak alanı</span>
+                    <h2>Aynı Gökyüzü</h2>
+                    <p>Arada kilometreler olabilir; aynı özel odaya girince sorularınız, oyunlarınız, çizimleriniz ve hikâyeniz iki telefonda birden canlı akar.</p>
+                    <div class="distance-line" aria-label="Gelibolu ile İstanbul arasındaki ortak bağlantı">
+                        <span>Berkay • Gelibolu</span><i></i><span>Eylül • İstanbul</span>
+                    </div>
+                    <div class="connection-pill" id="togetherConnectionStatus">Henüz ortak odaya bağlı değilsiniz</div>
+                </div>
+            </section>
+
+            <div class="together-room-grid">
+                <aside class="room-control panel">
+                    <span class="eyebrow">Özel bağlantı odası</span>
+                    <h3>Önce sen kimsin?</h3>
+                    <p>Biriniz oda açar ve çıkan özel bağlantıyı diğerine WhatsApp'tan gönderir. İkinci kişi bağlantıyı açıp katılır.</p>
+
+                    <div class="identity-picker" aria-label="Oyuncu seçimi">
+                        <button type="button" class="identity-button" data-together-identity="berkay">Ben Berkay'ım</button>
+                        <button type="button" class="identity-button" data-together-identity="eylul">Ben Eylül'üm</button>
+                    </div>
+
+                    <div class="room-main-actions">
+                        <button type="button" class="primary" id="createTogetherRoom">Yeni özel oda oluştur</button>
+                        <div class="room-code-form">
+                            <input type="text" id="togetherJoinCode" placeholder="Davet bağlantısındaki oda kodu" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ortak oda kodu">
+                            <button type="button" class="secondary" id="joinTogetherRoom">Odaya katıl</button>
+                        </div>
+                    </div>
+
+                    <div class="invite-box hidden" id="togetherInviteBox">
+                        <small>WhatsApp'tan yalnızca Eylül'e gönder</small>
+                        <strong>Özel oda bağlantın hazır</strong>
+                        <div class="invite-link-row">
+                            <input type="text" id="togetherInviteLink" readonly aria-label="Özel oda davet bağlantısı">
+                            <button type="button" class="secondary" id="copyTogetherLink">Kopyala</button>
+                        </div>
+                        <button type="button" class="primary" id="shareTogetherLink" style="width:100%;margin-top:8px">WhatsApp / Paylaş</button>
+                    </div>
+
+                    <div class="room-presence">
+                        <div class="presence-card" id="presenceBerkay"><small>Gelibolu</small><strong>Berkay çevrimdışı</strong></div>
+                        <div class="presence-card" id="presenceEylul"><small>İstanbul</small><strong>Eylül çevrimdışı</strong></div>
+                    </div>
+
+                    <div class="room-help" id="togetherRoomMessage"><strong>Bilgi:</strong> Oda, odayı açan kişinin sekmesi kapanana kadar yaşar. Bağlantıyı sadece birbirinizle paylaşın.</div>
+                    <button type="button" class="secondary hidden" id="leaveTogetherRoom" style="width:100%;margin-top:10px">Odadan ayrıl</button>
+                </aside>
+
+                <section class="together-workspace panel">
+                    <div class="together-tabs" role="tablist" aria-label="Beraber aktiviteler">
+                        <button type="button" class="together-tab active" data-together-tab="quiz" disabled>Canlı Test</button>
+                        <button type="button" class="together-tab" data-together-tab="who" disabled>Kim Daha?</button>
+                        <button type="button" class="together-tab" data-together-tab="draw" disabled>Çiz ve Bil</button>
+                        <button type="button" class="together-tab" data-together-tab="mini" disabled>Mini Oyunlar</button>
+                        <button type="button" class="together-tab" data-together-tab="story" disabled>Ortak Hikâye</button>
+                    </div>
+
+                    <!-- 1. aktivite: İki taraf cevaplamadan sonuçları göstermeyen canlı test. -->
+                    <div class="together-view active" id="togetherQuizView">
+                        <div class="together-view-head">
+                            <div><span class="eyebrow">Aynı soru, iki ayrı telefon</span><h3>Birbirimizi Ne Kadar Tanıyoruz?</h3><p>İkiniz de seçimini yapınca cevaplar aynı anda açılır.</p></div>
+                            <button type="button" class="primary" id="startTogetherQuiz" disabled>10 soruluk testi başlat</button>
+                        </div>
+                        <div class="together-empty" id="togetherQuizWaiting">Canlı testi açmak için önce ortak odaya bağlanın.</div>
+                        <div class="live-quiz-card hidden" id="togetherQuizCard">
+                            <div class="live-quiz-meta"><span id="togetherQuizCounter">1 / 10</span><span id="togetherQuizMatch">0 ortak cevap</span></div>
+                            <h4 id="togetherQuizQuestion"></h4>
+                            <div class="live-quiz-options" id="togetherQuizOptions"></div>
+                            <div class="answer-presence">
+                                <div class="answer-state" id="berkayAnswerState">Berkay cevap bekliyor</div>
+                                <div class="answer-state" id="eylulAnswerState">Eylül cevap bekliyor</div>
+                            </div>
+                            <div class="quiz-reveal hidden" id="togetherQuizReveal"></div>
+                            <button type="button" class="primary next-button hidden" id="togetherQuizNext">Sonraki ortak soru</button>
+                        </div>
+                        <div class="live-result hidden" id="togetherQuizResult"><small>Ortak cevap sonucu</small><strong id="togetherQuizPercent">100%</strong><h3 id="togetherQuizResultTitle">Aynı kafanın iki insanı</h3><p id="togetherQuizResultText"></p></div>
+                    </div>
+
+                    <!-- 2. aktivite: Seçimler iki taraftan da gelmeden birbirine gösterilmez. -->
+                    <div class="together-view" id="togetherWhoView">
+                        <div class="together-view-head">
+                            <div><span class="eyebrow">Bakalım aynı kişiyi mi seçeceksiniz?</span><h3>Kim Daha?</h3><p>Her turda Berkay, Eylül veya “İkimiz de” seçin. İkiniz oy verince sonuç aynı anda açılır.</p></div>
+                            <button type="button" class="primary" id="startWhoMore" disabled>12 soruluk oyunu başlat</button>
+                        </div>
+                        <div class="together-empty" id="whoMoreWaiting">Kim Daha oynamak için önce ortak odaya bağlanın.</div>
+                        <div class="who-card hidden" id="whoMoreCard">
+                            <div class="who-card-top"><span id="whoMoreCounter">1 / 12</span><span id="whoMoreAgreement">0 aynı seçim</span></div>
+                            <h4 class="who-question" id="whoMoreQuestion">Hanginiz daha çok kıskanır?</h4>
+                            <div class="who-options" id="whoMoreOptions"></div>
+                            <div class="answer-presence">
+                                <div class="answer-state" id="whoBerkayState">Berkay seçim bekliyor</div>
+                                <div class="answer-state" id="whoEylulState">Eylül seçim bekliyor</div>
+                            </div>
+                            <div class="who-reveal hidden" id="whoMoreReveal"></div>
+                            <button type="button" class="primary next-button hidden" id="whoMoreNext">Sonraki soru</button>
+                        </div>
+                        <div class="live-result hidden" id="whoMoreResult">
+                            <small>Kim Daha sonucu</small><strong id="whoMorePercent">100%</strong><h3 id="whoMoreTitle">Birbirinizi fena çözmüşsünüz</h3><p id="whoMoreText"></p>
+                            <div class="who-result-bars"><div><strong id="whoStatBerkay">0</strong><small>Berkay</small></div><div><strong id="whoStatBoth">0</strong><small>İkiniz de</small></div><div><strong id="whoStatEylul">0</strong><small>Eylül</small></div></div>
+                        </div>
+                    </div>
+
+                    <!-- 3. aktivite: Çizgiler normalize edilip WebRTC üzerinden diğer telefona gönderilir. -->
+                    <div class="together-view" id="togetherDrawView">
+                        <div class="together-view-head">
+                            <div><span class="eyebrow">Parmakla çiz, sevgiline tahmin ettir</span><h3>Canlı Çiz ve Bil</h3><p>Çizme sırasını alan kişi kelimeyi görür; diğer kişi canlı çizimi izler.</p></div>
+                            <button type="button" class="primary" id="startDrawRound" disabled>Çizme sırası bende</button>
+                        </div>
+                        <div class="draw-game-grid">
+                            <div>
+                                <div class="shared-canvas-shell">
+                                    <canvas id="togetherCanvas" width="900" height="675" aria-label="Ortak çizim tuvali"></canvas>
+                                    <div class="draw-toolbar">
+                                        <button type="button" class="draw-color selected" data-draw-color="#252338" style="--draw-color:#252338" aria-label="Siyah kalem"></button>
+                                        <button type="button" class="draw-color" data-draw-color="#7667e8" style="--draw-color:#7667e8" aria-label="Mor kalem"></button>
+                                        <button type="button" class="draw-color" data-draw-color="#dc6fa1" style="--draw-color:#dc6fa1" aria-label="Pembe kalem"></button>
+                                        <button type="button" class="draw-color" data-draw-color="#49a58b" style="--draw-color:#49a58b" aria-label="Yeşil kalem"></button>
+                                        <input type="range" id="togetherBrushSize" min="3" max="34" value="9" aria-label="Kalem kalınlığı">
+                                        <button type="button" class="secondary" id="clearTogetherCanvas">Temizle</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <aside class="draw-side">
+                                <div class="draw-word-card"><small id="drawRoleLabel">Tur başlamadı</small><strong id="drawSecretWord">Hazır olduğunuzda başlayın</strong></div>
+                                <div class="draw-score-row"><div class="meta-box"><small>Berkay</small><strong id="drawScoreBerkay">0</strong></div><div class="meta-box"><small>Eylül</small><strong id="drawScoreEylul">0</strong></div></div>
+                                <form class="draw-guess-form" id="drawGuessForm"><input type="text" id="drawGuessInput" maxlength="40" placeholder="Tahminini yaz" autocomplete="off"><button type="submit" class="primary">Tahmin et</button></form>
+                                <div class="guess-feed" id="drawGuessFeed"><div class="guess-line">Henüz tahmin yok.</div></div>
+                                <div class="feedback show" id="drawGameStatus">Biriniz çizme sırasını alarak turu başlatabilir.</div>
+                            </aside>
+                        </div>
+                    </div>
+
+                    <!-- 4. aktivite: Beş oyun da aynı oda ve ortak kupa sayacını kullanır. -->
+                    <div class="together-view" id="togetherMiniView">
+                        <div class="together-view-head">
+                            <div><span class="eyebrow">Gelibolu–İstanbul canlı kapışması</span><h3>İki Kişilik Mini Oyunlar</h3><p>Oyunu değiştirdiğinizde diğer telefonda da aynı ekran açılır. Kazanılan her maç ortak kupa sayacına işlenir.</p></div>
+                        </div>
+
+                        <div class="versus-header" aria-label="Ortak mini oyun skorları">
+                            <div class="versus-player"><small>Berkay</small><strong id="miniScoreBerkay">0</strong></div>
+                            <span class="versus-mark">KUPA</span>
+                            <div class="versus-player"><small>Eylül</small><strong id="miniScoreEylul">0</strong></div>
+                        </div>
+
+                        <div class="live-mini-picker" aria-label="İki kişilik oyun seçimi">
+                            <button type="button" class="active" data-live-mini="xo">XOX</button>
+                            <button type="button" data-live-mini="connect">Dört Taş</button>
+                            <button type="button" data-live-mini="chain">Kelime Zinciri</button>
+                            <button type="button" data-live-mini="reflex">Refleks</button>
+                            <button type="button" data-live-mini="math">Hızlı Matematik</button>
+                        </div>
+
+                        <!-- XOX -->
+                        <section class="live-mini-game active" id="liveMiniXo">
+                            <div class="live-game-shell">
+                                <div class="live-game-heading"><div><h4>Canlı XOX</h4><p>Berkay X, Eylül O. Sıran gelmeden hamle yapamazsın.</p></div><button type="button" class="primary" id="startLiveXo" disabled>Yeni maç</button></div>
+                                <div class="xo-board" id="liveXoBoard" aria-label="Canlı XOX tahtası"></div>
+                                <div class="live-game-status" id="liveXoStatus">Ortak oda bağlanınca yeni maç başlatın.</div>
+                            </div>
+                        </section>
+
+                        <!-- Dört Taş -->
+                        <section class="live-mini-game" id="liveMiniConnect">
+                            <div class="live-game-shell">
+                                <div class="live-game-heading"><div><h4>Dört Taş</h4><p>Sütuna dokun; taş aşağı düşer. Yatay, dikey veya çapraz dört taşı ilk yapan kazanır.</p></div><button type="button" class="primary" id="startLiveConnect" disabled>Yeni maç</button></div>
+                                <div class="connect-board" id="liveConnectBoard" aria-label="Canlı Dört Taş tahtası"></div>
+                                <div class="live-game-status" id="liveConnectStatus">Ortak oda bağlanınca yeni maç başlatın.</div>
+                            </div>
+                        </section>
+
+                        <!-- Kelime Zinciri -->
+                        <section class="live-mini-game" id="liveMiniChain">
+                            <div class="live-game-shell">
+                                <div class="live-game-heading"><div><h4>Kelime Zinciri</h4><p>Yeni kelime, önceki kelimenin son harfiyle başlamalı ve tekrar edilemez.</p></div><button type="button" class="primary" id="startLiveChain" disabled>Yeni zincir</button></div>
+                                <div class="word-chain" id="liveChainWords"><div class="together-empty" style="width:100%;min-height:180px">Zincir henüz başlamadı.</div></div>
+                                <form class="chain-form" id="liveChainForm"><input type="text" id="liveChainInput" maxlength="32" placeholder="Sıran gelince kelime yaz" autocomplete="off"><button type="submit" class="primary">Kelimeyi ekle</button></form>
+                                <div class="chain-actions"><button type="button" class="secondary" id="giveUpLiveChain" disabled>Pes et</button></div>
+                                <div class="live-game-status" id="liveChainStatus">Ortak oda bağlanınca zinciri başlatın.</div>
+                            </div>
+                        </section>
+
+                        <!-- Refleks Düellosu -->
+                        <section class="live-mini-game" id="liveMiniReflex">
+                            <div class="live-game-shell">
+                                <div class="live-game-heading"><div><h4>Refleks Düellosu</h4><p>Düğme yeşil olmadan dokunursan yanarsın. İkiniz de dokununca süreler karşılaştırılır.</p></div><button type="button" class="primary" id="startLiveReflex" disabled>Yeni düello</button></div>
+                                <div class="reflex-arena"><button type="button" class="reflex-button" id="liveReflexButton" disabled>Hazır olun</button></div>
+                                <div class="live-game-status" id="liveReflexStatus">Ortak oda bağlanınca refleks düellosu başlatın.</div>
+                            </div>
+                        </section>
+
+                        <!-- Hızlı Matematik -->
+                        <section class="live-mini-game" id="liveMiniMath">
+                            <div class="live-game-shell">
+                                <div class="live-game-heading"><div><h4>Hızlı Matematik</h4><p>On işlem, iki telefon. İkiniz de cevaplayınca doğru seçenek ve skor açılır.</p></div><button type="button" class="primary" id="startLiveMath" disabled>10 işlemlik maç</button></div>
+                                <div class="together-empty" id="liveMathWaiting">Ortak oda bağlanınca matematik maçını başlatın.</div>
+                                <div class="math-duel-card hidden" id="liveMathCard">
+                                    <div class="math-duel-meta"><span id="liveMathCounter">1 / 10</span><span id="liveMathScore">Berkay 0 · 0 Eylül</span></div>
+                                    <div class="math-question" id="liveMathQuestion">8 + 7</div>
+                                    <div class="math-options" id="liveMathOptions"></div>
+                                    <div class="answer-presence"><div class="answer-state" id="mathBerkayState">Berkay cevap bekliyor</div><div class="answer-state" id="mathEylulState">Eylül cevap bekliyor</div></div>
+                                    <div class="who-reveal hidden" id="liveMathReveal"></div>
+                                    <button type="button" class="primary next-button hidden" id="liveMathNext">Sonraki işlem</button>
+                                </div>
+                                <div class="live-result hidden" id="liveMathResult"><small>Matematik maçı tamamlandı</small><strong id="liveMathWinnerScore">0–0</strong><h3 id="liveMathWinnerTitle">Kazanan belli oldu</h3><p id="liveMathWinnerText"></p></div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- 5. aktivite: Her cümleden sonra yazma sırası otomatik olarak diğer kişiye geçer. -->
+                    <div class="together-view" id="togetherStoryView">
+                        <div class="together-view-head">
+                            <div><span class="eyebrow">Bir cümle Berkay'dan, bir cümle Eylül'den</span><h3>Sırayla Ortak Hikâye</h3><p>Başlangıç fikrini seçin; hikâyeyi iki şehirden birlikte tamamlayın.</p></div>
+                            <button type="button" class="primary" id="startTogetherStory" disabled>Yeni hikâye başlat</button>
+                        </div>
+                        <div class="story-prompt"><small>Hikâyenin başlangıcı</small><strong id="togetherStoryPrompt">Ortak oda bağlanınca rastgele bir başlangıç açabilirsiniz.</strong></div>
+                        <div class="story-lines" id="togetherStoryLines"><div class="together-empty" style="min-height:220px">İlk cümleyi yazmak için yeni hikâye başlatın.</div></div>
+                        <form class="story-form" id="togetherStoryForm">
+                            <textarea id="togetherStoryInput" maxlength="180" placeholder="Hikâyeye bir cümle ekle..." disabled></textarea>
+                            <div class="story-form-bottom"><span class="story-turn" id="togetherStoryTurn">Henüz sıra belirlenmedi</span><button type="submit" class="primary" id="sendStoryLine" disabled>Cümleyi gönder</button></div>
+                        </form>
+                        <div class="story-actions">
+                            <button type="button" class="secondary" id="saveTogetherStory">Hikâyeyi görsel kaydet</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
     </main>
 
     <!-- iPhone'da başparmakla kolay kullanım için sabit alt gezinme -->
@@ -1589,7 +2046,7 @@
         <button type="button" data-open="academyPage">Akademi</button>
         <button type="button" data-open="petPage">Petito</button>
         <button type="button" data-open="schoolPage">Okul</button>
-        <button type="button" data-open="dreamPage">Rüya</button>
+        <button type="button" data-open="togetherPage">Beraber</button>
     </nav>
 
     <div class="toast" id="toast" aria-live="polite"></div>
@@ -1598,6 +2055,14 @@
     <div class="modal-layer hidden" id="secretModal">
         <div class="modal"><button type="button" class="modal-close" id="modalClose">×</button><span class="eyebrow">Gizli mesaj bulundu</span><h2>Eylül'e özel</h2><p>Berkay seni çok seviyor, öpüyor, ısırıyor ve biraz da yiyor. Canın her sıkıldığında bu siteye gir; burada sana ayrılmış kocaman bir köşe var.</p><button type="button" class="primary" id="modalOkay">Mesajı aldım</button></div>
     </div>
+
+    <!--
+        Canlı ortak oda için PeerJS kullanılır. Sürüm özellikle sabitlenmiştir;
+        böylece CDN'deki gelecekteki büyük değişiklikler siteyi bozmaz.
+        PeerJS yalnızca iki cihazın tanışmasını sağlar; oyun verileri WebRTC ile
+        Berkay ve Eylül'ün tarayıcıları arasında doğrudan, şifreli taşınır.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 
     <script>
         "use strict";
@@ -1815,6 +2280,7 @@
             if (pageId === "schoolPage") renderSchoolStats();
             if (pageId === "kitchenPage") renderKitchenStats();
             if (pageId === "dreamPage") renderDreamJournal();
+            if (pageId === "togetherPage") renderTogetherAll();
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
@@ -4785,7 +5251,1122 @@
         });
 
         /* =========================================================
-           22) TEK DOSYADA UYGULAMA KURULUM DESTEĞİ
+           22) AYNI GÖKYÜZÜ — CANLI BERKAY & EYLÜL ORTAK ALANI
+           GitHub Pages yalnızca statik dosya barındırdığı için iki telefonu
+           PeerJS/WebRTC ile doğrudan birbirine bağlıyoruz. Odayı açan cihaz
+           oyun durumunun yöneticisidir; diğer cihaz yaptığı hamleyi gönderir.
+           Böylece veritabanı hesabı veya ücretli sunucu gerekmez.
+        ========================================================= */
+
+        const togetherNames = { berkay: "Berkay", eylul: "Eylül" };
+        const togetherOther = identity => identity === "berkay" ? "eylul" : "berkay";
+
+        /* Her testte bu havuzdan rastgele 10 soru seçilir. */
+        const togetherQuestionBank = [
+            { q: "Hanginiz daha çok trip atar?", options: ["Berkay", "Eylül", "İkimiz de"] },
+            { q: "Boş bir günün en güzel planı hangisi?", options: ["Film ve sarılma", "Dışarı çıkma", "Yemek ve oyun", "Plansız takılma"] },
+            { q: "Tartışınca ilk barışma hamlesini kim yapar?", options: ["Berkay", "Eylül", "İlk dayanamayan"] },
+            { q: "Birlikte yenilecek en iyi şey ne?", options: ["Pizza", "Hamburger", "Tatlı", "Ev yemeği"] },
+            { q: "Petito konuşabilse ilk kime şikâyet ederdi?", options: ["Berkay'a", "Eylül'e", "İkimize birden"] },
+            { q: "Hanginiz daha çok özledim der?", options: ["Berkay", "Eylül", "İkimiz de"] },
+            { q: "Ortak tatilde ilk tercih ne olurdu?", options: ["Deniz", "Doğa", "Şehir gezisi", "Evde huzur"] },
+            { q: "Gece uyumadan önce en güzeli hangisi?", options: ["Uzun telefon konuşması", "Mesajlaşma", "Birlikte oyun", "Sessizce görüntülü arama"] },
+            { q: "Hanginiz daha çabuk kıskanır?", options: ["Berkay", "Eylül", "İkimiz de masumuz"] },
+            { q: "Birlikte izlenecek tür hangisi?", options: ["Komedi", "Korku", "Romantik", "Belgesel"] },
+            { q: "Sürpriz hazırlama konusunda kim daha iyi?", options: ["Berkay", "Eylül", "Berabere"] },
+            { q: "Hanginiz daha çok sarılmak ister?", options: ["Berkay", "Eylül", "Bunun sınırı yok"] },
+            { q: "Uzakta olmanın en zor yanı ne?", options: ["Sarılmamak", "Birlikte gezememek", "Aynı sofrada olmamak", "Hepsi"] },
+            { q: "Birlikte kurulacak evin olmazsa olmazı ne?", options: ["Kocaman koltuk", "Balkon", "Oyun köşesi", "Petito'nun odası"] },
+            { q: "Hanginiz fotoğraf çekilirken daha çok uğraşır?", options: ["Berkay", "Eylül", "Petito"] },
+            { q: "Ani bir yolculuk çıksa kim daha hızlı hazırlanır?", options: ["Berkay", "Eylül", "İkimiz de geç kalırız"] },
+            { q: "Birbirinize en sık söylediğiniz şey ne?", options: ["Seni seviyorum", "Seni özledim", "Ne yapıyorsun?", "Yemek yedin mi?"] },
+            { q: "Gelibolu–İstanbul buluşmasında ilk yapılacak şey ne?", options: ["Sarılmak", "Yemek yemek", "Gezmek", "Petito'yla fotoğraf"] },
+            { q: "Hanginiz oyunda kaybedince daha çok bozulur?", options: ["Berkay", "Eylül", "İkimiz de centilmeniz"] },
+            { q: "İkinizin ilişkisini en iyi hangi kelime anlatır?", options: ["Tatlı", "Komik", "Deli dolu", "Kocaman sevgi"] }
+        ];
+
+        /* Her "Kim Daha?" maçında aşağıdaki geniş havuzdan 12 farklı soru gelir. */
+        const whoMoreQuestionBank = [
+            "Daha çok kıskanır?", "Daha çok trip atar?", "Önce özür diler?", "Daha çok özledim der?",
+            "Telefonu daha çok elinde tutar?", "Daha geç cevap verir?", "Daha çok uyur?", "Sabah daha zor uyanır?",
+            "Daha çok yemek düşünür?", "Tatlı görünce kendini kaybeder?", "Daha çok sarılmak ister?", "Daha romantiktir?",
+            "Sürpriz hazırlamada daha iyidir?", "Hediyeyi önceden ağzından kaçırır?", "Daha çabuk duygulanır?", "Daha inatçıdır?",
+            "Tartışırken haklı olduğunu daha çok savunur?", "Barışmaya daha çabuk dayanamaz?", "Daha çok şaka yapar?", "Daha komik güler?",
+            "Film izlerken önce uyuyakalır?", "Korku filminde daha çok korkar?", "Spoiler verme ihtimali daha yüksektir?", "Daha çok dizi bağımlısı olur?",
+            "Yolculuğa daha geç hazırlanır?", "Valize gereksiz eşya doldurur?", "Yönünü daha kolay kaybeder?", "Gezi planını daha iyi yapar?",
+            "Daha iyi yemek yapar?", "Mutfağı daha çok dağıtır?", "Daha çok kahve içer?", "Acıkınca daha huysuz olur?",
+            "Daha çok fotoğraf çeker?", "Fotoğraf seçerken daha uzun uğraşır?", "Daha güzel poz verir?", "Eski fotoğraflara daha çok bakar?",
+            "Daha çok para harcar?", "İndirim görünce daha zor dayanır?", "Daha iyi pazarlık yapar?", "Hediye seçerken daha çok düşünür?",
+            "Daha çok hayal kurar?", "Geleceği daha fazla planlar?", "Ani karar almaya daha yatkındır?", "Daha cesurdur?",
+            "Daha çabuk arkadaş edinir?", "Kalabalıkta daha çok konuşur?", "Daha çok utanır?", "Sırrı daha iyi saklar?",
+            "Petito'yu daha çok şımartır?", "Petito'nun bütün parasını bambuya harcar?", "Petito üzülünce daha çok panikler?", "Petito'ya komik kıyafet seçer?",
+            "Oyunda kaybedince daha çok bozulur?", "Hile yapmaya daha yatkındır?", "Daha rekabetçidir?", "Kazanınca daha çok hava atar?",
+            "Mesajları daha uzun yazar?", "Daha çok ses kaydı gönderir?", "Görüntülü aramada daha çok ekran görüntüsü alır?", "İlk arayan olur?",
+            "Buluşmada daha önce gelir?", "Buluşma uzasın diye bahane bulur?", "Vedalaşmayı daha çok uzatır?", "Kavuşunca daha sıkı sarılır?",
+            "Daha çok çocuk ruhludur?", "Daha sakardır?", "Daha unutkandır?", "Daha titizdir?",
+            "Yağmurda yürümeyi daha çok sever?", "Denize önce atlar?", "Lunaparkta daha korkusuzdur?", "Gece gezmesine daha kolay ikna olur?",
+            "İlişkinin yıldönümünü önce hatırlar?", "Daha güzel sevgi sözü söyler?", "Diğerini daha çok güldürür?", "Birlikte yaşlanmayı daha çok hayal eder?",
+            "Daha çok iltifat eder?", "Daha çabuk naz yapar?", "Buluşma için daha yaratıcı fikir bulur?", "Sevdiğini davranışlarıyla daha çok belli eder?"
+        ];
+
+        const togetherDrawWords = [
+            "Petito", "motor", "bambu", "Gelibolu", "İstanbul", "kalp", "kahve", "güneş",
+            "şemsiye", "balon", "ev", "çiçek", "deniz", "yıldız", "otobüs", "kedi",
+            "pasta", "telefon", "yüzük", "bulut", "dondurma", "sandal", "martı", "köprü"
+        ];
+
+        const togetherStoryPrompts = [
+            "Bir sabah Petito, Gelibolu'dan İstanbul'a giden gizli bir bambu treni buldu...",
+            "Berkay ile Eylül aynı gece gökyüzünde yalnızca ikisinin görebildiği mor bir yıldız fark etti...",
+            "Telefon ekranından minik bir kapı açıldı ve Petito ikisini bilinmeyen bir adaya çağırdı...",
+            "Gelibolu sahiline vuran şişenin içinden Eylül'ün adına yazılmış eski bir harita çıktı...",
+            "İstanbul'da bütün saatler durdu; hareket edebilen yalnızca Berkay, Eylül ve Petito'ydu...",
+            "Petito bir gün konuşmaya başladı ama yalnızca çok önemli bir sırrı söylemek istiyordu...",
+            "Berkay'ın motoru bir anda kanatlandı ve rotasını kendi kendine İstanbul'a çevirdi...",
+            "Eylül aynaya baktığında arkasında Berkay'ın bulunduğu başka bir dünya gördü...",
+            "İkisine de aynı anda 'Bu gece saat on ikide pencereye bakın' yazan gizemli bir mesaj geldi...",
+            "Petito'nun bambularından biri altın gibi parladı ve üç dilek hakkı verdi...",
+            "Bir lunaparkta yalnızca sevgililerin binebildiği, gökyüzüne çıkan gizli bir dönme dolap vardı...",
+            "Berkay ve Eylül bir günlüğüne birbirlerinin düşüncelerini duyabildiklerini fark etti..."
+        ];
+
+        function createWhoMoreState() {
+            return { active: false, finished: false, order: [], index: 0, votes: { berkay: null, eylul: null }, revealed: false, agreements: 0, stats: { berkay: 0, eylul: 0, both: 0 } };
+        }
+
+        function createMathDuelState() {
+            return { active: false, finished: false, round: 0, total: 10, question: null, answers: { berkay: null, eylul: null }, revealed: false, scores: { berkay: 0, eylul: 0 }, awarded: false };
+        }
+
+        function createTogetherMiniState() {
+            return {
+                selected: "xo",
+                scores: { berkay: 0, eylul: 0 },
+                xo: { active: false, board: Array(9).fill(null), turn: "berkay", winner: null, tie: false },
+                connect: { active: false, board: Array(42).fill(null), turn: "berkay", winner: null, tie: false },
+                chain: { active: false, words: [], turn: "berkay", winner: null, message: "Zincir henüz başlamadı." },
+                reflex: { status: "idle", readyAt: 0, reactions: { berkay: null, eylul: null }, winner: null },
+                math: createMathDuelState()
+            };
+        }
+
+        function createTogetherState() {
+            return {
+                version: 2,
+                players: { berkay: false, eylul: false },
+                quiz: { active: false, finished: false, order: [], index: 0, answers: { berkay: null, eylul: null }, revealed: false, matches: 0 },
+                who: createWhoMoreState(),
+                drawing: { segments: [], scores: { berkay: 0, eylul: 0 }, game: { active: false, drawer: null, wordIndex: null, guesses: [], winner: null } },
+                story: { promptIndex: null, lines: [], turn: "berkay" },
+                mini: createTogetherMiniState()
+            };
+        }
+
+        /* Eski sürüm açık kalmış bir telefondan durum gelirse yeni alanları güvenle tamamlar. */
+        function upgradeTogetherState(incoming) {
+            if (!incoming || typeof incoming !== "object") return createTogetherState();
+            const fallback = createTogetherState();
+            incoming.players = { ...fallback.players, ...(incoming.players || {}) };
+            incoming.who = incoming.who || createWhoMoreState();
+            incoming.mini = incoming.mini || createTogetherMiniState();
+            incoming.mini.scores = { ...fallback.mini.scores, ...(incoming.mini.scores || {}) };
+            incoming.mini.xo = incoming.mini.xo || fallback.mini.xo;
+            incoming.mini.connect = incoming.mini.connect || fallback.mini.connect;
+            incoming.mini.chain = incoming.mini.chain || fallback.mini.chain;
+            incoming.mini.reflex = incoming.mini.reflex || fallback.mini.reflex;
+            incoming.mini.math = incoming.mini.math || fallback.mini.math;
+            incoming.version = 2;
+            return incoming;
+        }
+
+        let togetherIdentity = localStorage.getItem("eylulTogetherIdentity") || null;
+        let togetherPeer = null;
+        let togetherConnection = null;
+        let togetherIsHost = false;
+        let togetherConnected = false;
+        let togetherRemoteIdentity = null;
+        let togetherPeerId = "";
+        let togetherActiveTab = "quiz";
+        let togetherState = createTogetherState();
+        let togetherDrawColor = "#252338";
+        let togetherDrawingPointer = false;
+        let togetherLastPoint = null;
+        let togetherReflexReadyTimer = null;
+
+        function setTogetherMessage(message, type = "Bilgi") {
+            $("#togetherRoomMessage").innerHTML = `<strong>${type}:</strong> ${message}`;
+        }
+
+        function setTogetherIdentity(identity, announce = true) {
+            if (!togetherNames[identity]) return;
+            togetherIdentity = identity;
+            localStorage.setItem("eylulTogetherIdentity", identity);
+            $$("[data-together-identity]").forEach(button => button.classList.toggle("selected", button.dataset.togetherIdentity === identity));
+            if (announce) showToast(`${togetherNames[identity]} olarak seçildin`);
+            renderTogetherAll();
+        }
+
+        $$("[data-together-identity]").forEach(button => button.addEventListener("click", () => setTogetherIdentity(button.dataset.togetherIdentity)));
+
+        function togetherFriendlyError(error) {
+            const type = error && error.type ? error.type : "";
+            if (type === "peer-unavailable") return "Oda bulunamadı veya odayı açan sekme kapandı.";
+            if (type === "network" || type === "server-error" || type === "socket-error") return "Bağlantı kurulamadı. İnterneti kontrol edip Wi‑Fi yerine mobil veriyi deneyin.";
+            if (type === "browser-incompatible") return "Bu tarayıcı canlı bağlantıyı desteklemiyor. iPhone'da güncel Safari ile açın.";
+            return "Canlı bağlantıda bir sorun oldu. Sayfayı yenileyip yeniden oda açın.";
+        }
+
+        function prepareTogetherPeer(isHost) {
+            destroyTogetherRoom(false);
+            if (!togetherIdentity) {
+                showToast("Önce Berkay veya Eylül olduğunu seç");
+                return null;
+            }
+            if (!window.Peer) {
+                setTogetherMessage("Canlı bağlantı bileşeni yüklenemedi. İnternet bağlantısını kontrol edip sayfayı yenileyin.", "Hata");
+                return null;
+            }
+            togetherIsHost = isHost;
+            togetherConnected = false;
+            togetherState = createTogetherState();
+            togetherState.players[togetherIdentity] = true;
+            const peer = new window.Peer(undefined, { debug: 1 });
+            togetherPeer = peer;
+            peer.on("error", error => {
+                setTogetherMessage(togetherFriendlyError(error), "Bağlantı");
+                const pill = $("#togetherConnectionStatus");
+                pill.className = "connection-pill error";
+                pill.textContent = "Bağlantı kurulamadı";
+            });
+            peer.on("disconnected", () => {
+                if (togetherConnected) setTogetherMessage("Sinyal bağlantısı kesildi; mevcut oyun kısa süre daha devam edebilir.", "Uyarı");
+            });
+            renderTogetherAll();
+            return peer;
+        }
+
+        function buildTogetherInvite(peerId) {
+            const invite = new URL(location.href);
+            invite.searchParams.set("beraber", peerId);
+            invite.hash = "beraber";
+            return invite.toString();
+        }
+
+        function createTogetherRoom() {
+            const peer = prepareTogetherPeer(true);
+            if (!peer) return;
+            setTogetherMessage("Özel oda hazırlanıyor…");
+            peer.on("open", id => {
+                togetherPeerId = id;
+                $("#togetherInviteLink").value = buildTogetherInvite(id);
+                $("#togetherInviteBox").classList.remove("hidden");
+                setTogetherMessage("Bağlantıyı Eylül'e gönder. Bu sekmeyi kapatma; oda bu cihazda çalışıyor.", "Oda hazır");
+                renderTogetherAll();
+            });
+            peer.on("connection", incoming => {
+                if (togetherConnection && togetherConnection.open) {
+                    incoming.close();
+                    return;
+                }
+                bindTogetherConnection(incoming, true);
+            });
+        }
+
+        function extractTogetherRoomId(value) {
+            const clean = String(value || "").trim();
+            if (!clean) return "";
+            try {
+                const url = new URL(clean);
+                return url.searchParams.get("beraber") || "";
+            } catch (error) {
+                return clean.replace(/^#/, "").replace(/\s/g, "");
+            }
+        }
+
+        function joinTogetherRoom() {
+            const roomId = extractTogetherRoomId($("#togetherJoinCode").value);
+            if (!roomId) return showToast("Davet bağlantısını veya oda kodunu yapıştır");
+            const peer = prepareTogetherPeer(false);
+            if (!peer) return;
+            setTogetherMessage("Özel odaya bağlanılıyor…");
+            peer.on("open", () => {
+                const connection = peer.connect(roomId, { reliable: true, serialization: "json", metadata: { identity: togetherIdentity } });
+                bindTogetherConnection(connection, false);
+            });
+        }
+
+        function bindTogetherConnection(connection, hostSide) {
+            togetherConnection = connection;
+            connection.on("open", () => {
+                togetherConnected = true;
+                if (hostSide) {
+                    const requested = connection.metadata && connection.metadata.identity;
+                    togetherRemoteIdentity = requested && requested !== togetherIdentity ? requested : togetherOther(togetherIdentity);
+                    togetherState.players[togetherIdentity] = true;
+                    togetherState.players[togetherRemoteIdentity] = true;
+                    connection.send({ kind: "assignment", identity: togetherRemoteIdentity });
+                    sendTogetherState();
+                } else {
+                    connection.send({ kind: "hello", identity: togetherIdentity });
+                }
+                setTogetherMessage("İki telefon bağlandı. Artık bütün aktiviteler canlı çalışıyor.", "Bağlandınız");
+                showToast("Aynı Gökyüzü odasına bağlandınız ✦");
+                renderTogetherAll();
+            });
+            connection.on("data", packet => handleTogetherPacket(packet, hostSide));
+            connection.on("close", () => handleTogetherDisconnect());
+            connection.on("error", error => {
+                setTogetherMessage(togetherFriendlyError(error), "Bağlantı");
+            });
+        }
+
+        function handleTogetherPacket(packet, hostSide) {
+            if (!packet || typeof packet !== "object") return;
+            if (packet.kind === "assignment" && !hostSide) {
+                setTogetherIdentity(packet.identity, false);
+                togetherRemoteIdentity = togetherOther(packet.identity);
+                return;
+            }
+            if (packet.kind === "state" && !hostSide && packet.state) {
+                togetherState = upgradeTogetherState(packet.state);
+                renderTogetherAll();
+                return;
+            }
+            if (packet.kind === "action" && hostSide) {
+                /* Gönderen adı paketten değil, bağlantıya atanmış oyuncudan alınır. */
+                applyTogetherAction({ type: packet.type, payload: packet.payload || {}, from: togetherRemoteIdentity });
+                return;
+            }
+            if (packet.kind === "draw" && packet.segment) {
+                receiveTogetherSegment(packet.segment);
+            }
+        }
+
+        function handleTogetherDisconnect() {
+            togetherConnected = false;
+            if (togetherRemoteIdentity) togetherState.players[togetherRemoteIdentity] = false;
+            togetherConnection = null;
+            setTogetherMessage("Diğer kişi odadan ayrıldı. Odayı açan kişi aynı davet bağlantısıyla yeniden bekleyebilir.", "Bağlantı kesildi");
+            renderTogetherAll();
+        }
+
+        function destroyTogetherRoom(showNotice = true) {
+            if (togetherConnection) {
+                try { togetherConnection.close(); } catch (error) { /* Kapanmış bağlantı yok sayılır. */ }
+            }
+            if (togetherPeer) {
+                try { togetherPeer.destroy(); } catch (error) { /* Kapanmış eş yok sayılır. */ }
+            }
+            togetherPeer = null;
+            togetherConnection = null;
+            togetherConnected = false;
+            togetherIsHost = false;
+            togetherRemoteIdentity = null;
+            togetherPeerId = "";
+            togetherState = createTogetherState();
+            $("#togetherInviteBox").classList.add("hidden");
+            const url = new URL(location.href);
+            url.searchParams.delete("beraber");
+            history.replaceState(null, "", `${url.pathname}${url.search}${url.hash === "#beraber" ? "" : url.hash}`);
+            if (showNotice) {
+                setTogetherMessage("Odadan ayrıldın. İstediğiniz zaman yeni bir özel oda açabilirsiniz.");
+                showToast("Ortak odadan ayrıldın");
+            }
+            renderTogetherAll();
+        }
+
+        function sendTogetherState() {
+            if (togetherIsHost && togetherConnection && togetherConnection.open) {
+                togetherConnection.send({ kind: "state", state: togetherState });
+            }
+        }
+
+        function dispatchTogetherAction(type, payload = {}) {
+            if (!togetherConnected) return showToast("Önce ortak odaya bağlanın");
+            if (togetherIsHost) applyTogetherAction({ type, payload, from: togetherIdentity });
+            else if (togetherConnection && togetherConnection.open) togetherConnection.send({ kind: "action", type, payload });
+        }
+
+        /* XOX ve Dört Taş aynı kazanma kontrolünü farklı tahta ölçüleriyle kullanır. */
+        function findXoWinner(board) {
+            const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            for (const [a,b,c] of lines) if (board[a] && board[a] === board[b] && board[a] === board[c]) return board[a];
+            return null;
+        }
+
+        function findConnectWinner(board) {
+            const rows = 6;
+            const columns = 7;
+            const directions = [[0,1],[1,0],[1,1],[1,-1]];
+            for (let row = 0; row < rows; row++) {
+                for (let column = 0; column < columns; column++) {
+                    const owner = board[row * columns + column];
+                    if (!owner) continue;
+                    for (const [rowStep,columnStep] of directions) {
+                        let completed = true;
+                        for (let step = 1; step < 4; step++) {
+                            const nextRow = row + rowStep * step;
+                            const nextColumn = column + columnStep * step;
+                            if (nextRow < 0 || nextRow >= rows || nextColumn < 0 || nextColumn >= columns || board[nextRow * columns + nextColumn] !== owner) completed = false;
+                        }
+                        if (completed) return owner;
+                    }
+                }
+            }
+            return null;
+        }
+
+        /* İşlem ve şıklar yalnızca oda yöneticisinde üretilir; iki cihaz aynı soruyu görür. */
+        function createLiveMathQuestion() {
+            const operator = randomItem(["+", "−", "×"]);
+            let left;
+            let right;
+            let answer;
+            if (operator === "+") {
+                left = 5 + Math.floor(Math.random() * 46);
+                right = 3 + Math.floor(Math.random() * 38);
+                answer = left + right;
+            } else if (operator === "−") {
+                left = 18 + Math.floor(Math.random() * 63);
+                right = 2 + Math.floor(Math.random() * (left - 1));
+                answer = left - right;
+            } else {
+                left = 2 + Math.floor(Math.random() * 11);
+                right = 2 + Math.floor(Math.random() * 11);
+                answer = left * right;
+            }
+            const choices = new Set([answer]);
+            while (choices.size < 4) {
+                const offset = randomItem([-12,-10,-8,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,8,10,12]);
+                const candidate = Math.max(0, answer + offset);
+                choices.add(candidate);
+            }
+            const options = shuffle([...choices]);
+            return { text: `${left} ${operator} ${right}`, options, correct: options.indexOf(answer) };
+        }
+
+        function applyTogetherAction(action) {
+            const { type, payload, from } = action;
+            if (!togetherNames[from]) return;
+            const quiz = togetherState.quiz;
+            const who = togetherState.who;
+            const drawing = togetherState.drawing;
+            const story = togetherState.story;
+            const mini = togetherState.mini;
+
+            if (type === "quizStart") {
+                quiz.active = true;
+                quiz.finished = false;
+                quiz.order = shuffle(togetherQuestionBank.map((_, index) => index)).slice(0, 10);
+                quiz.index = 0;
+                quiz.answers = { berkay: null, eylul: null };
+                quiz.revealed = false;
+                quiz.matches = 0;
+            }
+            if (type === "quizAnswer" && quiz.active && !quiz.revealed) {
+                const question = togetherQuestionBank[quiz.order[quiz.index]];
+                const answer = Number(payload.answer);
+                if (quiz.answers[from] === null && Number.isInteger(answer) && answer >= 0 && answer < question.options.length) {
+                    quiz.answers[from] = answer;
+                    if (quiz.answers.berkay !== null && quiz.answers.eylul !== null) {
+                        quiz.revealed = true;
+                        if (quiz.answers.berkay === quiz.answers.eylul) quiz.matches += 1;
+                    }
+                }
+            }
+            if (type === "quizNext" && quiz.active && quiz.revealed) {
+                quiz.index += 1;
+                if (quiz.index >= quiz.order.length) {
+                    quiz.active = false;
+                    quiz.finished = true;
+                } else {
+                    quiz.answers = { berkay: null, eylul: null };
+                    quiz.revealed = false;
+                }
+            }
+
+            /* Kim Daha: Oylar iki kişi de seçmeden açılmaz. */
+            if (type === "whoStart") {
+                togetherState.who = createWhoMoreState();
+                togetherState.who.active = true;
+                togetherState.who.order = shuffle(whoMoreQuestionBank.map((_, index) => index)).slice(0, 12);
+            }
+            if (type === "whoVote" && togetherState.who.active && !togetherState.who.revealed) {
+                const currentWho = togetherState.who;
+                const vote = String(payload.vote || "");
+                if (currentWho.votes[from] === null && ["berkay", "eylul", "both"].includes(vote)) {
+                    currentWho.votes[from] = vote;
+                    if (currentWho.votes.berkay !== null && currentWho.votes.eylul !== null) {
+                        currentWho.revealed = true;
+                        currentWho.stats[currentWho.votes.berkay] += 1;
+                        currentWho.stats[currentWho.votes.eylul] += 1;
+                        if (currentWho.votes.berkay === currentWho.votes.eylul) currentWho.agreements += 1;
+                    }
+                }
+            }
+            if (type === "whoNext" && togetherState.who.active && togetherState.who.revealed) {
+                const currentWho = togetherState.who;
+                currentWho.index += 1;
+                if (currentWho.index >= currentWho.order.length) {
+                    currentWho.active = false;
+                    currentWho.finished = true;
+                } else {
+                    currentWho.votes = { berkay: null, eylul: null };
+                    currentWho.revealed = false;
+                }
+            }
+            if (type === "drawStart") {
+                drawing.segments = [];
+                drawing.game = { active: true, drawer: from, wordIndex: Math.floor(Math.random() * togetherDrawWords.length), guesses: [], winner: null };
+            }
+            if (type === "drawClear" && drawing.game.drawer === from) drawing.segments = [];
+            if (type === "drawGuess" && drawing.game.active && drawing.game.drawer !== from) {
+                const text = String(payload.text || "").trim().slice(0, 40);
+                if (text) {
+                    drawing.game.guesses.push({ from, text });
+                    drawing.game.guesses = drawing.game.guesses.slice(-10);
+                    if (normalizeTogetherText(text) === normalizeTogetherText(togetherDrawWords[drawing.game.wordIndex])) {
+                        drawing.game.active = false;
+                        drawing.game.winner = from;
+                        drawing.scores[from] += 1;
+                    }
+                }
+            }
+            if (type === "storyStart") {
+                story.promptIndex = Math.floor(Math.random() * togetherStoryPrompts.length);
+                story.lines = [];
+                story.turn = from;
+            }
+            if (type === "storyAdd" && story.promptIndex !== null && story.turn === from) {
+                const text = String(payload.text || "").replace(/\s+/g, " ").trim().slice(0, 180);
+                if (text) {
+                    story.lines.push({ from, text });
+                    story.lines = story.lines.slice(-60);
+                    story.turn = togetherOther(from);
+                }
+            }
+
+            /* Mini oyun seçimi iki telefonda da aynı paneli açar. */
+            if (type === "miniSelect" && ["xo", "connect", "chain", "reflex", "math"].includes(payload.game)) mini.selected = payload.game;
+
+            if (type === "xoStart") mini.xo = { active: true, board: Array(9).fill(null), turn: from, winner: null, tie: false };
+            if (type === "xoMove" && mini.xo.active && mini.xo.turn === from) {
+                const cell = Number(payload.cell);
+                if (Number.isInteger(cell) && cell >= 0 && cell < 9 && !mini.xo.board[cell]) {
+                    mini.xo.board[cell] = from;
+                    const winner = findXoWinner(mini.xo.board);
+                    if (winner) {
+                        mini.xo.winner = winner;
+                        mini.xo.active = false;
+                        mini.scores[winner] += 1;
+                    } else if (mini.xo.board.every(Boolean)) {
+                        mini.xo.tie = true;
+                        mini.xo.active = false;
+                    } else mini.xo.turn = togetherOther(from);
+                }
+            }
+
+            if (type === "connectStart") mini.connect = { active: true, board: Array(42).fill(null), turn: from, winner: null, tie: false };
+            if (type === "connectMove" && mini.connect.active && mini.connect.turn === from) {
+                const column = Number(payload.column);
+                if (Number.isInteger(column) && column >= 0 && column < 7) {
+                    let target = -1;
+                    for (let row = 5; row >= 0; row--) {
+                        const index = row * 7 + column;
+                        if (!mini.connect.board[index]) { target = index; break; }
+                    }
+                    if (target !== -1) {
+                        mini.connect.board[target] = from;
+                        const winner = findConnectWinner(mini.connect.board);
+                        if (winner) {
+                            mini.connect.winner = winner;
+                            mini.connect.active = false;
+                            mini.scores[winner] += 1;
+                        } else if (mini.connect.board.every(Boolean)) {
+                            mini.connect.tie = true;
+                            mini.connect.active = false;
+                        } else mini.connect.turn = togetherOther(from);
+                    }
+                }
+            }
+
+            if (type === "chainStart") mini.chain = { active: true, words: [], turn: from, winner: null, message: `${togetherNames[from]} ilk kelimeyi yazsın.` };
+            if (type === "chainWord" && mini.chain.active && mini.chain.turn === from) {
+                const text = String(payload.text || "").replace(/[^a-zA-ZçÇğĞıİöÖşŞüÜ]/g, "").trim().slice(0, 32);
+                const normalized = normalizeTogetherText(text);
+                const previous = mini.chain.words.at(-1);
+                const expectedLetter = previous ? normalizeTogetherText(previous.text).slice(-1) : null;
+                const repeated = mini.chain.words.some(item => normalizeTogetherText(item.text) === normalized);
+                if (normalized.length < 2) mini.chain.message = "Kelime en az iki harf olmalı.";
+                else if (expectedLetter && normalized[0] !== expectedLetter) mini.chain.message = `Kelime “${expectedLetter.toLocaleUpperCase("tr-TR")}” harfiyle başlamalı.`;
+                else if (repeated) mini.chain.message = "Bu kelime daha önce kullanıldı.";
+                else {
+                    mini.chain.words.push({ from, text });
+                    mini.chain.words = mini.chain.words.slice(-80);
+                    mini.chain.turn = togetherOther(from);
+                    mini.chain.message = `Sıra ${togetherNames[mini.chain.turn]}'da. Son harf: ${normalized.slice(-1).toLocaleUpperCase("tr-TR")}`;
+                }
+            }
+            if (type === "chainGiveUp" && mini.chain.active) {
+                mini.chain.active = false;
+                mini.chain.winner = togetherOther(from);
+                mini.scores[mini.chain.winner] += 1;
+                mini.chain.message = `${togetherNames[from]} pes etti; kupayı ${togetherNames[mini.chain.winner]} aldı.`;
+            }
+
+            if (type === "reflexStart") mini.reflex = { status: "waiting", readyAt: Date.now() + 2200 + Math.floor(Math.random() * 2800), reactions: { berkay: null, eylul: null }, winner: null };
+            if (type === "reflexTap" && ["waiting", "ready"].includes(mini.reflex.status) && mini.reflex.reactions[from] === null) {
+                const reaction = clamp(Number(payload.reaction), -10000, 60000);
+                mini.reflex.reactions[from] = reaction;
+                if (mini.reflex.reactions.berkay !== null && mini.reflex.reactions.eylul !== null) {
+                    const entries = ["berkay", "eylul"].map(identity => ({ identity, time: mini.reflex.reactions[identity] }));
+                    const valid = entries.filter(entry => entry.time >= 0).sort((a,b) => a.time - b.time);
+                    mini.reflex.winner = valid.length ? valid[0].identity : null;
+                    mini.reflex.status = "result";
+                    if (mini.reflex.winner) mini.scores[mini.reflex.winner] += 1;
+                }
+            }
+
+            if (type === "mathStart") {
+                mini.math = createMathDuelState();
+                mini.math.active = true;
+                mini.math.question = createLiveMathQuestion();
+            }
+            if (type === "mathAnswer" && mini.math.active && !mini.math.revealed && mini.math.answers[from] === null) {
+                const answer = Number(payload.answer);
+                if (Number.isInteger(answer) && answer >= 0 && answer < mini.math.question.options.length) {
+                    mini.math.answers[from] = answer;
+                    if (mini.math.answers.berkay !== null && mini.math.answers.eylul !== null) {
+                        mini.math.revealed = true;
+                        ["berkay", "eylul"].forEach(identity => {
+                            if (mini.math.answers[identity] === mini.math.question.correct) mini.math.scores[identity] += 1;
+                        });
+                    }
+                }
+            }
+            if (type === "mathNext" && mini.math.active && mini.math.revealed) {
+                mini.math.round += 1;
+                if (mini.math.round >= mini.math.total) {
+                    mini.math.active = false;
+                    mini.math.finished = true;
+                    if (!mini.math.awarded && mini.math.scores.berkay !== mini.math.scores.eylul) {
+                        const winner = mini.math.scores.berkay > mini.math.scores.eylul ? "berkay" : "eylul";
+                        mini.scores[winner] += 1;
+                        mini.math.awarded = true;
+                    }
+                } else {
+                    mini.math.question = createLiveMathQuestion();
+                    mini.math.answers = { berkay: null, eylul: null };
+                    mini.math.revealed = false;
+                }
+            }
+            renderTogetherAll();
+            sendTogetherState();
+        }
+
+        function normalizeTogetherText(text) {
+            return String(text).toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9ğüşöçı]/gi, "").replace(/ı/g, "i");
+        }
+
+        function renderTogetherConnection() {
+            const pill = $("#togetherConnectionStatus");
+            $$("[data-together-identity]").forEach(button => button.classList.toggle("selected", button.dataset.togetherIdentity === togetherIdentity));
+            if (togetherConnected) {
+                pill.className = "connection-pill connected";
+                pill.textContent = "Berkay ve Eylül aynı odada ✦";
+            } else if (togetherPeer) {
+                pill.className = "connection-pill waiting";
+                pill.textContent = togetherIsHost ? "Davet edilen kişi bekleniyor…" : "Odaya bağlanılıyor…";
+            } else {
+                pill.className = "connection-pill";
+                pill.textContent = "Henüz ortak odaya bağlı değilsiniz";
+            }
+            ["berkay", "eylul"].forEach(identity => {
+                const card = $(`#presence${identity[0].toUpperCase()}${identity.slice(1)}`);
+                const online = Boolean(togetherState.players[identity]);
+                card.classList.toggle("online", online);
+                $("strong", card).textContent = `${togetherNames[identity]} ${online ? "çevrimiçi" : "çevrimdışı"}`;
+            });
+            $$("[data-together-tab]").forEach(button => button.disabled = !togetherConnected);
+            $("#startTogetherQuiz").disabled = !togetherConnected;
+            $("#startWhoMore").disabled = !togetherConnected;
+            $("#startDrawRound").disabled = !togetherConnected;
+            $("#startTogetherStory").disabled = !togetherConnected;
+            ["startLiveXo", "startLiveConnect", "startLiveChain", "startLiveReflex", "startLiveMath"].forEach(id => $(`#${id}`).disabled = !togetherConnected);
+            $$("[data-live-mini]").forEach(button => button.disabled = !togetherConnected);
+            $("#leaveTogetherRoom").classList.toggle("hidden", !togetherPeer);
+        }
+
+        function renderTogetherTabs() {
+            $$("[data-together-tab]").forEach(button => button.classList.toggle("active", button.dataset.togetherTab === togetherActiveTab));
+            $("#togetherQuizView").classList.toggle("active", togetherActiveTab === "quiz");
+            $("#togetherWhoView").classList.toggle("active", togetherActiveTab === "who");
+            $("#togetherDrawView").classList.toggle("active", togetherActiveTab === "draw");
+            $("#togetherMiniView").classList.toggle("active", togetherActiveTab === "mini");
+            $("#togetherStoryView").classList.toggle("active", togetherActiveTab === "story");
+        }
+
+        function renderTogetherQuiz() {
+            const quiz = togetherState.quiz;
+            const waiting = $("#togetherQuizWaiting");
+            const card = $("#togetherQuizCard");
+            const result = $("#togetherQuizResult");
+            waiting.classList.toggle("hidden", togetherConnected && (quiz.active || quiz.finished));
+            waiting.textContent = togetherConnected ? "İkiniz de hazırsanız 10 soruluk canlı testi başlatın." : "Canlı testi açmak için önce ortak odaya bağlanın.";
+            card.classList.toggle("hidden", !quiz.active);
+            result.classList.toggle("hidden", !quiz.finished);
+            $("#startTogetherQuiz").textContent = quiz.active ? "Testi yeniden başlat" : "10 soruluk testi başlat";
+            if (quiz.active) {
+                const question = togetherQuestionBank[quiz.order[quiz.index]];
+                $("#togetherQuizCounter").textContent = `${quiz.index + 1} / ${quiz.order.length}`;
+                $("#togetherQuizMatch").textContent = `${quiz.matches} ortak cevap`;
+                $("#togetherQuizQuestion").textContent = question.q;
+                $("#togetherQuizOptions").innerHTML = question.options.map((option, index) => `<button type="button" class="live-quiz-option ${quiz.answers[togetherIdentity] === index ? "selected" : ""} ${quiz.revealed && quiz.answers.berkay === index && quiz.answers.eylul === index ? "match" : ""}" data-together-answer="${index}" ${quiz.answers[togetherIdentity] !== null || quiz.revealed ? "disabled" : ""}>${option}</button>`).join("");
+                $$("[data-together-answer]").forEach(button => button.addEventListener("click", () => dispatchTogetherAction("quizAnswer", { answer: Number(button.dataset.togetherAnswer) })));
+                ["berkay", "eylul"].forEach(identity => {
+                    const element = $(`#${identity}AnswerState`);
+                    const answered = quiz.answers[identity] !== null;
+                    element.classList.toggle("ready", answered);
+                    element.textContent = `${togetherNames[identity]} ${answered ? "cevabını seçti ✓" : "cevap bekliyor"}`;
+                });
+                const reveal = $("#togetherQuizReveal");
+                reveal.classList.toggle("hidden", !quiz.revealed);
+                if (quiz.revealed) {
+                    const matched = quiz.answers.berkay === quiz.answers.eylul;
+                    reveal.innerHTML = `<strong>${matched ? "Aynı cevabı verdiniz! ✦" : "Bu kez farklı düşündünüz"}</strong><span>Berkay: ${question.options[quiz.answers.berkay]} · Eylül: ${question.options[quiz.answers.eylul]}</span>`;
+                }
+                $("#togetherQuizNext").classList.toggle("hidden", !quiz.revealed);
+                $("#togetherQuizNext").textContent = quiz.index === quiz.order.length - 1 ? "Sonucu gör" : "Sonraki ortak soru";
+            }
+            if (quiz.finished) {
+                const percent = Math.round((quiz.matches / Math.max(1, quiz.order.length)) * 100);
+                $("#togetherQuizPercent").textContent = `${percent}%`;
+                $("#togetherQuizResultTitle").textContent = percent >= 80 ? "Aynı kafanın iki insanı" : percent >= 50 ? "Kalpler aynı, cevaplar sürprizli" : "Birbirinizi keşfetmeye devam";
+                $("#togetherQuizResultText").textContent = `${quiz.order.length} soruda ${quiz.matches} kez aynı cevabı verdiniz. Farklı cevaplar da sonraki konuşmanızın bahanesi olsun.`;
+            }
+        }
+
+        function whoVoteLabel(vote) {
+            return vote === "berkay" ? "Berkay" : vote === "eylul" ? "Eylül" : "İkimiz de";
+        }
+
+        function renderWhoMore() {
+            const who = togetherState.who;
+            const waiting = $("#whoMoreWaiting");
+            const card = $("#whoMoreCard");
+            const result = $("#whoMoreResult");
+            waiting.classList.toggle("hidden", togetherConnected && (who.active || who.finished));
+            waiting.textContent = togetherConnected ? "İkiniz de hazırsanız 12 soruluk Kim Daha oyununu başlatın." : "Kim Daha oynamak için önce ortak odaya bağlanın.";
+            card.classList.toggle("hidden", !who.active);
+            result.classList.toggle("hidden", !who.finished);
+            $("#startWhoMore").textContent = who.active ? "Soruları yeniden karıştır" : "12 soruluk oyunu başlat";
+
+            if (who.active) {
+                $("#whoMoreCounter").textContent = `${who.index + 1} / ${who.order.length}`;
+                $("#whoMoreAgreement").textContent = `${who.agreements} aynı seçim`;
+                $("#whoMoreQuestion").textContent = `Hanginiz ${whoMoreQuestionBank[who.order[who.index]].toLocaleLowerCase("tr-TR")}`;
+                const choices = [
+                    { value: "berkay", label: "Berkay", sub: "Bence Berkay" },
+                    { value: "both", label: "İkimiz de", sub: "İkiniz de eşitsiniz" },
+                    { value: "eylul", label: "Eylül", sub: "Bence Eylül" }
+                ];
+                $("#whoMoreOptions").innerHTML = choices.map(choice => {
+                    const selected = who.votes[togetherIdentity] === choice.value;
+                    const agreed = who.revealed && who.votes.berkay === choice.value && who.votes.eylul === choice.value;
+                    return `<button type="button" class="who-choice ${selected ? "selected" : ""} ${agreed ? "agreed" : ""}" data-who-vote="${choice.value}" ${who.votes[togetherIdentity] !== null || who.revealed ? "disabled" : ""}>${choice.label}<span>${choice.sub}</span></button>`;
+                }).join("");
+                $$("[data-who-vote]").forEach(button => button.addEventListener("click", () => dispatchTogetherAction("whoVote", { vote: button.dataset.whoVote })));
+                ["berkay", "eylul"].forEach(identity => {
+                    const element = $(`#who${identity[0].toUpperCase()}${identity.slice(1)}State`);
+                    const voted = who.votes[identity] !== null;
+                    element.classList.toggle("ready", voted);
+                    element.textContent = `${togetherNames[identity]} ${voted ? "seçimini yaptı ✓" : "seçim bekliyor"}`;
+                });
+                const reveal = $("#whoMoreReveal");
+                reveal.classList.toggle("hidden", !who.revealed);
+                if (who.revealed) {
+                    const same = who.votes.berkay === who.votes.eylul;
+                    reveal.innerHTML = `<strong>${same ? "Aynı kişiyi seçtiniz!" : "Bu konuda farklı düşünüyorsunuz"}</strong><span>Berkay: ${whoVoteLabel(who.votes.berkay)} · Eylül: ${whoVoteLabel(who.votes.eylul)}</span>`;
+                }
+                $("#whoMoreNext").classList.toggle("hidden", !who.revealed);
+                $("#whoMoreNext").textContent = who.index === who.order.length - 1 ? "Sonucu gör" : "Sonraki soru";
+            }
+
+            if (who.finished) {
+                const percent = Math.round((who.agreements / Math.max(1, who.order.length)) * 100);
+                $("#whoMorePercent").textContent = `${percent}%`;
+                $("#whoMoreTitle").textContent = percent >= 75 ? "Birbirinizi fena çözmüşsünüz" : percent >= 45 ? "Bazen aynı, bazen tatlı tatlı zıt" : "Birbiriniz hakkında konuşacak çok şey var";
+                $("#whoMoreText").textContent = `${who.order.length} sorunun ${who.agreements} tanesinde aynı kişiyi seçtiniz. Aşağıdaki sayılar iki tarafın toplam oylarını gösteriyor.`;
+                $("#whoStatBerkay").textContent = who.stats.berkay;
+                $("#whoStatBoth").textContent = who.stats.both;
+                $("#whoStatEylul").textContent = who.stats.eylul;
+            }
+        }
+
+        function drawTogetherSegment(segment, context = $("#togetherCanvas").getContext("2d")) {
+            context.strokeStyle = segment.color;
+            context.lineWidth = segment.size;
+            context.lineCap = "round";
+            context.lineJoin = "round";
+            context.beginPath();
+            context.moveTo(segment.x1, segment.y1);
+            context.lineTo(segment.x2, segment.y2);
+            context.stroke();
+        }
+
+        function redrawTogetherCanvas() {
+            const canvas = $("#togetherCanvas");
+            const context = canvas.getContext("2d");
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            context.fillStyle = "#fffdfb";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            togetherState.drawing.segments.forEach(segment => drawTogetherSegment(segment, context));
+        }
+
+        function receiveTogetherSegment(segment) {
+            if (![segment.x1, segment.y1, segment.x2, segment.y2, segment.size].every(Number.isFinite)) return;
+            togetherState.drawing.segments.push(segment);
+            if (togetherState.drawing.segments.length > 3500) togetherState.drawing.segments.shift();
+            drawTogetherSegment(segment);
+        }
+
+        function renderTogetherDraw() {
+            const drawing = togetherState.drawing;
+            const game = drawing.game;
+            $("#drawScoreBerkay").textContent = drawing.scores.berkay;
+            $("#drawScoreEylul").textContent = drawing.scores.eylul;
+            redrawTogetherCanvas();
+            const isDrawer = game.drawer === togetherIdentity;
+            $("#drawRoleLabel").textContent = game.drawer ? (isDrawer ? "Çizme sırası sende" : `${togetherNames[game.drawer]} çiziyor`) : "Tur başlamadı";
+            $("#drawSecretWord").textContent = !game.drawer ? "Hazır olduğunuzda başlayın" : isDrawer ? togetherDrawWords[game.wordIndex] : game.winner ? `Cevap: ${togetherDrawWords[game.wordIndex]}` : "Kelimeyi çizimden bul";
+            $("#drawGuessInput").disabled = !game.active || isDrawer;
+            $("#drawGuessForm button").disabled = !game.active || isDrawer;
+            $("#clearTogetherCanvas").disabled = !game.active || !isDrawer;
+            $("#startDrawRound").textContent = game.active ? "Yeni çizme sırası bende" : "Çizme sırası bende";
+            $("#drawGuessFeed").innerHTML = game.guesses.length ? game.guesses.map(guess => `<div class="guess-line"><strong>${togetherNames[guess.from]}:</strong> ${escapeTogetherHtml(guess.text)}</div>`).join("") : `<div class="guess-line">Henüz tahmin yok.</div>`;
+            $("#drawGameStatus").textContent = game.winner ? `${togetherNames[game.winner]} doğru bildi! Yeni turu istediğiniz kişi başlatabilir.` : game.active ? (isDrawer ? "Kelimeyi yazmadan yalnızca çizerek anlat." : "Çizim canlı geliyor; tahminini aşağıya yaz.") : "Biriniz çizme sırasını alarak turu başlatabilir.";
+        }
+
+        function escapeTogetherHtml(value) {
+            const holder = document.createElement("div");
+            holder.textContent = String(value);
+            return holder.innerHTML;
+        }
+
+        function renderTogetherStory() {
+            const story = togetherState.story;
+            $("#togetherStoryPrompt").textContent = story.promptIndex === null ? "Ortak oda bağlanınca rastgele bir başlangıç açabilirsiniz." : togetherStoryPrompts[story.promptIndex];
+            const lines = $("#togetherStoryLines");
+            lines.innerHTML = story.lines.length ? story.lines.map(line => `<article class="story-line" data-author="${line.from}"><small>${togetherNames[line.from]}</small><p>${escapeTogetherHtml(line.text)}</p></article>`).join("") : `<div class="together-empty" style="min-height:220px">${story.promptIndex === null ? "İlk cümleyi yazmak için yeni hikâye başlatın." : `${togetherNames[story.turn]} ilk cümleyi yazsın.`}</div>`;
+            const myTurn = togetherConnected && story.promptIndex !== null && story.turn === togetherIdentity;
+            $("#togetherStoryInput").disabled = !myTurn;
+            $("#sendStoryLine").disabled = !myTurn;
+            $("#togetherStoryTurn").classList.toggle("mine", myTurn);
+            $("#togetherStoryTurn").textContent = story.promptIndex === null ? "Henüz sıra belirlenmedi" : myTurn ? "Yazma sırası sende" : `Sıra ${togetherNames[story.turn]}'da`;
+            requestAnimationFrame(() => { lines.scrollTop = lines.scrollHeight; });
+        }
+
+        function renderLiveXo() {
+            const game = togetherState.mini.xo;
+            $("#liveXoBoard").innerHTML = game.board.map((owner, index) => `<button type="button" class="xo-cell" data-owner="${owner || ""}" data-xo-cell="${index}" aria-label="${index + 1}. XOX karesi" ${!game.active || game.turn !== togetherIdentity || owner ? "disabled" : ""}>${owner === "berkay" ? "X" : owner === "eylul" ? "O" : ""}</button>`).join("");
+            $$("[data-xo-cell]").forEach(button => button.addEventListener("click", () => dispatchTogetherAction("xoMove", { cell: Number(button.dataset.xoCell) })));
+            $("#liveXoStatus").textContent = game.winner ? `${togetherNames[game.winner]} kazandı ve bir kupa aldı.` : game.tie ? "Tahta doldu; maç berabere bitti." : game.active ? (game.turn === togetherIdentity ? "Sıra sende." : `Sıra ${togetherNames[game.turn]}'da.`) : "Yeni maç düğmesine dokunun.";
+        }
+
+        function renderLiveConnect() {
+            const game = togetherState.mini.connect;
+            $("#liveConnectBoard").innerHTML = game.board.map((owner, index) => {
+                const column = index % 7;
+                return `<button type="button" class="connect-cell" data-owner="${owner || ""}" data-connect-column="${column}" aria-label="${column + 1}. sütuna taş bırak" ${!game.active || game.turn !== togetherIdentity ? "disabled" : ""}></button>`;
+            }).join("");
+            $$("[data-connect-column]").forEach(button => button.addEventListener("click", () => dispatchTogetherAction("connectMove", { column: Number(button.dataset.connectColumn) })));
+            $("#liveConnectStatus").textContent = game.winner ? `${togetherNames[game.winner]} dört taşı tamamladı ve kupayı aldı.` : game.tie ? "Tahta doldu; maç berabere." : game.active ? (game.turn === togetherIdentity ? "Sıra sende; bir sütuna dokun." : `Sıra ${togetherNames[game.turn]}'da.`) : "Yeni maç düğmesine dokunun.";
+        }
+
+        function renderLiveChain() {
+            const game = togetherState.mini.chain;
+            const words = $("#liveChainWords");
+            words.innerHTML = game.words.length ? game.words.map(item => `<span class="chain-word ${item.from}">${escapeTogetherHtml(item.text)} <small>· ${togetherNames[item.from]}</small></span>`).join("") : `<div class="together-empty" style="width:100%;min-height:180px">Zincir henüz başlamadı.</div>`;
+            const myTurn = game.active && game.turn === togetherIdentity;
+            $("#liveChainInput").disabled = !myTurn;
+            $("#liveChainForm button").disabled = !myTurn;
+            $("#giveUpLiveChain").disabled = !game.active;
+            $("#liveChainStatus").textContent = game.message;
+            requestAnimationFrame(() => { words.scrollTop = words.scrollHeight; });
+        }
+
+        function formatReflexTime(value) {
+            return value === null ? "bekliyor" : value < 0 ? "erken bastı" : `${Math.round(value)} ms`;
+        }
+
+        function renderLiveReflex() {
+            clearTimeout(togetherReflexReadyTimer);
+            const game = togetherState.mini.reflex;
+            const button = $("#liveReflexButton");
+            button.className = "reflex-button";
+            if (game.status === "idle") {
+                button.textContent = "Hazır olun";
+                button.disabled = true;
+                $("#liveReflexStatus").textContent = "Yeni düello düğmesine dokunun.";
+                return;
+            }
+            if (game.status === "result") {
+                button.classList.add("result");
+                button.textContent = game.winner ? `${togetherNames[game.winner]} kazandı` : "İkiniz de erken bastınız";
+                button.disabled = true;
+                $("#liveReflexStatus").textContent = `Berkay: ${formatReflexTime(game.reactions.berkay)} · Eylül: ${formatReflexTime(game.reactions.eylul)}`;
+                return;
+            }
+            const remaining = game.readyAt - Date.now();
+            const alreadyTapped = game.reactions[togetherIdentity] !== null;
+            button.disabled = alreadyTapped || !togetherConnected;
+            if (remaining > 0) {
+                button.classList.add("waiting");
+                button.textContent = alreadyTapped ? "Bastın" : "BEKLE";
+                $("#liveReflexStatus").textContent = alreadyTapped ? "Erken bastın; diğer oyuncu bekleniyor." : "Yeşile dönmeden dokunma.";
+                togetherReflexReadyTimer = setTimeout(renderLiveReflex, Math.min(remaining + 20, 3000));
+            } else {
+                button.classList.add("ready");
+                button.textContent = alreadyTapped ? "Süren alındı" : "DOKUN!";
+                $("#liveReflexStatus").textContent = alreadyTapped ? "Diğer oyuncunun dokunması bekleniyor." : "Şimdi olabildiğince hızlı dokun.";
+            }
+        }
+
+        function renderLiveMath() {
+            const game = togetherState.mini.math;
+            const waiting = $("#liveMathWaiting");
+            const card = $("#liveMathCard");
+            const result = $("#liveMathResult");
+            waiting.classList.toggle("hidden", togetherConnected && (game.active || game.finished));
+            waiting.textContent = togetherConnected ? "Hazırsanız 10 işlemlik matematik maçını başlatın." : "Ortak oda bağlanınca matematik maçını başlatın.";
+            card.classList.toggle("hidden", !game.active);
+            result.classList.toggle("hidden", !game.finished);
+            $("#startLiveMath").textContent = game.active ? "Maçı yeniden başlat" : "10 işlemlik maç";
+            if (game.active && game.question) {
+                $("#liveMathCounter").textContent = `${game.round + 1} / ${game.total}`;
+                $("#liveMathScore").textContent = `Berkay ${game.scores.berkay} · ${game.scores.eylul} Eylül`;
+                $("#liveMathQuestion").textContent = game.question.text;
+                $("#liveMathOptions").innerHTML = game.question.options.map((option, index) => `<button type="button" class="math-option ${game.answers[togetherIdentity] === index ? "selected" : ""} ${game.revealed && game.question.correct === index ? "correct" : ""}" data-math-answer="${index}" ${game.answers[togetherIdentity] !== null || game.revealed ? "disabled" : ""}>${option}</button>`).join("");
+                $$("[data-math-answer]").forEach(button => button.addEventListener("click", () => dispatchTogetherAction("mathAnswer", { answer: Number(button.dataset.mathAnswer) })));
+                ["berkay", "eylul"].forEach(identity => {
+                    const element = $(`#math${identity[0].toUpperCase()}${identity.slice(1)}State`);
+                    const answered = game.answers[identity] !== null;
+                    element.classList.toggle("ready", answered);
+                    element.textContent = `${togetherNames[identity]} ${answered ? "cevapladı ✓" : "cevap bekliyor"}`;
+                });
+                $("#liveMathReveal").classList.toggle("hidden", !game.revealed);
+                if (game.revealed) {
+                    const answer = game.question.options[game.question.correct];
+                    const berkayCorrect = game.answers.berkay === game.question.correct;
+                    const eylulCorrect = game.answers.eylul === game.question.correct;
+                    $("#liveMathReveal").innerHTML = `<strong>Doğru cevap: ${answer}</strong><span>Berkay ${berkayCorrect ? "bildi" : "kaçırdı"} · Eylül ${eylulCorrect ? "bildi" : "kaçırdı"}</span>`;
+                }
+                $("#liveMathNext").classList.toggle("hidden", !game.revealed);
+                $("#liveMathNext").textContent = game.round === game.total - 1 ? "Maç sonucunu gör" : "Sonraki işlem";
+            }
+            if (game.finished) {
+                const tied = game.scores.berkay === game.scores.eylul;
+                const winner = game.scores.berkay > game.scores.eylul ? "berkay" : "eylul";
+                $("#liveMathWinnerScore").textContent = `${game.scores.berkay}–${game.scores.eylul}`;
+                $("#liveMathWinnerTitle").textContent = tied ? "Beyinler berabere" : `${togetherNames[winner]} matematik maçını kazandı`;
+                $("#liveMathWinnerText").textContent = tied ? "On işlem sonunda eşit puandasınız; rövanş şart." : `${togetherNames[winner]} ortak kupa sayacına bir kupa daha ekledi.`;
+            }
+        }
+
+        function renderTogetherMini() {
+            const mini = togetherState.mini;
+            $("#miniScoreBerkay").textContent = mini.scores.berkay;
+            $("#miniScoreEylul").textContent = mini.scores.eylul;
+            $$("[data-live-mini]").forEach(button => button.classList.toggle("active", button.dataset.liveMini === mini.selected));
+            const views = { xo: "liveMiniXo", connect: "liveMiniConnect", chain: "liveMiniChain", reflex: "liveMiniReflex", math: "liveMiniMath" };
+            Object.entries(views).forEach(([game,id]) => $(`#${id}`).classList.toggle("active", mini.selected === game));
+            renderLiveXo();
+            renderLiveConnect();
+            renderLiveChain();
+            renderLiveReflex();
+            renderLiveMath();
+        }
+
+        function renderTogetherAll() {
+            renderTogetherConnection();
+            renderTogetherTabs();
+            renderTogetherQuiz();
+            renderWhoMore();
+            renderTogetherDraw();
+            renderTogetherStory();
+            renderTogetherMini();
+        }
+
+        /* Ortak alan sekmeleri bağlantı kesilmeden aynı sayfa içinde değişir. */
+        $$("[data-together-tab]").forEach(button => button.addEventListener("click", () => {
+            togetherActiveTab = button.dataset.togetherTab;
+            renderTogetherTabs();
+        }));
+
+        $("#createTogetherRoom").addEventListener("click", createTogetherRoom);
+        $("#joinTogetherRoom").addEventListener("click", joinTogetherRoom);
+        $("#leaveTogetherRoom").addEventListener("click", () => destroyTogetherRoom(true));
+        $("#startTogetherQuiz").addEventListener("click", () => dispatchTogetherAction("quizStart"));
+        $("#togetherQuizNext").addEventListener("click", () => dispatchTogetherAction("quizNext"));
+        $("#startWhoMore").addEventListener("click", () => dispatchTogetherAction("whoStart"));
+        $("#whoMoreNext").addEventListener("click", () => dispatchTogetherAction("whoNext"));
+        $("#startDrawRound").addEventListener("click", () => dispatchTogetherAction("drawStart"));
+        $("#clearTogetherCanvas").addEventListener("click", () => dispatchTogetherAction("drawClear"));
+        $("#startTogetherStory").addEventListener("click", () => dispatchTogetherAction("storyStart"));
+
+        $$("[data-live-mini]").forEach(button => button.addEventListener("click", () => dispatchTogetherAction("miniSelect", { game: button.dataset.liveMini })));
+        $("#startLiveXo").addEventListener("click", () => dispatchTogetherAction("xoStart"));
+        $("#startLiveConnect").addEventListener("click", () => dispatchTogetherAction("connectStart"));
+        $("#startLiveChain").addEventListener("click", () => dispatchTogetherAction("chainStart"));
+        $("#giveUpLiveChain").addEventListener("click", () => dispatchTogetherAction("chainGiveUp"));
+        $("#startLiveReflex").addEventListener("click", () => dispatchTogetherAction("reflexStart"));
+        $("#liveReflexButton").addEventListener("click", () => {
+            const readyAt = togetherState.mini.reflex.readyAt;
+            if (readyAt) dispatchTogetherAction("reflexTap", { reaction: Date.now() - readyAt });
+        });
+        $("#startLiveMath").addEventListener("click", () => dispatchTogetherAction("mathStart"));
+        $("#liveMathNext").addEventListener("click", () => dispatchTogetherAction("mathNext"));
+
+        $("#liveChainForm").addEventListener("submit", event => {
+            event.preventDefault();
+            const input = $("#liveChainInput");
+            const text = input.value.trim();
+            if (text) dispatchTogetherAction("chainWord", { text });
+            input.value = "";
+        });
+
+        $("#drawGuessForm").addEventListener("submit", event => {
+            event.preventDefault();
+            const input = $("#drawGuessInput");
+            const text = input.value.trim();
+            if (text) dispatchTogetherAction("drawGuess", { text });
+            input.value = "";
+        });
+
+        $("#togetherStoryForm").addEventListener("submit", event => {
+            event.preventDefault();
+            const input = $("#togetherStoryInput");
+            const text = input.value.trim();
+            if (text) dispatchTogetherAction("storyAdd", { text });
+            input.value = "";
+        });
+
+        /* iPhone'daki Paylaş menüsü varsa onu, yoksa panoyu kullanırız. */
+        async function copyTogetherInvite() {
+            const value = $("#togetherInviteLink").value;
+            if (!value) return;
+            try {
+                await navigator.clipboard.writeText(value);
+            } catch (error) {
+                const input = $("#togetherInviteLink");
+                input.select();
+                document.execCommand("copy");
+                input.setSelectionRange(0, 0);
+            }
+            showToast("Özel oda bağlantısı kopyalandı");
+        }
+
+        $("#copyTogetherLink").addEventListener("click", copyTogetherInvite);
+        $("#shareTogetherLink").addEventListener("click", async () => {
+            const url = $("#togetherInviteLink").value;
+            if (!url) return;
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: "Aynı Gökyüzü", text: "Eylül, ortak odamıza gelsene 💜", url });
+                    return;
+                } catch (error) {
+                    if (error.name === "AbortError") return;
+                }
+            }
+            await copyTogetherInvite();
+        });
+
+        /* Parmak koordinatı büyük tuval ölçüsüne çevrilir; iPhone ekran boyutu sonucu değiştirmez. */
+        function togetherCanvasPoint(event) {
+            const canvas = $("#togetherCanvas");
+            const rect = canvas.getBoundingClientRect();
+            return { x: (event.clientX - rect.left) * canvas.width / rect.width, y: (event.clientY - rect.top) * canvas.height / rect.height };
+        }
+
+        $("#togetherCanvas").addEventListener("pointerdown", event => {
+            const game = togetherState.drawing.game;
+            if (!game.active || game.drawer !== togetherIdentity) return;
+            togetherDrawingPointer = true;
+            togetherLastPoint = togetherCanvasPoint(event);
+            event.currentTarget.setPointerCapture(event.pointerId);
+        });
+        $("#togetherCanvas").addEventListener("pointermove", event => {
+            if (!togetherDrawingPointer || !togetherLastPoint) return;
+            const point = togetherCanvasPoint(event);
+            const segment = { x1: togetherLastPoint.x, y1: togetherLastPoint.y, x2: point.x, y2: point.y, color: togetherDrawColor, size: Number($("#togetherBrushSize").value) };
+            receiveTogetherSegment(segment);
+            if (togetherConnection && togetherConnection.open) togetherConnection.send({ kind: "draw", segment });
+            togetherLastPoint = point;
+            event.preventDefault();
+        });
+        ["pointerup", "pointercancel", "pointerleave"].forEach(name => $("#togetherCanvas").addEventListener(name, () => {
+            togetherDrawingPointer = false;
+            togetherLastPoint = null;
+        }));
+        $$("[data-draw-color]").forEach(button => button.addEventListener("click", () => {
+            togetherDrawColor = button.dataset.drawColor;
+            $$("[data-draw-color]").forEach(item => item.classList.toggle("selected", item === button));
+        }));
+
+        function drawTogetherStoryCard() {
+            const canvas = document.createElement("canvas");
+            canvas.width = 900;
+            canvas.height = 1200;
+            const context = canvas.getContext("2d");
+            const gradient = context.createLinearGradient(0, 0, 900, 1200);
+            gradient.addColorStop(0, "#171522");
+            gradient.addColorStop(.55, "#31294e");
+            gradient.addColorStop(1, "#5c3157");
+            context.fillStyle = gradient;
+            context.fillRect(0, 0, 900, 1200);
+            context.fillStyle = "#8f80ff";
+            context.font = "700 24px system-ui";
+            context.fillText("BERKAY & EYLÜL", 70, 85);
+            context.fillStyle = "white";
+            context.font = "800 58px system-ui";
+            context.fillText("Aynı Gökyüzü", 70, 155);
+            context.fillStyle = "#d9d4ea";
+            context.font = "600 25px system-ui";
+            let y = wrapCanvasText(context, togetherStoryPrompts[togetherState.story.promptIndex] || "Ortak hikâyemiz", 70, 225, 760, 36) + 32;
+            togetherState.story.lines.slice(0, 14).forEach(line => {
+                context.fillStyle = line.from === "berkay" ? "#8f80ff" : "#ef8fbc";
+                context.font = "800 20px system-ui";
+                context.fillText(togetherNames[line.from], 70, y);
+                y += 34;
+                context.fillStyle = "white";
+                context.font = "500 24px system-ui";
+                y = wrapCanvasText(context, line.text, 70, y, 760, 33) + 24;
+            });
+            context.fillStyle = "#c6bfd9";
+            context.font = "600 20px system-ui";
+            context.fillText("Gelibolu ↔ İstanbul • Birlikte yazıldı", 70, 1140);
+            return canvas;
+        }
+
+        $("#saveTogetherStory").addEventListener("click", async () => {
+            if (togetherState.story.promptIndex === null || !togetherState.story.lines.length) return showToast("Önce ortak hikâyeye birkaç cümle ekleyin");
+            await shareOrDownloadCanvas(drawTogetherStoryCard(), "berkay-eylul-ortak-hikaye.png", "Berkay ve Eylül'ün ortak hikâyesi");
+        });
+
+        function initializeTogetherArea() {
+            if (togetherIdentity) setTogetherIdentity(togetherIdentity, false);
+            redrawTogetherCanvas();
+            const invitedRoom = new URL(location.href).searchParams.get("beraber");
+            if (invitedRoom) {
+                $("#togetherJoinCode").value = invitedRoom;
+                openPage("togetherPage");
+                setTogetherMessage(togetherIdentity ? "Davet bulundu. Odaya katıl düğmesine dokun." : "Davet bulundu. Önce Berkay veya Eylül olduğunu seç, sonra odaya katıl.", "Davet");
+            }
+            renderTogetherAll();
+        }
+
+        /* =========================================================
+           23) TEK DOSYADA UYGULAMA KURULUM DESTEĞİ
            Manifest çalışma anında Blob olarak üretilir. GitHub Pages'te
            Chrome/Edge kurulum olayını sunarsa özel düğme açılır.
         ========================================================= */
@@ -4843,6 +6424,7 @@
         renderSchoolStats();
         renderKitchen();
         renderDreamJournal();
+        initializeTogetherArea();
         $$('[data-photo-bg]').forEach(item => item.classList.toggle("selected", item.dataset.photoBg === state.photo.background));
         $$('[data-photo-pose]').forEach(item => item.classList.toggle("selected", item.dataset.photoPose === state.photo.pose));
         drawPetitoPhoto();
