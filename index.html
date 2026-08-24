@@ -829,15 +829,32 @@
         .quiz-reveal strong { color:var(--text); }
         .live-result { padding:28px; border:1px solid rgba(240,126,182,.25); border-radius:20px; background:linear-gradient(135deg,var(--pink-soft),var(--purple-soft)); text-align:center; }
         .live-result strong { display:block; color:var(--pink); font-size:clamp(46px,8vw,78px); }
+        .quiz-setup { display:flex; flex-wrap:wrap; align-items:end; justify-content:flex-end; gap:8px; }
+        .quiz-setup label { display:grid; gap:5px; color:var(--muted); font-size:9px; font-weight:850; }
+        .quiz-setup select { min-height:44px; padding:0 34px 0 12px; border:1px solid var(--border); border-radius:12px; color:var(--text); background:var(--surface); font:inherit; font-size:11px; font-weight:800; }
 
         /* Canlı Çiz-Bil */
-        .draw-game-grid { display:grid; grid-template-columns:1fr .42fr; gap:16px; }
-        .shared-canvas-shell { overflow:hidden; border:1px solid var(--border); border-radius:20px; background:#fff; box-shadow:inset 0 0 28px rgba(40,34,70,.07); }
-        #togetherCanvas { display:block; width:100%; aspect-ratio:4/3; background:#fff; touch-action:none; }
-        .draw-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:7px; padding:10px; border-top:1px solid var(--border); background:var(--surface-2); }
-        .draw-color { width:34px; min-height:34px; border:3px solid transparent; border-radius:50%; background:var(--draw-color); }
-        .draw-color.selected { border-color:var(--text); transform:scale(.92); }
-        .draw-toolbar input[type="range"] { flex:1; min-width:90px; }
+        .draw-game-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,.42fr); gap:16px; }
+        .shared-canvas-shell { position:relative; overflow:hidden; border:1px solid var(--border); border-radius:20px; background:#fff; box-shadow:inset 0 0 28px rgba(40,34,70,.07); }
+        #togetherCanvas { display:block; width:100%; aspect-ratio:4/3; background:#fffdfb; cursor:crosshair; touch-action:none; user-select:none; -webkit-user-select:none; }
+        .draw-guess-overlay { position:absolute; top:12px; left:50%; z-index:3; max-width:calc(100% - 24px); padding:9px 14px; border:1px solid rgba(255,255,255,.38); border-radius:999px; color:white; background:rgba(28,24,48,.86); box-shadow:0 8px 26px rgba(28,24,48,.2); opacity:0; pointer-events:none; transform:translate(-50%,-12px); transition:.2s ease; backdrop-filter:blur(12px); font-size:12px; font-weight:850; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .draw-guess-overlay.show { opacity:1; transform:translate(-50%,0); }
+        .draw-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:7px; padding:10px; border-top:1px solid var(--border); color:var(--text); background:var(--surface-2); }
+        .draw-toolbar-group { display:flex; align-items:center; gap:6px; }
+        .draw-colors { max-width:100%; flex-wrap:wrap; }
+        .draw-color { width:34px; min-width:34px; min-height:34px; padding:0; border:3px solid rgba(255,255,255,.45); border-radius:50%; background:var(--draw-color); box-shadow:0 0 0 1px rgba(37,35,56,.14); }
+        .draw-color.selected { border-color:var(--text); transform:scale(.9); }
+        .draw-tool { min-width:44px; min-height:42px; padding:8px 10px; border:1px solid var(--border); border-radius:12px; color:var(--muted); background:var(--surface); font-size:11px; font-weight:850; }
+        .draw-tool.selected { color:white; border-color:transparent; background:linear-gradient(135deg,var(--purple),var(--pink)); }
+        .draw-toolbar-label { color:var(--muted); font-size:10px; font-weight:850; }
+        .draw-toolbar input[type="range"] { flex:1; min-width:110px; accent-color:var(--purple); }
+        .draw-toolbar-actions { margin-left:auto; }
+        .draw-toolbar-actions button { min-height:42px; padding:8px 11px; }
+        body.together-draw-focus { overflow:hidden; }
+        body.together-draw-focus .shared-canvas-shell { position:fixed; inset:0; z-index:1000; display:flex; flex-direction:column; border:0; border-radius:0; padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom); background:var(--surface-2); }
+        body.together-draw-focus #togetherCanvas { width:100%; min-height:0; flex:1 1 auto; aspect-ratio:auto; object-fit:fill; }
+        body.together-draw-focus .draw-toolbar { flex:0 0 auto; max-height:42vh; overflow-y:auto; padding-right:max(10px,env(safe-area-inset-right)); padding-left:max(10px,env(safe-area-inset-left)); }
+        body.together-draw-focus #toggleTogetherDrawFocus { color:white; background:linear-gradient(135deg,var(--purple),var(--pink)); }
         .draw-side { display:flex; flex-direction:column; gap:10px; }
         .draw-word-card { padding:17px; border-radius:16px; color:white; background:linear-gradient(135deg,var(--purple),var(--pink)); }
         .draw-word-card small, .draw-word-card strong { display:block; }
@@ -880,7 +897,7 @@
         .who-result-bars strong,.who-result-bars small { display:block; }
         .who-result-bars strong { color:var(--pink); font-size:27px; }
 
-        /* Beş farklı iki kişilik mini oyun aynı canlı oda durumunu paylaşır. */
+        /* Dokuz farklı iki kişilik mini oyun aynı canlı oda durumunu paylaşır. */
         .versus-header { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; margin-bottom:16px; }
         .versus-player { padding:13px; border:1px solid var(--border); border-radius:15px; background:var(--surface-2); text-align:center; }
         .versus-player strong,.versus-player small { display:block; }
@@ -932,6 +949,31 @@
         .math-option { min-height:64px; border:2px solid var(--border); border-radius:15px; background:var(--surface-2); font-size:19px; font-weight:900; }
         .math-option.selected { color:white; border-color:var(--purple); background:var(--purple); }
         .math-option.correct { color:white; border-color:var(--green); background:var(--green); }
+
+        /* Yeni canlı oyunlar: bütün hedefler iPhone için en az 44 pikseldir. */
+        .rps-choices { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+        .rps-choice { min-height:110px; padding:12px; border:2px solid var(--border); border-radius:18px; color:var(--text); background:var(--surface); font-size:clamp(28px,8vw,45px); font-weight:950; }
+        .rps-choice span { display:block; margin-top:6px; color:var(--muted); font-size:11px; }
+        .rps-choice.selected { color:white; border-color:transparent; background:linear-gradient(135deg,var(--purple),var(--pink)); }
+        .rps-choice.selected span { color:white; }
+        .duel-scoreline { display:flex; justify-content:space-between; gap:10px; margin-bottom:14px; padding:12px 14px; border-radius:14px; color:var(--muted); background:var(--surface); font-size:11px; font-weight:850; }
+        .memory-duel-board { width:min(600px,100%); display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:0 auto; }
+        .memory-duel-card { aspect-ratio:1; min-height:0; border:2px solid var(--border); border-radius:16px; color:white; background:linear-gradient(145deg,var(--purple),var(--pink)); font-size:clamp(22px,7vw,38px); font-weight:950; }
+        .memory-duel-card.open,.memory-duel-card.matched { color:var(--text); border-color:var(--purple); background:var(--surface); }
+        .memory-duel-card.matched { opacity:.62; box-shadow:inset 0 0 0 4px rgba(73,165,139,.2); }
+        .battle-layout { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+        .battle-panel h5 { margin-bottom:8px; text-align:center; }
+        .battle-board { display:grid; grid-template-columns:repeat(6,1fr); gap:4px; padding:7px; border-radius:16px; background:linear-gradient(145deg,#386a9a,#274b79); }
+        .battle-cell { aspect-ratio:1; min-height:0; padding:0; border:1px solid rgba(255,255,255,.24); border-radius:7px; color:white; background:#78bde0; font-size:17px; }
+        .battle-cell.ship { background:#8c91a0; }
+        .battle-cell.miss { background:#d9f0fb; }
+        .battle-cell.hit { background:#ef6262; }
+        .word-race-card { padding:24px; border:1px solid var(--border); border-radius:20px; background:linear-gradient(145deg,var(--surface),var(--purple-soft)); text-align:center; }
+        .word-race-scramble { margin:22px 0 8px; color:var(--purple); font-size:clamp(34px,10vw,64px); font-weight:950; letter-spacing:clamp(5px,2vw,12px); overflow-wrap:anywhere; }
+        .word-race-hint { color:var(--muted); font-size:12px; }
+        .word-race-form { display:grid; grid-template-columns:1fr auto; gap:8px; width:min(540px,100%); margin:20px auto 0; }
+        .word-attempts { min-height:45px; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:12px; }
+        .word-attempt { padding:7px 9px; border-radius:10px; color:var(--muted); background:var(--surface); font-size:10px; }
 
         /* Canlı sohbet: Mesajlar yalnızca bağlı özel odada, iki cihaz arasında taşınır. */
         .chat-shell { overflow:hidden; border:1px solid var(--border); border-radius:22px; background:var(--surface-2); }
@@ -1081,11 +1123,27 @@
             .room-control, .together-workspace { padding:21px; }
             .together-tabs { position:sticky; top:78px; z-index:20; padding:6px; border:1px solid var(--border); border-radius:17px; background:color-mix(in srgb,var(--surface) 94%,transparent); backdrop-filter:blur(18px); }
             .together-view-head { flex-direction:column; }
+            .quiz-setup { width:100%; display:grid; grid-template-columns:repeat(2,1fr); }
+            .quiz-setup button { grid-column:1 / -1; width:100%; }
+            .shared-canvas-shell { border-radius:17px; }
+            #togetherCanvas { min-height:56vh; aspect-ratio:auto; }
+            .draw-toolbar { gap:8px; padding:9px; }
+            .draw-colors { display:grid; grid-template-columns:repeat(8,34px); width:100%; overflow-x:auto; justify-content:start; padding-bottom:2px; }
+            .draw-toolbar-group[data-toolbar="tools"] { width:100%; overflow-x:auto; padding-bottom:2px; }
+            .draw-toolbar-group[data-toolbar="tools"] .draw-tool { flex:0 0 auto; }
+            .draw-toolbar-actions { width:100%; margin-left:0; display:grid; grid-template-columns:repeat(4,1fr); }
+            .draw-toolbar-actions button { min-width:0; padding:7px 4px; font-size:9px; }
+            body.together-draw-focus #togetherCanvas { min-height:0; }
+            body.together-draw-focus .draw-colors { grid-template-columns:repeat(16,34px); }
+            body.together-draw-focus .mobile-nav { display:none; }
+            body.together-draw-focus .toast { bottom:calc(12px + env(safe-area-inset-bottom)); }
             .live-quiz-options { grid-template-columns:1fr; }
             .story-line { max-width:92%; }
             .live-game-heading { flex-direction:column; }
             .live-game-heading button { width:100%; }
             .who-card,.live-game-shell,.math-duel-card { padding:17px; }
+            .battle-layout { grid-template-columns:1fr; }
+            .word-race-card { padding:18px; }
         }
         @media (max-width: 430px) {
             .memory-grid { grid-template-columns: repeat(2,1fr); }
@@ -1111,9 +1169,14 @@
             .connect-board { gap:3px; padding:7px; }
             .connect-cell { border-width:2px; }
             .math-options { grid-template-columns:1fr; }
+            .rps-choices { gap:6px; }
+            .rps-choice { min-height:92px; padding:8px 4px; }
+            .word-race-form { grid-template-columns:1fr; }
             .chat-form { grid-template-columns:1fr; }
             .chat-form button { width:100%; }
             .chat-messages { min-height:330px; height:48vh; }
+            .draw-colors { grid-template-columns:repeat(6,34px); }
+            body.together-draw-focus .draw-colors { grid-template-columns:repeat(16,34px); }
         }
     </style>
 </head>
@@ -1933,7 +1996,17 @@
                     <div class="together-view active" id="togetherQuizView">
                         <div class="together-view-head">
                             <div><span class="eyebrow">Aynı soru, iki ayrı telefon</span><h3>Birbirimizi Ne Kadar Tanıyoruz?</h3><p>İkiniz de seçimini yapınca cevaplar aynı anda açılır.</p></div>
-                            <button type="button" class="primary" id="startTogetherQuiz" disabled>10 soruluk testi başlat</button>
+                            <div class="quiz-setup">
+                                <label>Kategori
+                                    <select id="togetherQuizCategory" aria-label="Canlı test kategorisi">
+                                        <option value="all">Karışık</option><option value="gunluk">Günlük hayat</option><option value="romantik">Romantik</option><option value="komik">Komik</option><option value="derin">Derin sorular</option>
+                                    </select>
+                                </label>
+                                <label>Tur uzunluğu
+                                    <select id="togetherQuizLength" aria-label="Canlı test soru sayısı"><option value="10">10 soru</option><option value="20" selected>20 soru</option></select>
+                                </label>
+                                <button type="button" class="primary" id="startTogetherQuiz" disabled>20 soruluk testi başlat</button>
+                            </div>
                         </div>
                         <div class="together-empty" id="togetherQuizWaiting">Canlı testi açmak için önce ortak odaya bağlanın.</div>
                         <div class="live-quiz-card hidden" id="togetherQuizCard">
@@ -1954,7 +2027,12 @@
                     <div class="together-view" id="togetherWhoView">
                         <div class="together-view-head">
                             <div><span class="eyebrow">Bakalım aynı kişiyi mi seçeceksiniz?</span><h3>Kim Daha?</h3><p>Her turda Berkay, Eylül veya “İkimiz de” seçin. İkiniz oy verince sonuç aynı anda açılır.</p></div>
-                            <button type="button" class="primary" id="startWhoMore" disabled>12 soruluk oyunu başlat</button>
+                            <div class="quiz-setup">
+                                <label>Tur uzunluğu
+                                    <select id="whoMoreLength" aria-label="Kim Daha soru sayısı"><option value="12">12 soru</option><option value="24" selected>24 soru</option><option value="36">36 soru</option></select>
+                                </label>
+                                <button type="button" class="primary" id="startWhoMore" disabled>24 soruluk oyunu başlat</button>
+                            </div>
                         </div>
                         <div class="together-empty" id="whoMoreWaiting">Kim Daha oynamak için önce ortak odaya bağlanın.</div>
                         <div class="who-card hidden" id="whoMoreCard">
@@ -1982,15 +2060,47 @@
                         </div>
                         <div class="draw-game-grid">
                             <div>
-                                <div class="shared-canvas-shell">
+                                <!-- Çizim kabuğu mobilde tam ekran moda geçebilir; tahmin balonu tuvalin üstünde görünür. -->
+                                <div class="shared-canvas-shell" id="togetherDrawShell">
                                     <canvas id="togetherCanvas" width="900" height="675" aria-label="Ortak çizim tuvali"></canvas>
+                                    <div class="draw-guess-overlay" id="drawGuessOverlay" aria-live="polite"></div>
                                     <div class="draw-toolbar">
-                                        <button type="button" class="draw-color selected" data-draw-color="#252338" style="--draw-color:#252338" aria-label="Siyah kalem"></button>
-                                        <button type="button" class="draw-color" data-draw-color="#7667e8" style="--draw-color:#7667e8" aria-label="Mor kalem"></button>
-                                        <button type="button" class="draw-color" data-draw-color="#dc6fa1" style="--draw-color:#dc6fa1" aria-label="Pembe kalem"></button>
-                                        <button type="button" class="draw-color" data-draw-color="#49a58b" style="--draw-color:#49a58b" aria-label="Yeşil kalem"></button>
-                                        <input type="range" id="togetherBrushSize" min="3" max="34" value="9" aria-label="Kalem kalınlığı">
-                                        <button type="button" class="secondary" id="clearTogetherCanvas">Temizle</button>
+                                        <!-- On altı renk: hem açık hem koyu zeminde ayırt edilebilir bir palet. -->
+                                        <div class="draw-toolbar-group draw-colors" aria-label="Çizim renkleri">
+                                            <button type="button" class="draw-color selected" data-draw-color="#252338" style="--draw-color:#252338" aria-label="Siyah"></button>
+                                            <button type="button" class="draw-color" data-draw-color="#7667e8" style="--draw-color:#7667e8" aria-label="Mor"></button>
+                                            <button type="button" class="draw-color" data-draw-color="#dc6fa1" style="--draw-color:#dc6fa1" aria-label="Pembe"></button>
+                                            <button type="button" class="draw-color" data-draw-color="#49a58b" style="--draw-color:#49a58b" aria-label="Yeşil"></button>
+                                            <button type="button" class="draw-color" data-draw-color="#ef5350" style="--draw-color:#ef5350" aria-label="Kırmızı"></button>
+                                            <button type="button" class="draw-color" data-draw-color="#ff8a3d" style="--draw-color:#ff8a3d" aria-label="Turuncu"></button>
+                                            <button type="button" class="draw-color" data-draw-color="#ffd43b" style="--draw-color:#ffd43b" aria-label="Sarı"></button>
+                                            <button type="button" class="draw-color" data-draw-color="#2477e8" style="--draw-color:#2477e8" aria-label="Mavi"></button>
+                                            <button type="button" class="draw-color" data-draw-color="#44c7dc" style="--draw-color:#44c7dc" aria-label="Turkuaz"></button>
+                                            <button type="button" class="draw-color" data-draw-color="#7ac943" style="--draw-color:#7ac943" aria-label="Açık yeşil"></button>
+                                            <button type="button" class="draw-color" data-draw-color="#8d5a3b" style="--draw-color:#8d5a3b" aria-label="Kahverengi"></button>
+                                            <button type="button" class="draw-color" data-draw-color="#6b7280" style="--draw-color:#6b7280" aria-label="Gri"></button>
+                                            <button type="button" class="draw-color" data-draw-color="#111d4a" style="--draw-color:#111d4a" aria-label="Lacivert"></button>
+                                            <button type="button" class="draw-color" data-draw-color="#b56cff" style="--draw-color:#b56cff" aria-label="Lila"></button>
+                                            <button type="button" class="draw-color" data-draw-color="#ff9fbd" style="--draw-color:#ff9fbd" aria-label="Açık pembe"></button>
+                                            <button type="button" class="draw-color" data-draw-color="#ffffff" style="--draw-color:#ffffff" aria-label="Beyaz"></button>
+                                        </div>
+                                        <!-- Kalem, silgi ve hazır şekiller özellikle parmakla kolay çizim için eklenmiştir. -->
+                                        <div class="draw-toolbar-group" data-toolbar="tools" aria-label="Çizim araçları">
+                                            <button type="button" class="draw-tool selected" data-draw-tool="pencil">Kalem</button>
+                                            <button type="button" class="draw-tool" data-draw-tool="eraser">Silgi</button>
+                                            <button type="button" class="draw-tool" data-draw-tool="line">Çizgi</button>
+                                            <button type="button" class="draw-tool" data-draw-tool="rect">Kare</button>
+                                            <button type="button" class="draw-tool" data-draw-tool="circle">Daire</button>
+                                            <button type="button" class="draw-tool" data-draw-tool="heart">Kalp</button>
+                                        </div>
+                                        <label class="draw-toolbar-label" for="togetherBrushSize">Kalınlık</label>
+                                        <input type="range" id="togetherBrushSize" min="2" max="44" value="9" aria-label="Kalem kalınlığı">
+                                        <div class="draw-toolbar-group draw-toolbar-actions">
+                                            <button type="button" class="secondary" id="undoTogetherCanvas">Geri al</button>
+                                            <button type="button" class="secondary" id="redoTogetherCanvas">İleri al</button>
+                                            <button type="button" class="secondary" id="clearTogetherCanvas">Temizle</button>
+                                            <button type="button" class="secondary" id="toggleTogetherDrawFocus">Tam ekran</button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -2004,7 +2114,7 @@
                         </div>
                     </div>
 
-                    <!-- 4. aktivite: Beş oyun da aynı oda ve ortak kupa sayacını kullanır. -->
+                    <!-- 4. aktivite: Dokuz oyun da aynı oda ve ortak kupa sayacını kullanır. -->
                     <div class="together-view" id="togetherMiniView">
                         <div class="together-view-head">
                             <div><span class="eyebrow">Gelibolu–İstanbul canlı kapışması</span><h3>İki Kişilik Mini Oyunlar</h3><p>Oyunu değiştirdiğinizde diğer telefonda da aynı ekran açılır. Kazanılan her maç ortak kupa sayacına işlenir.</p></div>
@@ -2022,6 +2132,10 @@
                             <button type="button" data-live-mini="chain">Kelime Zinciri</button>
                             <button type="button" data-live-mini="reflex">Refleks</button>
                             <button type="button" data-live-mini="math">Hızlı Matematik</button>
+                            <button type="button" data-live-mini="rps">Taş Kâğıt Makas</button>
+                            <button type="button" data-live-mini="memory">Hafıza Düellosu</button>
+                            <button type="button" data-live-mini="battle">Amiral Battı</button>
+                            <button type="button" data-live-mini="wordrace">Kelime Avı</button>
                         </div>
 
                         <!-- XOX -->
@@ -2076,6 +2190,58 @@
                                     <button type="button" class="primary next-button hidden" id="liveMathNext">Sonraki işlem</button>
                                 </div>
                                 <div class="live-result hidden" id="liveMathResult"><small>Matematik maçı tamamlandı</small><strong id="liveMathWinnerScore">0–0</strong><h3 id="liveMathWinnerTitle">Kazanan belli oldu</h3><p id="liveMathWinnerText"></p></div>
+                            </div>
+                        </section>
+
+                        <!-- Taş Kâğıt Makas: Seçimler iki oyuncu da karar verene kadar gizlidir. -->
+                        <section class="live-mini-game" id="liveMiniRps">
+                            <div class="live-game-shell">
+                                <div class="live-game-heading"><div><h4>Taş Kâğıt Makas</h4><p>Beş el oynanır. Seçimin diğer oyuncu seçene kadar gizli kalır.</p></div><button type="button" class="primary" id="startLiveRps" disabled>5 ellik maç</button></div>
+                                <div class="duel-scoreline"><span id="rpsRoundLabel">El 0 / 5</span><span id="rpsScoreLabel">Berkay 0 · 0 Eylül</span></div>
+                                <div class="rps-choices" id="liveRpsChoices"></div>
+                                <div class="who-reveal hidden" id="liveRpsReveal"></div>
+                                <button type="button" class="primary next-button hidden" id="liveRpsNext">Sonraki el</button>
+                                <div class="live-game-status" id="liveRpsStatus">Ortak oda bağlanınca maçı başlatın.</div>
+                            </div>
+                        </section>
+
+                        <!-- Hafıza Düellosu: Eşleşme bulan aynı oyuncu tekrar oynar. -->
+                        <section class="live-mini-game" id="liveMiniMemory">
+                            <div class="live-game-shell">
+                                <div class="live-game-heading"><div><h4>Hafıza Düellosu</h4><p>Sıran gelince iki kart aç. Eşi bulursan puanı alır ve yeniden oynarsın.</p></div><button type="button" class="primary" id="startLiveMemory" disabled>Kartları karıştır</button></div>
+                                <div class="duel-scoreline"><span id="memoryTurnLabel">Sıra bekleniyor</span><span id="memoryScoreLabel">Berkay 0 · 0 Eylül</span></div>
+                                <div class="memory-duel-board" id="liveMemoryBoard" aria-label="Canlı hafıza kartları"></div>
+                                <button type="button" class="primary next-button hidden" id="liveMemoryContinue">Kartları kapat ve devam et</button>
+                                <div class="live-game-status" id="liveMemoryStatus">Ortak oda bağlanınca kartları karıştırın.</div>
+                            </div>
+                        </section>
+
+                        <!-- Amiral Battı: Gemiler otomatik yerleşir; iki telefonda rakip filosu gizli tutulur. -->
+                        <section class="live-mini-game" id="liveMiniBattle">
+                            <div class="live-game-shell">
+                                <div class="live-game-heading"><div><h4>Amiral Battı</h4><p>Filolar otomatik yerleşir. Sıran gelince rakibin denizinde bir kareye ateş et.</p></div><button type="button" class="primary" id="startLiveBattle" disabled>Yeni filo kur</button></div>
+                                <div class="battle-layout">
+                                    <div class="battle-panel"><h5>Benim filom</h5><div class="battle-board" id="liveBattleOwn"></div></div>
+                                    <div class="battle-panel"><h5>Rakip denizi</h5><div class="battle-board" id="liveBattleTarget"></div></div>
+                                </div>
+                                <div class="live-game-status" id="liveBattleStatus">Ortak oda bağlanınca filoları kurun.</div>
+                            </div>
+                        </section>
+
+                        <!-- Kelime Avı: İpucu ortak, harfler karışık; doğru cevabı ilk yazan puanı alır. -->
+                        <section class="live-mini-game" id="liveMiniWordrace">
+                            <div class="live-game-shell">
+                                <div class="live-game-heading"><div><h4>Kelime Avı</h4><p>Karışık harfleri ve ipucunu çöz. On tur sonunda en çok kelimeyi bulan kazanır.</p></div><button type="button" class="primary" id="startLiveWordrace" disabled>10 kelimelik yarış</button></div>
+                                <div class="word-race-card">
+                                    <div class="duel-scoreline"><span id="wordRaceRound">Tur 0 / 10</span><span id="wordRaceScore">Berkay 0 · 0 Eylül</span></div>
+                                    <div class="word-race-scramble" id="wordRaceScramble">HAZIR</div>
+                                    <p class="word-race-hint" id="wordRaceHint">Yarışı başlatınca ipucu burada görünür.</p>
+                                    <form class="word-race-form" id="wordRaceForm"><input type="text" id="wordRaceInput" maxlength="30" placeholder="Cevabını yaz" autocomplete="off"><button type="submit" class="primary">Gönder</button></form>
+                                    <div class="word-attempts" id="wordRaceAttempts"></div>
+                                    <div class="who-reveal hidden" id="wordRaceReveal"></div>
+                                    <button type="button" class="primary next-button hidden" id="wordRaceNext">Sonraki kelime</button>
+                                </div>
+                                <div class="live-game-status" id="liveWordraceStatus">Ortak oda bağlanınca kelime yarışını başlatın.</div>
                             </div>
                         </section>
                     </div>
@@ -5375,6 +5541,172 @@
             { q: "İkinizin ilişkisini en iyi hangi kelime anlatır?", options: ["Tatlı", "Komik", "Deli dolu", "Kocaman sevgi"] }
         ];
 
+        /* Kategorili ek havuz: bir turda kullanılan sorular havuz bitmeden yeniden gelmez. */
+        const extraTogetherQuestions = {
+            gunluk: [
+                ["Bir pazar sabahı ilk planınız ne olur?", ["Geç kahvaltı", "Sahilde yürüyüş", "Dizi maratonu", "Yeniden uyumak"]],
+                ["Evde görev paylaşımında hangisini seçersiniz?", ["Yemek", "Bulaşık", "Temizlik", "Alışveriş"]],
+                ["Birlikte en çok hangi saatte konuşmak güzel?", ["Sabah", "Öğle", "Akşam", "Gece"]],
+                ["Yolculukta müziği kim seçsin?", ["Berkay", "Eylül", "Sırayla", "Petito"]],
+                ["Buluşmada en çok neyin fotoğrafını çekersiniz?", ["Birbirimizi", "Yemekleri", "Manzarayı", "Petito'yu"]],
+                ["Ortak alışverişte ilk reyon hangisi?", ["Atıştırmalık", "Kıyafet", "Teknoloji", "Ev eşyası"]],
+                ["Yağmurlu gün planı hangisi?", ["Film", "Kahve", "Yağmurda yürümek", "Oyun"]],
+                ["Birlikte öğrenilecek ilk şey ne olsun?", ["Yemek", "Dans", "Yeni dil", "Fotoğraf"]],
+                ["Aynı evde en çok hangi köşe kullanılır?", ["Mutfak", "Koltuk", "Balkon", "Oyun masası"]],
+                ["Uzun telefon konuşmasında en çok ne anlatılır?", ["Günün özeti", "Gelecek planı", "Dedikodu", "Saçma şeyler"]]
+            ],
+            romantik: [
+                ["Berkay'dan Eylül'e en güzel sürpriz hangisi olur?", ["Ansızın gelmek", "El yazısı mektup", "Petito hediyesi", "Özel bir akşam"]],
+                ["Kavuştuğunuz an ilk ne yaparsınız?", ["Uzun sarılmak", "Öpüşmek", "Gülmek", "Hepsi birden"]],
+                ["İkinizin şarkısı nasıl olmalı?", ["Yavaş", "Neşeli", "Biraz deli", "Sadece bize özel"]],
+                ["En romantik manzara hangisi?", ["Gün batımı", "Gece İstanbul", "Gelibolu sahili", "Yağmurlu pencere"]],
+                ["Eylül'ün Berkay'da en sevdiği şey ne olabilir?", ["Gülüşü", "İlgisi", "Koruması", "Komikliği"]],
+                ["Berkay'ın Eylül'de en sevdiği şey ne olabilir?", ["Gülüşü", "Bakışı", "Sesi", "Her şeyi"]],
+                ["Uzakta sevildiğini en çok ne hissettirir?", ["Günaydın mesajı", "Ansızın arama", "Uzun mesaj", "Küçük sürpriz"]],
+                ["Birlikte yaşlanınca en çok ne yaparsınız?", ["Gezmek", "Eski anıları anlatmak", "Petito'yu anmak", "Hâlâ oyun oynamak"]],
+                ["İlk ortak evcil dostunuz ne olsun?", ["Kedi", "Köpek", "Panda mümkünse", "Petito yeter"]],
+                ["Özel gün dışında hediye almak nasıl hissettirir?", ["Çok romantik", "Şaşırtıcı", "Utandırıcı", "Aşırı tatlı"]],
+                ["Bir mektubun son cümlesi hangisi olsun?", ["İyi ki varsın", "Seni hep seveceğim", "Yakında sarılacağım", "Berkay seni öpüyor"]],
+                ["Birlikte izlenecek gün batımında ne içersiniz?", ["Kahve", "Çay", "Soğuk içecek", "Birbirimizi yeriz"]],
+                ["Aşkınızı bir mevsim anlatsa hangisi olur?", ["İlkbahar", "Yaz", "Sonbahar", "Kış"]],
+                ["En güzel çift fotoğrafı nerede çekilir?", ["Sahilde", "Köprüde", "Evde", "Motorun yanında"]],
+                ["Buluşma biterken en zor şey ne?", ["Vedalaşmak", "Son sarılma", "Yola çıkmak", "Eve varınca özlemek"]],
+                ["Eylül üzgünken Berkay ne yapsın?", ["Dinlesin", "Sarılıp sussun", "Güldürsün", "Hepsini yapsın"]],
+                ["Berkay yorulunca Eylül ne yapsın?", ["Tatlı konuşsun", "Dinlendirsin", "Cesaret versin", "Yanında olsun"]],
+                ["İlişkinizde saklanacak en değerli şey ne?", ["Mesajlar", "Fotoğraflar", "Hediyeler", "Bütün anılar"]],
+                ["Birlikte dilek tutacağınız yer neresi?", ["Yıldız altında", "Deniz kenarı", "Köprü üstü", "Evimizin balkonu"]],
+                ["Bugün tek cümle söyleme hakkınız olsa hangisi?", ["Seni seviyorum", "Seni özledim", "İyi ki benimsin", "Hemen gel"]]
+            ],
+            komik: [
+                ["Petito gece gizlice ne yapıyordur?", ["Bambu siparişi", "Dans", "Telefon kurcalamak", "Bizi dinlemek"]],
+                ["Biriniz uzaylı çıksa hangisi daha olası?", ["Berkay", "Eylül", "Petito", "İkiniz de"]],
+                ["Evde hayalet görseniz ilk tepki ne olur?", ["Kaçmak", "Video çekmek", "Konuşmaya çalışmak", "Petito'yu öne sürmek"]],
+                ["En saçma tartışma konusu hangisi olabilir?", ["Yorgan", "Son lokma", "Mesaja geç cevap", "Kumanda"]],
+                ["Birlikte yarışmaya katılsanız hangisi olur?", ["Yemek", "Bilgi", "Dans", "Kim daha çok güler"]],
+                ["Petito'nun gizli mesleği ne?", ["Casus", "Aşçı", "İlişki terapisti", "Bambu tüccarı"]],
+                ["Berkay bir gün panda olsa Eylül ne yapar?", ["Eve alır", "Bambu verir", "Fotoğraf çeker", "Sıkıştırır"]],
+                ["Eylül görünmez olsa ilk ne yapar?", ["Berkay'ı korkutur", "Bedava gezer", "Petito'yu izler", "Uyur"]],
+                ["Telefonunuz konuşsa en çok neye şikâyet eder?", ["Çok arama", "Çok mesaj", "Şarj", "Ekran görüntüsü"]],
+                ["Birinizin kahkahası zil sesi olsa kiminki olur?", ["Berkay", "Eylül", "İkisi karışık", "Petito'nun sesi"]],
+                ["Zombi istilasında ilk alınacak eşya ne?", ["Yiyecek", "Telefon", "Petito", "Yastık"]],
+                ["Yanlışlıkla aynı kıyafeti giyerseniz ne yaparsınız?", ["Fotoğraf", "Birimiz değişir", "Gururla gezeriz", "Petito'yu da giydiririz"]],
+                ["Birlikte en kötü söyleyeceğiniz şarkı türü?", ["Rap", "Opera", "Arabesk", "Çocuk şarkısı"]],
+                ["Kim uykusunda daha komik konuşur?", ["Berkay", "Eylül", "İkimiz", "Kimse itiraf etmez"]],
+                ["Petito düğününüzde ne görev alır?", ["Yüzük taşır", "Dans eder", "Pasta yer", "Kaçar"]],
+                ["Bir günlüğüne beden değiştirseniz ilk ne yaparsınız?", ["Aynaya bakmak", "Taklit etmek", "Şaka yapmak", "Paniklemek"]],
+                ["En komik çift lakabınız hangisi olur?", ["Panda ailesi", "Tripçiler", "Uzak mesafe çetesi", "Bambu ekibi"]],
+                ["Evinizde yasaklanacak şey hangisi?", ["Trip", "Son lokmayı yemek", "Kumandayı saklamak", "Petito'yu uyandırmak"]],
+                ["Kaybeden hangi cezayı yapsın?", ["Şarkı söylesin", "Komik fotoğraf atsın", "İltifat etsin", "Petito taklidi yapsın"]],
+                ["Biriniz robot olsa şarj komutu ne olur?", ["Sarıl", "Öp", "Yemek ver", "Uyut"]]
+            ],
+            derin: [
+                ["Bir ilişkide en önemli temel hangisi?", ["Güven", "İletişim", "Sadakat", "Hepsi"]],
+                ["Kendinizi en güvende ne zaman hissedersiniz?", ["Konuşurken", "Sarılırken", "Sorun çözerken", "Sessizce yan yanayken"]],
+                ["Gelecekte birlikte en çok neyi başarmak istersiniz?", ["Ortak ev", "Dünya gezisi", "Mutlu aile", "Kendi hayalimiz"]],
+                ["Tartışmada en çok ne iyileştirir?", ["Dinlenmek", "Özür", "Zaman vermek", "Sarılmak"]],
+                ["Sevildiğinizi en çok nasıl anlarsınız?", ["Sözlerden", "Davranışlardan", "Zaman ayırmaktan", "Küçük ayrıntılardan"]],
+                ["Birbirinize vereceğiniz en büyük söz ne?", ["Dürüstlük", "Yanında olmak", "Vazgeçmemek", "Birlikte büyümek"]],
+                ["Uzak mesafe size en çok ne öğretti?", ["Sabır", "Güven", "Özlemek", "Kıymet bilmek"]],
+                ["Geçmişten hangi anı yeniden yaşamak isterdiniz?", ["İlk konuşma", "İlk buluşma", "İlk sarılma", "En çok güldüğümüz gün"]],
+                ["Zor bir yılda sizi ayakta tutacak şey ne?", ["Birbirimiz", "Aile", "Hayaller", "Umut"]],
+                ["Ortak geleceğinizin tek kelimesi ne olsun?", ["Huzur", "Macera", "Sevgi", "Biz"]],
+                ["Birbirinizden öğrendiğiniz en değerli şey?", ["Sabır", "Cesaret", "Şefkat", "Kendim olmak"]],
+                ["Kırıldığınızda karşı taraftan ne beklersiniz?", ["Anlamasını", "Özür dilemesini", "Dinlemesini", "Tekrar etmemesini"]],
+                ["İlişkinizi daha güçlü yapan zorluk ne?", ["Mesafe", "Zaman", "Tartışmalar", "Özlem"]],
+                ["Hayat çok yoğunken bağınızı nasıl korursunuz?", ["Kısa aramalar", "Planlı zaman", "Günlük mesaj", "Küçük sürpriz"]],
+                ["Birlikte değiştirmek istediğiniz alışkanlık ne?", ["Geç uyumak", "Ertelemek", "Fazla düşünmek", "Trip atmak"]],
+                ["İkinizin evi nasıl hissettirsin?", ["Güvenli", "Neşeli", "Sakin", "Hep canlı"]],
+                ["En büyük ortak hayalinize ilk adım ne?", ["Plan yapmak", "Para biriktirmek", "Tarih koymak", "Cesaret etmek"]],
+                ["Birbirinize daha çok sormanız gereken soru?", ["Nasılsın gerçekten?", "Ne hayal ediyorsun?", "Sana nasıl yardım edeyim?", "Bugün neye güldün?"]],
+                ["Yıllar sonra bugünü neyle hatırlarsınız?", ["Mesafeyle", "Oyunlarımızla", "Petito'yla", "Çok sevmemizle"]],
+                ["İlişkinizde büyütmek istediğiniz duygu?", ["Güven", "Neşe", "Huzur", "Heyecan"]]
+            ]
+        };
+        Object.entries(extraTogetherQuestions).forEach(([category, questions]) => questions.forEach(([q, options]) => togetherQuestionBank.push({ category, q, options })));
+
+        /* 20 soruluk iki tur arka arkaya oynansa bile tekrar oluşmaması için ikinci büyük paket. */
+        const moreTogetherQuestions = {
+            gunluk: [
+                ["Ortak çalma listenizin ilk şarkısı nasıl olsun?", ["Romantik", "Hareketli", "Nostaljik", "Komik"]],
+                ["Birlikte spor yapsanız hangisini seçersiniz?", ["Yürüyüş", "Bisiklet", "Yüzme", "Dans"]],
+                ["Gece acıkınca ilk sipariş ne olur?", ["Tost", "Pizza", "Tatlı", "Makarna"]],
+                ["Ortak takvimde en önemli gün hangisi?", ["İlk konuşma", "İlk buluşma", "Doğum günleri", "Her kavuşma"]],
+                ["Evin duvar rengi ne olsun?", ["Beyaz", "Lila", "Mavi", "Sıcak tonlar"]],
+                ["Hafta sonu telefonu ne kadar kullanırsınız?", ["Çok az", "Fotoğraf için", "Oyun için", "Elimizden düşmez"]],
+                ["Birlikte yapılacak ilk tarif hangisi?", ["Makarna", "Pizza", "Pasta", "Kahvaltı"]],
+                ["Uzun yolda mola sebebiniz ne olur?", ["Kahve", "Manzara", "Fotoğraf", "Acıkmak"]],
+                ["Ortak bir hobi seçseniz hangisi?", ["Resim", "Kamp", "Puzzle", "Bahçe"]],
+                ["Evde müzik açılınca ne yaparsınız?", ["Dans", "Eşlik", "Dinlemek", "Petito'yu oynatmak"]]
+            ],
+            romantik: [
+                ["Birlikte ilk yıldız kaymasında ne dilersiniz?", ["Aynı şehir", "Sağlık", "Ortak ev", "Hep biz"]],
+                ["Eylül'e özel bir çiçek seçilse hangisi?", ["Papatya", "Gül", "Lale", "Lavanta"]],
+                ["Berkay'a özel bir sevgi sözü hangisi?", ["Güvenli limanım", "En güzel tesadüfüm", "Koca bebeğim", "Evimsin"]],
+                ["Birlikte uyandığınız ilk sabah nasıl başlasın?", ["Sarılma", "Kahvaltı", "Müzik", "Biraz daha uyku"]],
+                ["Gelecekteki size hangi notu bırakırsınız?", ["Bunu başardık", "Hâlâ çok seviyoruz", "Petito bizimle", "İyi ki vazgeçmedik"]],
+                ["İkinizi temsil eden takı hangisi?", ["Yüzük", "Kolye", "Bileklik", "Saat"]],
+                ["Ansızın kapıda beliren kim olsun?", ["Berkay", "Eylül", "İkimiz aynı anda", "Petito kargoyla"]],
+                ["Kış gecesi romantik plan hangisi?", ["Battaniye ve film", "Gece yürüyüşü", "Sıcak çikolata", "Uzun sohbet"]],
+                ["Yaz akşamı romantik plan hangisi?", ["Sahilde oturmak", "Motor gezisi", "Dondurma", "Yıldızları izlemek"]],
+                ["Birlikte dans edeceğiniz yer neresi?", ["Evde", "Sahilde", "Düğünde", "Yağmur altında"]],
+                ["Berkay Eylül'e her gün ne hatırlatsın?", ["Çok güzel olduğunu", "Sevildiğini", "Güçlü olduğunu", "Yanında olduğunu"]],
+                ["Eylül Berkay'a her gün ne hatırlatsın?", ["Değerli olduğunu", "Özlendiğini", "Güvenildiğini", "Sevildiğini"]],
+                ["Ortak anı kutunuzda ilk ne saklanır?", ["Bilet", "Fotoğraf", "Mektup", "Küçük hediye"]],
+                ["İkinizin kokusu hangi şeyi hatırlatsın?", ["Deniz", "Kahve", "Yağmur", "Temiz çarşaf"]],
+                ["Bir gün tamamen size ayrılsa ne yaparsınız?", ["Telefonları kapatırız", "Gezeriz", "Evde kalırız", "Her şeyi yaparız"]],
+                ["En tatlı günaydın şekli hangisi?", ["Ses kaydı", "Uzun mesaj", "Fotoğraf", "Arayarak"]],
+                ["En huzurlu iyi geceler şekli hangisi?", ["Telefonda uyumak", "Ses kaydı", "Kısa mesaj", "Görüntülü arama"]],
+                ["Birbirinizin elini ne zaman daha sıkı tutarsınız?", ["Kalabalıkta", "Üzgünken", "Yolculukta", "Her zaman"]],
+                ["Aşk filminizin adı ne olurdu?", ["Aynı Gökyüzü", "Gelibolu'dan İstanbul'a", "Petito Şahit", "Uzak Ama Yanımda"]],
+                ["Bugünün romantik görevi hangisi olsun?", ["On iltifat", "Eski fotoğraf", "Gelecek planı", "Uzun bir mektup"]]
+            ],
+            komik: [
+                ["Petito internet geçmişini silse ne aramıştır?", ["Ucuz bambu", "Panda dansı", "Nasıl ünlü olunur", "Berkay Eylül kavgası"]],
+                ["Berkay yemek olsa hangisi olur?", ["Acılı dürüm", "Hamburger", "Künefe", "Karışık pizza"]],
+                ["Eylül yemek olsa hangisi olur?", ["Çilekli pasta", "Mantı", "Dondurma", "Tatlı ama acı biber"]],
+                ["Petito sizi mahkemeye verse suçunuz ne?", ["Az bambu", "Fazla kıyafet", "Uyutmamak", "Çok öpmek"]],
+                ["Birlikte banka soysanız kim yakalanır?", ["Berkay", "Eylül", "İkimiz", "Petito ihbar eder"]],
+                ["Evinizde konuşan eşya hangisi olsun?", ["Buzdolabı", "Yatak", "Ayna", "Kumanda"]],
+                ["Biriniz çizgi film karakteri olsa hangisi?", ["Kahraman", "Kötü ama tatlı", "Sakar yardımcı", "Uyuyan karakter"]],
+                ["Petito'nun ilk söylediği kötü söz ne olur?", ["Bambu nerede", "Yeter artık", "Berkay yapma", "Eylül beni kurtar"]],
+                ["Buluşmada pantolon yırtılsa ne yaparsınız?", ["Güleriz", "Kaçarız", "Fotoğraf çekeriz", "Montla kapatırız"]],
+                ["Yanlış kişiye aşk mesajı gitse ilk tepki?", ["Telefonu kapatmak", "Açıklamak", "Gülmek", "Ülke değiştirmek"]],
+                ["İkiniz korsan olsanız geminin adı ne?", ["Mor Bela", "Petito", "Trip Gemisi", "Aşk-ı Bambu"]],
+                ["Düğünde müzik kesilse kim şarkı söyler?", ["Berkay", "Eylül", "Misafirler", "Petito"]],
+                ["Petito sizinle konuşurken en çok ne der?", ["Sakin olun", "Beni karıştırmayın", "Bambu verin", "Yine mi oyun"]],
+                ["Birlikte reklam çekseniz ürün ne olur?", ["Bambu", "Telefon şarjı", "Sarılma yastığı", "Trip önleyici"]],
+                ["Eylül Berkay'ı susturmak için ne yapar?", ["Öper", "Yemek verir", "Bakış atar", "Petito'yu yollar"]],
+                ["Berkay Eylül'ün gönlünü nasıl alır?", ["Öper", "Yemek söyler", "Komik video", "Petito'yu giydirir"]],
+                ["Bir gün boyunca tek kelime söyleyeceksiniz, hangisi?", ["Aşkım", "Yemek", "Neden", "Panda"]],
+                ["Çift kostümünüz ne olsun?", ["Panda-bambu", "Polis-hırsız", "Tuz-biber", "Şarj aleti-telefon"]],
+                ["Evin kapı zili hangi ses olsun?", ["Petito gülüşü", "Berkay seni seviyor", "Eylül kapıyı aç", "Bambu geldi"]],
+                ["Oyunda kaybeden en komik ne yapsın?", ["Panda yürüyüşü", "Aşk şiiri", "Çocuk şarkısı", "Komik filtre"]]
+            ],
+            derin: [
+                ["Birbirinizin hangi yönünü daha iyi anlamak istersiniz?", ["Korkularını", "Hayallerini", "Sessizliğini", "Geçmişini"]],
+                ["İyi bir özrün içinde ne olmalı?", ["Sorumluluk", "Pişmanlık", "Değişim", "Hepsi"]],
+                ["Zor kararları nasıl almak istersiniz?", ["Birlikte konuşarak", "Zaman tanıyarak", "Artı eksi yaparak", "Kalbimizi dinleyerek"]],
+                ["Birbirinizin sınırlarına nasıl saygı gösterirsiniz?", ["Sorarak", "Dinleyerek", "Alan tanıyarak", "Hepsi"]],
+                ["Güven kaybolsa ilk onarım adımı ne olur?", ["Dürüst konuşma", "Zaman", "Tutarlı davranış", "Yardım almak"]],
+                ["Birlikte büyümek sizin için ne demek?", ["Hata öğrenmek", "Hayal kurmak", "Birbirini desteklemek", "Değişimi kabul etmek"]],
+                ["Kötü bir günde hangi destek daha değerlidir?", ["Çözüm", "Dinlemek", "Sarılmak", "Yalnız bırakmak"]],
+                ["Mutlu bir ilişkinin günlük alışkanlığı ne?", ["Teşekkür", "Hal hatır sormak", "İltifat", "Birlikte gülmek"]],
+                ["Birlikte almak istediğiniz en cesur karar?", ["Taşınmak", "Uzun yolculuk", "Yeni başlangıç", "Ortak proje"]],
+                ["İlişkinizde hangi korkuyu küçültmek istersiniz?", ["Kaybetmek", "Yanlış anlaşılmak", "Mesafe", "Gelecek"]],
+                ["Ailenizden ilişkinize taşımak istediğiniz değer?", ["Sadakat", "Dayanışma", "Neşe", "Saygı"]],
+                ["Ailenizden ilişkinize taşımak istemediğiniz şey?", ["Susmak", "Öfke", "Yargı", "Aşırı kontrol"]],
+                ["Başarıyı birlikte nasıl kutlamak istersiniz?", ["Yemek", "Gezi", "Küçük hediye", "Sadece sarılmak"]],
+                ["Biriniz değişirken diğerinin rolü ne olmalı?", ["Desteklemek", "Sabretmek", "Dürüst olmak", "Alan vermek"]],
+                ["Sevginin zor zamandaki hali hangisi?", ["Kalmak", "Dinlemek", "Emek vermek", "Affetmek"]],
+                ["Ortak hedefler neden önemlidir?", ["Yön verir", "Yakınlaştırır", "Umut verir", "Hepsi"]],
+                ["Kendiniz olmaya en çok ne yardım eder?", ["Kabul görmek", "Güven", "Yargılanmamak", "Cesaretlendirilmek"]],
+                ["İlişkinizde daha açık konuşmak istediğiniz konu?", ["Gelecek", "Para", "Aile", "Duygular"]],
+                ["Bir ömür boyu korumak istediğiniz küçük şey?", ["Günaydın mesajı", "Lakabımız", "Birlikte oyun", "Vedalaşma şeklimiz"]],
+                ["Birbirinize bugün hangi teşekkür borçlusunuz?", ["Yanımda olduğu için", "Beni dinlediği için", "Sabrettiği için", "Beni güldürdüğü için"]]
+            ]
+        };
+        Object.entries(moreTogetherQuestions).forEach(([category, questions]) => questions.forEach(([q, options]) => togetherQuestionBank.push({ category, q, options })));
+
         /* Her "Kim Daha?" maçında aşağıdaki geniş havuzdan 12 farklı soru gelir. */
         const whoMoreQuestionBank = [
             "Daha çok kıskanır?", "Daha çok trip atar?", "Önce özür diler?", "Daha çok özledim der?",
@@ -5402,8 +5734,37 @@
         const togetherDrawWords = [
             "Petito", "motor", "bambu", "Gelibolu", "İstanbul", "kalp", "kahve", "güneş",
             "şemsiye", "balon", "ev", "çiçek", "deniz", "yıldız", "otobüs", "kedi",
-            "pasta", "telefon", "yüzük", "bulut", "dondurma", "sandal", "martı", "köprü"
+            "pasta", "telefon", "yüzük", "bulut", "dondurma", "sandal", "martı", "köprü",
+            "gökkuşağı", "kelebek", "gemi", "tren", "uçak", "bisiklet", "şato", "taç",
+            "gözlük", "saat", "mum", "hediye", "çilek", "karpuz", "pizza", "hamburger",
+            "tavşan", "kaplumbağa", "balık", "kuş", "ağaç", "dağ", "volkan", "ay",
+            "roket", "robot", "hayalet", "şapka", "koltuk", "lamba", "anahtar", "gitar",
+            "davul", "kamera", "çanta", "ayakkabı", "diş fırçası", "kardan adam", "palyaço", "dönme dolap"
         ];
+
+        const togetherWordRaceBank = [
+            { word:"panda", hint:"Petito'nun türü" }, { word:"bambu", hint:"Petito'nun en sevdiği yiyecek" },
+            { word:"gelibolu", hint:"Berkay'ın yazlıkta olduğu yer" }, { word:"istanbul", hint:"Eylül'ün bulunduğu şehir" },
+            { word:"sevgi", hint:"Bu sitenin yapılma nedeni" }, { word:"sarılmak", hint:"Kavuşunca ilk yapılacak şey" },
+            { word:"gökkuşağı", hint:"Yağmurdan sonra renkli görüntü" }, { word:"kelebek", hint:"Renkli kanatlı küçük canlı" },
+            { word:"çikolata", hint:"Tatlı ve mutluluk veren yiyecek" }, { word:"macera", hint:"Heyecanlı yolculuk" },
+            { word:"öğretmen", hint:"Çocukların öğrenmesine yardım eder" }, { word:"oyuncak", hint:"Çocukların oyun aracı" },
+            { word:"gelişim", hint:"Zamanla büyüme ve ilerleme" }, { word:"duygu", hint:"Mutluluk, üzüntü ve şaşkınlık gibi" },
+            { word:"arkadaşlık", hint:"İki insan arasındaki güçlü bağ" }, { word:"lunapark", hint:"Dönme dolap ve eğlence yeri" },
+            { word:"fotoğraf", hint:"Bir anı görüntü olarak saklar" }, { word:"kahkaha", hint:"Çok gülerken çıkan ses" },
+            { word:"yıldız", hint:"Gece gökyüzünde parlar" }, { word:"deniz", hint:"Gelibolu kıyısında bolca var" },
+            { word:"motor", hint:"Berkay'ın sevdiği iki tekerli araç" }, { word:"köprü", hint:"İki yakayı birleştirir" },
+            { word:"dondurma", hint:"Yazın soğuk tatlı" }, { word:"papatya", hint:"Beyaz yapraklı çiçek" },
+            { word:"şemsiye", hint:"Yağmurda açılır" }, { word:"telefon", hint:"Uzakta konuşmayı sağlar" },
+            { word:"mutluluk", hint:"Petito iyi bakılınca bunu hisseder" }, { word:"hayal", hint:"Geleceğe dair güzel düşünce" },
+            { word:"sürpriz", hint:"Beklenmedik tatlı olay" }, { word:"öpücük", hint:"Berkay'ın Eylül'e göndermek istediği şey" },
+            { word:"baloncuk", hint:"Pop-it üzerinde patlatılır" }, { word:"hikaye", hint:"Sırayla cümle ekleyerek yazdığınız şey" },
+            { word:"günbatımı", hint:"Akşam gökyüzündeki renkli manzara" }, { word:"çocukluk", hint:"Yetişkinlikten önceki dönem" },
+            { word:"paylaşmak", hint:"Bir şeyi birlikte kullanmak" }, { word:"merak", hint:"Yeni bir şeyi öğrenme isteği" },
+            { word:"yaratıcılık", hint:"Yeni fikirler üretme gücü" }, { word:"hatıra", hint:"Geçmişten saklanan güzel an" },
+            { word:"yolculuk", hint:"Bir yerden başka yere gitme" }, { word:"beraber", hint:"Ayrı değil, aynı anda" }
+        ];
+        const togetherMemorySymbols = ["🐼", "🎋", "💜", "🌙", "⭐", "🍓", "🎈", "🌸"];
 
         const togetherStoryPrompts = [
             "Bir sabah Petito, Gelibolu'dan İstanbul'a giden gizli bir bambu treni buldu...",
@@ -5423,7 +5784,7 @@
         const togetherChatEmojis = ["💜", "❤️", "😘", "🥰", "🫂", "🐼", "🎋", "😂", "🙄", "🥺", "💩", "✨"];
 
         function createWhoMoreState() {
-            return { active: false, finished: false, order: [], index: 0, votes: { berkay: null, eylul: null }, revealed: false, agreements: 0, stats: { berkay: 0, eylul: 0, both: 0 } };
+            return { active: false, finished: false, order: [], used: [], index: 0, votes: { berkay: null, eylul: null }, revealed: false, agreements: 0, stats: { berkay: 0, eylul: 0, both: 0 } };
         }
 
         function createMathDuelState() {
@@ -5438,7 +5799,11 @@
                 connect: { active: false, board: Array(42).fill(null), turn: "berkay", winner: null, tie: false },
                 chain: { active: false, words: [], turn: "berkay", winner: null, message: "Zincir henüz başlamadı." },
                 reflex: { status: "idle", readyAt: 0, reactions: { berkay: null, eylul: null }, winner: null },
-                math: createMathDuelState()
+                math: createMathDuelState(),
+                rps: { active:false, finished:false, round:0, total:5, choices:{ berkay:null, eylul:null }, revealed:false, scores:{ berkay:0, eylul:0 }, winner:null, awarded:false },
+                memory: { active:false, cards:[], flipped:[], matched:[], turn:"berkay", resolved:false, scores:{ berkay:0, eylul:0 }, winner:null, tie:false, awarded:false },
+                battle: { active:false, boards:{ berkay:{ ships:[] }, eylul:{ ships:[] } }, shots:{ berkay:[], eylul:[] }, turn:"berkay", winner:null },
+                wordrace: { active:false, finished:false, round:0, total:10, order:[], used:[], scrambled:"", attempts:[], revealed:false, scores:{ berkay:0, eylul:0 }, winner:null, awarded:false }
             };
         }
 
@@ -5446,9 +5811,9 @@
             return {
                 version: 2,
                 players: { berkay: false, eylul: false },
-                quiz: { active: false, finished: false, order: [], index: 0, answers: { berkay: null, eylul: null }, revealed: false, matches: 0 },
+                quiz: { active: false, finished: false, order: [], used: [], category:"all", length:20, index: 0, answers: { berkay: null, eylul: null }, revealed: false, matches: 0 },
                 who: createWhoMoreState(),
-                drawing: { segments: [], scores: { berkay: 0, eylul: 0 }, game: { active: false, drawer: null, wordIndex: null, guesses: [], winner: null } },
+                drawing: { segments: [], redoSegments: [], usedWords: [], scores: { berkay: 0, eylul: 0 }, game: { active: false, drawer: null, wordIndex: null, guesses: [], winner: null } },
                 story: { promptIndex: null, lines: [], turn: "berkay" },
                 chat: { messages: [] },
                 mini: createTogetherMiniState()
@@ -5460,7 +5825,19 @@
             if (!incoming || typeof incoming !== "object") return createTogetherState();
             const fallback = createTogetherState();
             incoming.players = { ...fallback.players, ...(incoming.players || {}) };
+            incoming.quiz = incoming.quiz || fallback.quiz;
+            incoming.quiz.used = Array.isArray(incoming.quiz.used) ? incoming.quiz.used : [];
+            incoming.quiz.category = incoming.quiz.category || "all";
+            incoming.quiz.length = Number(incoming.quiz.length) || 20;
             incoming.who = incoming.who || createWhoMoreState();
+            incoming.who.used = Array.isArray(incoming.who.used) ? incoming.who.used : [];
+            incoming.drawing = incoming.drawing || fallback.drawing;
+            incoming.drawing.segments = Array.isArray(incoming.drawing.segments) ? incoming.drawing.segments : [];
+            incoming.drawing.redoSegments = Array.isArray(incoming.drawing.redoSegments) ? incoming.drawing.redoSegments : [];
+            incoming.drawing.usedWords = Array.isArray(incoming.drawing.usedWords) ? incoming.drawing.usedWords : [];
+            incoming.drawing.scores = { ...fallback.drawing.scores, ...(incoming.drawing.scores || {}) };
+            incoming.drawing.game = incoming.drawing.game || fallback.drawing.game;
+            incoming.drawing.game.guesses = Array.isArray(incoming.drawing.game.guesses) ? incoming.drawing.game.guesses : [];
             incoming.chat = incoming.chat || { messages: [] };
             incoming.mini = incoming.mini || createTogetherMiniState();
             incoming.mini.scores = { ...fallback.mini.scores, ...(incoming.mini.scores || {}) };
@@ -5469,6 +5846,10 @@
             incoming.mini.chain = incoming.mini.chain || fallback.mini.chain;
             incoming.mini.reflex = incoming.mini.reflex || fallback.mini.reflex;
             incoming.mini.math = incoming.mini.math || fallback.mini.math;
+            incoming.mini.rps = incoming.mini.rps || fallback.mini.rps;
+            incoming.mini.memory = incoming.mini.memory || fallback.mini.memory;
+            incoming.mini.battle = incoming.mini.battle || fallback.mini.battle;
+            incoming.mini.wordrace = incoming.mini.wordrace || fallback.mini.wordrace;
             incoming.version = 2;
             return incoming;
         }
@@ -5483,8 +5864,14 @@
         let togetherActiveTab = "quiz";
         let togetherState = createTogetherState();
         let togetherDrawColor = "#252338";
+        let togetherDrawTool = "pencil";
         let togetherDrawingPointer = false;
         let togetherLastPoint = null;
+        let togetherShapeStart = null;
+        let togetherShapePreview = [];
+        let togetherStrokeId = null;
+        let togetherStrokeMoved = false;
+        let togetherGuessOverlayTimer = null;
         let togetherReflexReadyTimer = null;
         let togetherChatUnread = false;
 
@@ -5494,6 +5881,20 @@
             playPetSound("happy");
             if (navigator.vibrate) navigator.vibrate(35);
             renderTogetherTabs();
+        }
+
+        /* Tahmin yalnızca yan panelde kalmaz; çizen kişi tam ekrandayken de üstte belirir. */
+        function notifyTogetherDrawGuess(guess) {
+            if (!guess) return;
+            const overlay = $("#drawGuessOverlay");
+            overlay.textContent = `${togetherNames[guess.from] || "Oyuncu"}: ${guess.text}`;
+            overlay.classList.add("show");
+            clearTimeout(togetherGuessOverlayTimer);
+            togetherGuessOverlayTimer = setTimeout(() => overlay.classList.remove("show"), 3400);
+            if (guess.from !== togetherIdentity) {
+                showToast(`${togetherNames[guess.from]} tahmin etti: ${guess.text}`);
+                if (navigator.vibrate) navigator.vibrate([28, 35, 28]);
+            }
         }
 
         function setTogetherMessage(message, type = "Bilgi") {
@@ -5634,20 +6035,27 @@
             }
             if (packet.kind === "state" && !hostSide && packet.state) {
                 const previousLastId = togetherState.chat && togetherState.chat.messages.length ? togetherState.chat.messages.at(-1).id : null;
+                const previousGuessId = togetherState.drawing && togetherState.drawing.game.guesses.length ? togetherState.drawing.game.guesses.at(-1).id : null;
                 togetherState = upgradeTogetherState(packet.state);
                 const newest = togetherState.chat.messages.at(-1);
+                const newestGuess = togetherState.drawing.game.guesses.at(-1);
                 renderTogetherAll();
                 if (newest && newest.id !== previousLastId && newest.from !== togetherIdentity) notifyTogetherChatMessage(newest.from);
+                if (newestGuess && newestGuess.id !== previousGuessId) notifyTogetherDrawGuess(newestGuess);
                 return;
             }
             if (packet.kind === "action" && hostSide) {
                 /* Gönderen adı paketten değil, bağlantıya atanmış oyuncudan alınır. */
                 applyTogetherAction({ type: packet.type, payload: packet.payload || {}, from: togetherRemoteIdentity });
                 if (packet.type === "chatSend") notifyTogetherChatMessage(togetherRemoteIdentity);
+                if (packet.type === "drawGuess") notifyTogetherDrawGuess(togetherState.drawing.game.guesses.at(-1));
                 return;
             }
             if (packet.kind === "draw" && packet.segment) {
                 receiveTogetherSegment(packet.segment);
+            }
+            if (packet.kind === "drawBatch" && Array.isArray(packet.segments)) {
+                receiveTogetherSegments(packet.segments);
             }
         }
 
@@ -5756,6 +6164,43 @@
             return { text: `${left} ${operator} ${right}`, options, correct: options.indexOf(answer) };
         }
 
+        /* Aynı oda açık kaldığı sürece havuz tükenmeden aynı içerik ikinci kez seçilmez. */
+        function takeFreshTogetherIndices(pool, used, count) {
+            let available = pool.filter(index => !used.includes(index));
+            if (available.length < Math.min(count, pool.length)) {
+                used.length = 0;
+                available = [...pool];
+            }
+            const chosen = shuffle(available).slice(0, Math.min(count, available.length));
+            used.push(...chosen);
+            return chosen;
+        }
+
+        function scrambleTogetherWord(word) {
+            const letters = [...word.toLocaleUpperCase("tr-TR")];
+            let result = letters.join("");
+            for (let attempt = 0; attempt < 8 && result === letters.join(""); attempt++) result = shuffle(letters).join("");
+            return result;
+        }
+
+        /* 6x6 Amiral Battı filosu: 3, 2 ve 2 hücrelik üç gemi çakışmadan yerleşir. */
+        function createTogetherBattleFleet() {
+            const occupied = new Set();
+            [3,2,2].forEach(length => {
+                for (let attempt = 0; attempt < 200; attempt++) {
+                    const horizontal = Math.random() < .5;
+                    const row = Math.floor(Math.random() * (horizontal ? 6 : 7 - length));
+                    const column = Math.floor(Math.random() * (horizontal ? 7 - length : 6));
+                    const cells = Array.from({ length }, (_, offset) => (row + (horizontal ? 0 : offset)) * 6 + column + (horizontal ? offset : 0));
+                    if (cells.every(cell => !occupied.has(cell))) {
+                        cells.forEach(cell => occupied.add(cell));
+                        break;
+                    }
+                }
+            });
+            return [...occupied];
+        }
+
         function applyTogetherAction(action) {
             const { type, payload, from } = action;
             if (!togetherNames[from]) return;
@@ -5767,9 +6212,14 @@
             const mini = togetherState.mini;
 
             if (type === "quizStart") {
+                const category = ["all","gunluk","romantik","komik","derin"].includes(payload.category) ? payload.category : "all";
+                const length = [10,20].includes(Number(payload.length)) ? Number(payload.length) : 20;
+                const pool = togetherQuestionBank.map((question, index) => ({ question, index })).filter(item => category === "all" || (item.question.category || "gunluk") === category).map(item => item.index);
                 quiz.active = true;
                 quiz.finished = false;
-                quiz.order = shuffle(togetherQuestionBank.map((_, index) => index)).slice(0, 10);
+                quiz.category = category;
+                quiz.length = length;
+                quiz.order = takeFreshTogetherIndices(pool, quiz.used, length);
                 quiz.index = 0;
                 quiz.answers = { berkay: null, eylul: null };
                 quiz.revealed = false;
@@ -5799,9 +6249,12 @@
 
             /* Kim Daha: Oylar iki kişi de seçmeden açılmaz. */
             if (type === "whoStart") {
+                const previousUsed = togetherState.who.used || [];
+                const length = [12,24,36].includes(Number(payload.length)) ? Number(payload.length) : 24;
                 togetherState.who = createWhoMoreState();
+                togetherState.who.used = previousUsed;
                 togetherState.who.active = true;
-                togetherState.who.order = shuffle(whoMoreQuestionBank.map((_, index) => index)).slice(0, 12);
+                togetherState.who.order = takeFreshTogetherIndices(whoMoreQuestionBank.map((_, index) => index), togetherState.who.used, length);
             }
             if (type === "whoVote" && togetherState.who.active && !togetherState.who.revealed) {
                 const currentWho = togetherState.who;
@@ -5829,13 +6282,36 @@
             }
             if (type === "drawStart") {
                 drawing.segments = [];
-                drawing.game = { active: true, drawer: from, wordIndex: Math.floor(Math.random() * togetherDrawWords.length), guesses: [], winner: null };
+                drawing.redoSegments = [];
+                const [wordIndex] = takeFreshTogetherIndices(togetherDrawWords.map((_, index) => index), drawing.usedWords, 1);
+                drawing.game = { active: true, drawer: from, wordIndex, guesses: [], winner: null };
             }
-            if (type === "drawClear" && drawing.game.drawer === from) drawing.segments = [];
+            if (type === "drawClear" && drawing.game.drawer === from) {
+                drawing.segments = [];
+                drawing.redoSegments = [];
+            }
+            /* Geri alma tek bir çizgi hareketini veya tek seferde eklenen şekli birlikte kaldırır. */
+            if (type === "drawUndo" && drawing.game.drawer === from && drawing.segments.length) {
+                const last = drawing.segments.at(-1);
+                const strokeId = last.strokeId || `legacy-${drawing.segments.length - 1}`;
+                const removed = [];
+                while (drawing.segments.length) {
+                    const candidate = drawing.segments.at(-1);
+                    const candidateId = candidate.strokeId || `legacy-${drawing.segments.length - 1}`;
+                    if (candidateId !== strokeId) break;
+                    removed.unshift(drawing.segments.pop());
+                }
+                drawing.redoSegments.push(removed);
+                drawing.redoSegments = drawing.redoSegments.slice(-25);
+            }
+            if (type === "drawRedo" && drawing.game.drawer === from && drawing.redoSegments.length) {
+                const restored = drawing.redoSegments.pop();
+                drawing.segments.push(...restored);
+            }
             if (type === "drawGuess" && drawing.game.active && drawing.game.drawer !== from) {
                 const text = String(payload.text || "").trim().slice(0, 40);
                 if (text) {
-                    drawing.game.guesses.push({ from, text });
+                    drawing.game.guesses.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2,8)}`, from, text });
                     drawing.game.guesses = drawing.game.guesses.slice(-10);
                     if (normalizeTogetherText(text) === normalizeTogetherText(togetherDrawWords[drawing.game.wordIndex])) {
                         drawing.game.active = false;
@@ -5869,7 +6345,7 @@
             }
 
             /* Mini oyun seçimi iki telefonda da aynı paneli açar. */
-            if (type === "miniSelect" && ["xo", "connect", "chain", "reflex", "math"].includes(payload.game)) mini.selected = payload.game;
+            if (type === "miniSelect" && ["xo", "connect", "chain", "reflex", "math", "rps", "memory", "battle", "wordrace"].includes(payload.game)) mini.selected = payload.game;
 
             if (type === "xoStart") mini.xo = { active: true, board: Array(9).fill(null), turn: from, winner: null, tie: false };
             if (type === "xoMove" && mini.xo.active && mini.xo.turn === from) {
@@ -5982,6 +6458,114 @@
                     mini.math.revealed = false;
                 }
             }
+
+            /* Taş Kâğıt Makas: iki seçim tamamlanana kadar rakibin eli açılmaz. */
+            if (type === "rpsStart") mini.rps = { active:true, finished:false, round:0, total:5, choices:{ berkay:null, eylul:null }, revealed:false, scores:{ berkay:0, eylul:0 }, winner:null, awarded:false };
+            if (type === "rpsChoose" && mini.rps.active && !mini.rps.revealed && mini.rps.choices[from] === null) {
+                const choice = String(payload.choice || "");
+                if (["rock","paper","scissors"].includes(choice)) {
+                    mini.rps.choices[from] = choice;
+                    if (mini.rps.choices.berkay && mini.rps.choices.eylul) {
+                        mini.rps.revealed = true;
+                        const beats = { rock:"scissors", paper:"rock", scissors:"paper" };
+                        if (beats[mini.rps.choices.berkay] === mini.rps.choices.eylul) mini.rps.scores.berkay += 1;
+                        if (beats[mini.rps.choices.eylul] === mini.rps.choices.berkay) mini.rps.scores.eylul += 1;
+                    }
+                }
+            }
+            if (type === "rpsNext" && mini.rps.active && mini.rps.revealed) {
+                if (mini.rps.round + 1 >= mini.rps.total) {
+                    mini.rps.active = false;
+                    mini.rps.finished = true;
+                    mini.rps.winner = mini.rps.scores.berkay === mini.rps.scores.eylul ? null : mini.rps.scores.berkay > mini.rps.scores.eylul ? "berkay" : "eylul";
+                    if (mini.rps.winner && !mini.rps.awarded) { mini.scores[mini.rps.winner] += 1; mini.rps.awarded = true; }
+                } else {
+                    mini.rps.round += 1;
+                    mini.rps.choices = { berkay:null, eylul:null };
+                    mini.rps.revealed = false;
+                }
+            }
+
+            /* Hafıza Düellosu: eş bulan aynı oyuncuda kalır, bulamayan sırayı rakibe bırakır. */
+            if (type === "memoryStart") mini.memory = { active:true, cards:shuffle([...togetherMemorySymbols,...togetherMemorySymbols]), flipped:[], matched:[], turn:from, resolved:false, scores:{ berkay:0, eylul:0 }, winner:null, tie:false, awarded:false };
+            if (type === "memoryFlip" && mini.memory.active && mini.memory.turn === from && !mini.memory.resolved) {
+                const card = Number(payload.card);
+                if (Number.isInteger(card) && card >= 0 && card < 16 && !mini.memory.flipped.includes(card) && !mini.memory.matched.includes(card)) {
+                    mini.memory.flipped.push(card);
+                    if (mini.memory.flipped.length === 2) {
+                        const [first, second] = mini.memory.flipped;
+                        const matched = mini.memory.cards[first] === mini.memory.cards[second];
+                        if (matched) {
+                            mini.memory.matched.push(first, second);
+                            mini.memory.scores[from] += 1;
+                        } else mini.memory.turn = togetherOther(from);
+                        mini.memory.resolved = true;
+                        if (mini.memory.matched.length === 16) {
+                            mini.memory.active = false;
+                            mini.memory.tie = mini.memory.scores.berkay === mini.memory.scores.eylul;
+                            mini.memory.winner = mini.memory.tie ? null : mini.memory.scores.berkay > mini.memory.scores.eylul ? "berkay" : "eylul";
+                            if (mini.memory.winner && !mini.memory.awarded) { mini.scores[mini.memory.winner] += 1; mini.memory.awarded = true; }
+                        }
+                    }
+                }
+            }
+            if (type === "memoryContinue" && mini.memory.active && mini.memory.resolved) {
+                mini.memory.flipped = [];
+                mini.memory.resolved = false;
+            }
+
+            /* Amiral Battı: vurulan gemide sıra devam eder; ıskada rakibe geçer. */
+            if (type === "battleStart") mini.battle = { active:true, boards:{ berkay:{ ships:createTogetherBattleFleet() }, eylul:{ ships:createTogetherBattleFleet() } }, shots:{ berkay:[], eylul:[] }, turn:from, winner:null };
+            if (type === "battleShot" && mini.battle.active && mini.battle.turn === from) {
+                const cell = Number(payload.cell);
+                const target = togetherOther(from);
+                if (Number.isInteger(cell) && cell >= 0 && cell < 36 && !mini.battle.shots[from].includes(cell)) {
+                    mini.battle.shots[from].push(cell);
+                    const hit = mini.battle.boards[target].ships.includes(cell);
+                    const allHit = mini.battle.boards[target].ships.every(ship => mini.battle.shots[from].includes(ship));
+                    if (allHit) {
+                        mini.battle.active = false;
+                        mini.battle.winner = from;
+                        mini.scores[from] += 1;
+                    } else if (!hit) mini.battle.turn = target;
+                }
+            }
+
+            /* Kelime Avı: yanlış denemeler görünür, doğru cevabı ilk yazan tur puanını alır. */
+            if (type === "wordraceStart") {
+                const used = mini.wordrace.used || [];
+                const order = takeFreshTogetherIndices(togetherWordRaceBank.map((_, index) => index), used, 10);
+                mini.wordrace = { active:true, finished:false, round:0, total:order.length, order, used, scrambled:scrambleTogetherWord(togetherWordRaceBank[order[0]].word), attempts:[], revealed:false, scores:{ berkay:0, eylul:0 }, winner:null, awarded:false };
+            }
+            if (type === "wordraceGuess" && mini.wordrace.active && !mini.wordrace.revealed) {
+                const text = String(payload.text || "").trim().slice(0, 30);
+                if (text) {
+                    const answer = togetherWordRaceBank[mini.wordrace.order[mini.wordrace.round]].word;
+                    if (normalizeTogetherText(text) === normalizeTogetherText(answer)) {
+                        mini.wordrace.revealed = true;
+                        mini.wordrace.winner = from;
+                        mini.wordrace.scores[from] += 1;
+                    } else {
+                        mini.wordrace.attempts.push({ from, text });
+                        mini.wordrace.attempts = mini.wordrace.attempts.slice(-8);
+                    }
+                }
+            }
+            if (type === "wordraceNext" && mini.wordrace.active && mini.wordrace.revealed) {
+                if (mini.wordrace.round + 1 >= mini.wordrace.total) {
+                    mini.wordrace.active = false;
+                    mini.wordrace.finished = true;
+                    const winner = mini.wordrace.scores.berkay === mini.wordrace.scores.eylul ? null : mini.wordrace.scores.berkay > mini.wordrace.scores.eylul ? "berkay" : "eylul";
+                    mini.wordrace.winner = winner;
+                    if (winner && !mini.wordrace.awarded) { mini.scores[winner] += 1; mini.wordrace.awarded = true; }
+                } else {
+                    mini.wordrace.round += 1;
+                    mini.wordrace.attempts = [];
+                    mini.wordrace.revealed = false;
+                    mini.wordrace.winner = null;
+                    mini.wordrace.scrambled = scrambleTogetherWord(togetherWordRaceBank[mini.wordrace.order[mini.wordrace.round]].word);
+                }
+            }
             renderTogetherAll();
             sendTogetherState();
         }
@@ -6022,7 +6606,7 @@
             $("#togetherChatInput").disabled = !togetherConnected;
             $("#sendTogetherChat").disabled = !togetherConnected;
             $$("[data-chat-emoji]").forEach(button => button.disabled = !togetherConnected);
-            ["startLiveXo", "startLiveConnect", "startLiveChain", "startLiveReflex", "startLiveMath"].forEach(id => $(`#${id}`).disabled = !togetherConnected);
+            ["startLiveXo", "startLiveConnect", "startLiveChain", "startLiveReflex", "startLiveMath", "startLiveRps", "startLiveMemory", "startLiveBattle", "startLiveWordrace"].forEach(id => $(`#${id}`).disabled = !togetherConnected);
             $$("[data-live-mini]").forEach(button => button.disabled = !togetherConnected);
             $("#leaveTogetherRoom").classList.toggle("hidden", !togetherPeer);
         }
@@ -6045,10 +6629,14 @@
             const card = $("#togetherQuizCard");
             const result = $("#togetherQuizResult");
             waiting.classList.toggle("hidden", togetherConnected && (quiz.active || quiz.finished));
-            waiting.textContent = togetherConnected ? "İkiniz de hazırsanız 10 soruluk canlı testi başlatın." : "Canlı testi açmak için önce ortak odaya bağlanın.";
+            waiting.textContent = togetherConnected ? "Kategori ve tur uzunluğunu seçip canlı testi başlatın. Bitmiş sorular havuz tükenmeden tekrar gelmez." : "Canlı testi açmak için önce ortak odaya bağlanın.";
             card.classList.toggle("hidden", !quiz.active);
             result.classList.toggle("hidden", !quiz.finished);
-            $("#startTogetherQuiz").textContent = quiz.active ? "Testi yeniden başlat" : "10 soruluk testi başlat";
+            if (quiz.active || quiz.finished) {
+                $("#togetherQuizCategory").value = quiz.category;
+                $("#togetherQuizLength").value = String(quiz.length);
+            }
+            $("#startTogetherQuiz").textContent = quiz.active ? "Testi yeniden başlat" : `${$("#togetherQuizLength").value} soruluk testi başlat`;
             if (quiz.active) {
                 const question = togetherQuestionBank[quiz.order[quiz.index]];
                 $("#togetherQuizCounter").textContent = `${quiz.index + 1} / ${quiz.order.length}`;
@@ -6092,7 +6680,7 @@
             waiting.textContent = togetherConnected ? "İkiniz de hazırsanız 12 soruluk Kim Daha oyununu başlatın." : "Kim Daha oynamak için önce ortak odaya bağlanın.";
             card.classList.toggle("hidden", !who.active);
             result.classList.toggle("hidden", !who.finished);
-            $("#startWhoMore").textContent = who.active ? "Soruları yeniden karıştır" : "12 soruluk oyunu başlat";
+            $("#startWhoMore").textContent = who.active ? "Soruları yeniden karıştır" : `${$("#whoMoreLength").value} soruluk oyunu başlat`;
 
             if (who.active) {
                 $("#whoMoreCounter").textContent = `${who.index + 1} / ${who.order.length}`;
@@ -6137,8 +6725,8 @@
         }
 
         function drawTogetherSegment(segment, context = $("#togetherCanvas").getContext("2d")) {
-            context.strokeStyle = segment.color;
-            context.lineWidth = segment.size;
+            context.strokeStyle = segment.color || "#252338";
+            context.lineWidth = Math.max(1, Math.min(60, Number(segment.size) || 8));
             context.lineCap = "round";
             context.lineJoin = "round";
             context.beginPath();
@@ -6158,9 +6746,25 @@
 
         function receiveTogetherSegment(segment) {
             if (![segment.x1, segment.y1, segment.x2, segment.y2, segment.size].every(Number.isFinite)) return;
-            togetherState.drawing.segments.push(segment);
+            const cleanSegment = {
+                x1: Math.max(0, Math.min(900, segment.x1)),
+                y1: Math.max(0, Math.min(675, segment.y1)),
+                x2: Math.max(0, Math.min(900, segment.x2)),
+                y2: Math.max(0, Math.min(675, segment.y2)),
+                color: typeof segment.color === "string" ? segment.color.slice(0, 24) : "#252338",
+                size: Math.max(1, Math.min(60, segment.size)),
+                strokeId: typeof segment.strokeId === "string" ? segment.strokeId.slice(0, 60) : `legacy-${Date.now()}`
+            };
+            togetherState.drawing.redoSegments = [];
+            togetherState.drawing.segments.push(cleanSegment);
             if (togetherState.drawing.segments.length > 3500) togetherState.drawing.segments.shift();
-            drawTogetherSegment(segment);
+            drawTogetherSegment(cleanSegment);
+        }
+
+        /* Daire, kalp ve dikdörtgen tek paket halinde gönderilir; böylece iki telefonda şekil aynı anda belirir. */
+        function receiveTogetherSegments(segments) {
+            segments.slice(0, 140).forEach(receiveTogetherSegment);
+            redrawTogetherCanvas();
         }
 
         function renderTogetherDraw() {
@@ -6175,9 +6779,14 @@
             $("#drawGuessInput").disabled = !game.active || isDrawer;
             $("#drawGuessForm button").disabled = !game.active || isDrawer;
             $("#clearTogetherCanvas").disabled = !game.active || !isDrawer;
+            $("#undoTogetherCanvas").disabled = !game.active || !isDrawer || !drawing.segments.length;
+            $("#redoTogetherCanvas").disabled = !game.active || !isDrawer || !drawing.redoSegments.length;
+            $$("[data-draw-tool], [data-draw-color]").forEach(button => { button.disabled = !game.active || !isDrawer; });
+            $("#togetherBrushSize").disabled = !game.active || !isDrawer;
             $("#startDrawRound").textContent = game.active ? "Yeni çizme sırası bende" : "Çizme sırası bende";
             $("#drawGuessFeed").innerHTML = game.guesses.length ? game.guesses.map(guess => `<div class="guess-line"><strong>${togetherNames[guess.from]}:</strong> ${escapeTogetherHtml(guess.text)}</div>`).join("") : `<div class="guess-line">Henüz tahmin yok.</div>`;
             $("#drawGameStatus").textContent = game.winner ? `${togetherNames[game.winner]} doğru bildi! Yeni turu istediğiniz kişi başlatabilir.` : game.active ? (isDrawer ? "Kelimeyi yazmadan yalnızca çizerek anlat." : "Çizim canlı geliyor; tahminini aşağıya yaz.") : "Biriniz çizme sırasını alarak turu başlatabilir.";
+            requestAnimationFrame(() => { const feed = $("#drawGuessFeed"); feed.scrollTop = feed.scrollHeight; });
         }
 
         function escapeTogetherHtml(value) {
@@ -6318,18 +6927,104 @@
             }
         }
 
+        function renderLiveRps() {
+            const game = togetherState.mini.rps;
+            const choices = [
+                { value:"rock", icon:"✊", label:"Taş" },
+                { value:"paper", icon:"✋", label:"Kâğıt" },
+                { value:"scissors", icon:"✌️", label:"Makas" }
+            ];
+            $("#rpsRoundLabel").textContent = `El ${game.active || game.finished ? game.round + 1 : 0} / ${game.total}`;
+            $("#rpsScoreLabel").textContent = `Berkay ${game.scores.berkay} · ${game.scores.eylul} Eylül`;
+            $("#liveRpsChoices").innerHTML = choices.map(choice => `<button type="button" class="rps-choice ${game.choices[togetherIdentity] === choice.value ? "selected" : ""}" data-rps-choice="${choice.value}" ${!game.active || game.revealed || game.choices[togetherIdentity] ? "disabled" : ""}>${choice.icon}<span>${choice.label}</span></button>`).join("");
+            $$("[data-rps-choice]").forEach(button => button.addEventListener("click", () => dispatchTogetherAction("rpsChoose", { choice:button.dataset.rpsChoice })));
+            const reveal = $("#liveRpsReveal");
+            reveal.classList.toggle("hidden", !game.revealed);
+            if (game.revealed) {
+                const label = value => choices.find(choice => choice.value === value).label;
+                const same = game.choices.berkay === game.choices.eylul;
+                const handWinner = same ? null : ({ rock:"scissors", paper:"rock", scissors:"paper" })[game.choices.berkay] === game.choices.eylul ? "berkay" : "eylul";
+                reveal.innerHTML = `<strong>${same ? "Bu el berabere" : `${togetherNames[handWinner]} bu eli aldı`}</strong><span>Berkay: ${label(game.choices.berkay)} · Eylül: ${label(game.choices.eylul)}</span>`;
+            }
+            $("#liveRpsNext").classList.toggle("hidden", !game.revealed);
+            $("#liveRpsNext").textContent = game.round === game.total - 1 ? "Maç sonucunu gör" : "Sonraki el";
+            $("#liveRpsStatus").textContent = game.finished ? (game.winner ? `${togetherNames[game.winner]} maçı kazandı ve kupayı aldı.` : "Maç berabere; rövanş şart.") : game.active ? (game.choices[togetherIdentity] ? "Seçimin alındı; diğer oyuncu bekleniyor." : "Taş, kâğıt veya makası gizlice seç.") : "Ortak oda bağlanınca maçı başlatın.";
+        }
+
+        function renderLiveMemory() {
+            const game = togetherState.mini.memory;
+            const cards = game.cards.length ? game.cards : Array(16).fill("?");
+            $("#memoryTurnLabel").textContent = game.active ? `Sıra: ${togetherNames[game.turn]}` : game.winner ? `Kazanan: ${togetherNames[game.winner]}` : "Sıra bekleniyor";
+            $("#memoryScoreLabel").textContent = `Berkay ${game.scores.berkay} · ${game.scores.eylul} Eylül`;
+            $("#liveMemoryBoard").innerHTML = cards.map((symbol, index) => {
+                const matched = game.matched.includes(index);
+                const open = matched || game.flipped.includes(index);
+                const disabled = !game.active || game.turn !== togetherIdentity || game.resolved || open;
+                return `<button type="button" class="memory-duel-card ${open ? "open" : ""} ${matched ? "matched" : ""}" data-memory-card="${index}" ${disabled ? "disabled" : ""} aria-label="${index + 1}. hafıza kartı">${open ? symbol : "?"}</button>`;
+            }).join("");
+            $$("[data-memory-card]").forEach(button => button.addEventListener("click", () => dispatchTogetherAction("memoryFlip", { card:Number(button.dataset.memoryCard) })));
+            $("#liveMemoryContinue").classList.toggle("hidden", !game.active || !game.resolved);
+            $("#liveMemoryStatus").textContent = game.winner ? `${togetherNames[game.winner]} ${game.scores[game.winner]} çiftle kazandı ve kupayı aldı.` : game.tie ? "Bütün kartlar bitti; oyun berabere." : game.active ? (game.resolved ? "İki kart açıldı; gördükten sonra devam edin." : game.turn === togetherIdentity ? "Sıra sende; iki kart aç." : `${togetherNames[game.turn]} kart açıyor.`) : "Ortak oda bağlanınca kartları karıştırın.";
+        }
+
+        function renderLiveBattle() {
+            const game = togetherState.mini.battle;
+            const me = togetherIdentity || "berkay";
+            const opponent = togetherOther(me);
+            const ownShips = game.boards[me] ? game.boards[me].ships : [];
+            const targetShips = game.boards[opponent] ? game.boards[opponent].ships : [];
+            const incomingShots = game.shots[opponent] || [];
+            const myShots = game.shots[me] || [];
+            $("#liveBattleOwn").innerHTML = Array.from({ length:36 }, (_, cell) => {
+                const fired = incomingShots.includes(cell);
+                const ship = ownShips.includes(cell);
+                const stateClass = fired ? (ship ? "hit" : "miss") : ship ? "ship" : "";
+                return `<button type="button" class="battle-cell ${stateClass}" disabled aria-label="Kendi filon ${cell + 1}. kare">${fired ? (ship ? "×" : "•") : ship ? "■" : ""}</button>`;
+            }).join("");
+            $("#liveBattleTarget").innerHTML = Array.from({ length:36 }, (_, cell) => {
+                const fired = myShots.includes(cell);
+                const hit = fired && targetShips.includes(cell);
+                return `<button type="button" class="battle-cell ${fired ? (hit ? "hit" : "miss") : ""}" data-battle-cell="${cell}" ${!game.active || game.turn !== me || fired ? "disabled" : ""} aria-label="Rakip denizi ${cell + 1}. kare">${fired ? (hit ? "×" : "•") : ""}</button>`;
+            }).join("");
+            $$("[data-battle-cell]").forEach(button => button.addEventListener("click", () => dispatchTogetherAction("battleShot", { cell:Number(button.dataset.battleCell) })));
+            const myHits = myShots.filter(cell => targetShips.includes(cell)).length;
+            const incomingHits = incomingShots.filter(cell => ownShips.includes(cell)).length;
+            $("#liveBattleStatus").textContent = game.winner ? `${togetherNames[game.winner]} bütün gemileri batırdı. İsabetler: Berkay ${game.shots.berkay.filter(cell => game.boards.eylul.ships.includes(cell)).length} · ${game.shots.eylul.filter(cell => game.boards.berkay.ships.includes(cell)).length} Eylül.` : game.active ? (game.turn === me ? `Sıra sende. İsabetin ${myHits}/7; filonda kalan ${7 - incomingHits}.` : `${togetherNames[game.turn]} ateş ediyor. Filonda kalan ${7 - incomingHits}.`) : "Ortak oda bağlanınca filoları kurun.";
+        }
+
+        function renderLiveWordrace() {
+            const game = togetherState.mini.wordrace;
+            const activeQuestion = game.order.length ? togetherWordRaceBank[game.order[Math.min(game.round, game.order.length - 1)]] : null;
+            $("#wordRaceRound").textContent = `Tur ${game.active || game.finished ? Math.min(game.round + 1, game.total) : 0} / ${game.total}`;
+            $("#wordRaceScore").textContent = `Berkay ${game.scores.berkay} · ${game.scores.eylul} Eylül`;
+            $("#wordRaceScramble").textContent = game.active && activeQuestion ? game.scrambled : game.finished ? "BİTTİ" : "HAZIR";
+            $("#wordRaceHint").textContent = game.active && activeQuestion ? `İpucu: ${activeQuestion.hint}` : game.finished ? (game.winner ? `${togetherNames[game.winner]} kelime yarışını kazandı.` : "Yarış berabere bitti.") : "Yarışı başlatınca ipucu burada görünür.";
+            $("#wordRaceAttempts").innerHTML = game.attempts.length ? game.attempts.map(attempt => `<span class="word-attempt">${togetherNames[attempt.from]}: ${escapeTogetherHtml(attempt.text)}</span>`).join("") : "";
+            $("#wordRaceInput").disabled = !game.active || game.revealed;
+            $("#wordRaceForm button").disabled = !game.active || game.revealed;
+            $("#wordRaceReveal").classList.toggle("hidden", !game.revealed);
+            if (game.revealed && activeQuestion) $("#wordRaceReveal").innerHTML = `<strong>${togetherNames[game.winner]} doğru bildi!</strong><span>Cevap: ${activeQuestion.word.toLocaleUpperCase("tr-TR")}</span>`;
+            $("#wordRaceNext").classList.toggle("hidden", !game.active || !game.revealed);
+            $("#wordRaceNext").textContent = game.round === game.total - 1 ? "Yarış sonucunu gör" : "Sonraki kelime";
+            $("#liveWordraceStatus").textContent = game.finished ? (game.winner ? `${togetherNames[game.winner]} kazandı ve ortak kupayı aldı.` : "Skor eşit; yeni yarış başlatabilirsiniz.") : game.active ? (game.revealed ? "Kelime bulundu; sonraki tura geçebilirsiniz." : "Cevabı ilk gönderen tur puanını alır.") : "Ortak oda bağlanınca kelime yarışını başlatın.";
+        }
+
         function renderTogetherMini() {
             const mini = togetherState.mini;
             $("#miniScoreBerkay").textContent = mini.scores.berkay;
             $("#miniScoreEylul").textContent = mini.scores.eylul;
             $$("[data-live-mini]").forEach(button => button.classList.toggle("active", button.dataset.liveMini === mini.selected));
-            const views = { xo: "liveMiniXo", connect: "liveMiniConnect", chain: "liveMiniChain", reflex: "liveMiniReflex", math: "liveMiniMath" };
+            const views = { xo:"liveMiniXo", connect:"liveMiniConnect", chain:"liveMiniChain", reflex:"liveMiniReflex", math:"liveMiniMath", rps:"liveMiniRps", memory:"liveMiniMemory", battle:"liveMiniBattle", wordrace:"liveMiniWordrace" };
             Object.entries(views).forEach(([game,id]) => $(`#${id}`).classList.toggle("active", mini.selected === game));
             renderLiveXo();
             renderLiveConnect();
             renderLiveChain();
             renderLiveReflex();
             renderLiveMath();
+            renderLiveRps();
+            renderLiveMemory();
+            renderLiveBattle();
+            renderLiveWordrace();
         }
 
         function renderTogetherAll() {
@@ -6353,12 +7048,23 @@
         $("#createTogetherRoom").addEventListener("click", createTogetherRoom);
         $("#joinTogetherRoom").addEventListener("click", joinTogetherRoom);
         $("#leaveTogetherRoom").addEventListener("click", () => destroyTogetherRoom(true));
-        $("#startTogetherQuiz").addEventListener("click", () => dispatchTogetherAction("quizStart"));
+        $("#startTogetherQuiz").addEventListener("click", () => dispatchTogetherAction("quizStart", { category:$("#togetherQuizCategory").value, length:Number($("#togetherQuizLength").value) }));
+        $("#togetherQuizLength").addEventListener("change", () => { $("#startTogetherQuiz").textContent = `${$("#togetherQuizLength").value} soruluk testi başlat`; });
         $("#togetherQuizNext").addEventListener("click", () => dispatchTogetherAction("quizNext"));
-        $("#startWhoMore").addEventListener("click", () => dispatchTogetherAction("whoStart"));
+        $("#startWhoMore").addEventListener("click", () => dispatchTogetherAction("whoStart", { length:Number($("#whoMoreLength").value) }));
+        $("#whoMoreLength").addEventListener("change", () => { $("#startWhoMore").textContent = `${$("#whoMoreLength").value} soruluk oyunu başlat`; });
         $("#whoMoreNext").addEventListener("click", () => dispatchTogetherAction("whoNext"));
         $("#startDrawRound").addEventListener("click", () => dispatchTogetherAction("drawStart"));
         $("#clearTogetherCanvas").addEventListener("click", () => dispatchTogetherAction("drawClear"));
+        $("#undoTogetherCanvas").addEventListener("click", () => dispatchTogetherAction("drawUndo"));
+        $("#redoTogetherCanvas").addEventListener("click", () => dispatchTogetherAction("drawRedo"));
+        $("#toggleTogetherDrawFocus").addEventListener("click", () => {
+            document.body.classList.toggle("together-draw-focus");
+            const focused = document.body.classList.contains("together-draw-focus");
+            $("#toggleTogetherDrawFocus").textContent = focused ? "Kapat" : "Tam ekran";
+            $("#toggleTogetherDrawFocus").setAttribute("aria-pressed", String(focused));
+            requestAnimationFrame(redrawTogetherCanvas);
+        });
         $("#startTogetherStory").addEventListener("click", () => dispatchTogetherAction("storyStart"));
 
         $$("[data-live-mini]").forEach(button => button.addEventListener("click", () => dispatchTogetherAction("miniSelect", { game: button.dataset.liveMini })));
@@ -6373,6 +7079,21 @@
         });
         $("#startLiveMath").addEventListener("click", () => dispatchTogetherAction("mathStart"));
         $("#liveMathNext").addEventListener("click", () => dispatchTogetherAction("mathNext"));
+        $("#startLiveRps").addEventListener("click", () => dispatchTogetherAction("rpsStart"));
+        $("#liveRpsNext").addEventListener("click", () => dispatchTogetherAction("rpsNext"));
+        $("#startLiveMemory").addEventListener("click", () => dispatchTogetherAction("memoryStart"));
+        $("#liveMemoryContinue").addEventListener("click", () => dispatchTogetherAction("memoryContinue"));
+        $("#startLiveBattle").addEventListener("click", () => dispatchTogetherAction("battleStart"));
+        $("#startLiveWordrace").addEventListener("click", () => dispatchTogetherAction("wordraceStart"));
+        $("#wordRaceNext").addEventListener("click", () => dispatchTogetherAction("wordraceNext"));
+
+        $("#wordRaceForm").addEventListener("submit", event => {
+            event.preventDefault();
+            const input = $("#wordRaceInput");
+            const text = input.value.trim();
+            if (text) dispatchTogetherAction("wordraceGuess", { text });
+            input.value = "";
+        });
 
         $("#liveChainForm").addEventListener("submit", event => {
             event.preventDefault();
@@ -6445,30 +7166,147 @@
             return { x: (event.clientX - rect.left) * canvas.width / rect.width, y: (event.clientY - rect.top) * canvas.height / rect.height };
         }
 
-        $("#togetherCanvas").addEventListener("pointerdown", event => {
+        function newTogetherStrokeId() {
+            return `${togetherIdentity || "oyuncu"}-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
+        }
+
+        function makeTogetherSegment(start, end, color, size, strokeId) {
+            return { x1:start.x, y1:start.y, x2:end.x, y2:end.y, color, size, strokeId };
+        }
+
+        /* Hazır şekiller küçük çizgi parçalarına dönüştürülür; WebRTC tarafında yeni bir veri tipi gerekmez. */
+        function buildTogetherShapeSegments(tool, start, end, color, size, strokeId) {
+            if (tool === "line") return [makeTogetherSegment(start, end, color, size, strokeId)];
+            if (tool === "rect") {
+                const topRight = { x:end.x, y:start.y };
+                const bottomLeft = { x:start.x, y:end.y };
+                return [
+                    makeTogetherSegment(start, topRight, color, size, strokeId),
+                    makeTogetherSegment(topRight, end, color, size, strokeId),
+                    makeTogetherSegment(end, bottomLeft, color, size, strokeId),
+                    makeTogetherSegment(bottomLeft, start, color, size, strokeId)
+                ];
+            }
+            const segments = [];
+            const steps = 52;
+            if (tool === "circle") {
+                const center = { x:(start.x + end.x) / 2, y:(start.y + end.y) / 2 };
+                const radiusX = Math.max(2, Math.abs(end.x - start.x) / 2);
+                const radiusY = Math.max(2, Math.abs(end.y - start.y) / 2);
+                let previous = { x:center.x + radiusX, y:center.y };
+                for (let step = 1; step <= steps; step++) {
+                    const angle = Math.PI * 2 * step / steps;
+                    const point = { x:center.x + Math.cos(angle) * radiusX, y:center.y + Math.sin(angle) * radiusY };
+                    segments.push(makeTogetherSegment(previous, point, color, size, strokeId));
+                    previous = point;
+                }
+            }
+            if (tool === "heart") {
+                const left = Math.min(start.x, end.x);
+                const top = Math.min(start.y, end.y);
+                const width = Math.max(12, Math.abs(end.x - start.x));
+                const height = Math.max(12, Math.abs(end.y - start.y));
+                const heartPoint = angle => {
+                    const rawX = 16 * Math.pow(Math.sin(angle), 3);
+                    const rawY = 13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle);
+                    return { x:left + width * (rawX + 17) / 34, y:top + height * (17 - rawY) / 34 };
+                };
+                let previous = heartPoint(0);
+                for (let step = 1; step <= steps; step++) {
+                    const point = heartPoint(Math.PI * 2 * step / steps);
+                    segments.push(makeTogetherSegment(previous, point, color, size, strokeId));
+                    previous = point;
+                }
+            }
+            return segments;
+        }
+
+        function sendTogetherDrawBatch(segments) {
+            if (!segments.length) return;
+            receiveTogetherSegments(segments);
+            if (togetherConnection && togetherConnection.open) togetherConnection.send({ kind:"drawBatch", segments });
+        }
+
+        function setTogetherDrawTool(tool) {
+            if (!["pencil", "eraser", "line", "rect", "circle", "heart"].includes(tool)) return;
+            togetherDrawTool = tool;
+            $$("[data-draw-tool]").forEach(button => button.classList.toggle("selected", button.dataset.drawTool === tool));
+        }
+
+        const togetherCanvas = $("#togetherCanvas");
+        togetherCanvas.addEventListener("pointerdown", event => {
             const game = togetherState.drawing.game;
             if (!game.active || game.drawer !== togetherIdentity) return;
+            event.preventDefault();
             togetherDrawingPointer = true;
             togetherLastPoint = togetherCanvasPoint(event);
+            togetherShapeStart = togetherLastPoint;
+            togetherShapePreview = [];
+            togetherStrokeId = newTogetherStrokeId();
+            togetherStrokeMoved = false;
             event.currentTarget.setPointerCapture(event.pointerId);
         });
-        $("#togetherCanvas").addEventListener("pointermove", event => {
+        togetherCanvas.addEventListener("pointermove", event => {
             if (!togetherDrawingPointer || !togetherLastPoint) return;
             const point = togetherCanvasPoint(event);
-            const segment = { x1: togetherLastPoint.x, y1: togetherLastPoint.y, x2: point.x, y2: point.y, color: togetherDrawColor, size: Number($("#togetherBrushSize").value) };
-            receiveTogetherSegment(segment);
-            if (togetherConnection && togetherConnection.open) togetherConnection.send({ kind: "draw", segment });
-            togetherLastPoint = point;
+            const distance = Math.hypot(point.x - togetherLastPoint.x, point.y - togetherLastPoint.y);
+            if (distance < .7) return;
+            togetherStrokeMoved = true;
+            const size = Number($("#togetherBrushSize").value);
+            if (togetherDrawTool === "pencil" || togetherDrawTool === "eraser") {
+                const color = togetherDrawTool === "eraser" ? "#fffdfb" : togetherDrawColor;
+                const segment = makeTogetherSegment(togetherLastPoint, point, color, togetherDrawTool === "eraser" ? size * 2.25 : size, togetherStrokeId);
+                receiveTogetherSegment(segment);
+                if (togetherConnection && togetherConnection.open) togetherConnection.send({ kind:"draw", segment });
+                togetherLastPoint = point;
+            } else {
+                togetherShapePreview = buildTogetherShapeSegments(togetherDrawTool, togetherShapeStart, point, togetherDrawColor, size, togetherStrokeId);
+                redrawTogetherCanvas();
+                const context = togetherCanvas.getContext("2d");
+                context.save();
+                context.globalAlpha = .68;
+                togetherShapePreview.forEach(segment => drawTogetherSegment(segment, context));
+                context.restore();
+            }
             event.preventDefault();
         });
-        ["pointerup", "pointercancel", "pointerleave"].forEach(name => $("#togetherCanvas").addEventListener(name, () => {
+
+        function finishTogetherCanvasPointer(event, commit = true) {
+            if (!togetherDrawingPointer) return;
+            event.preventDefault();
+            const point = togetherCanvasPoint(event);
+            const size = Number($("#togetherBrushSize").value);
+            if (commit && togetherDrawTool !== "pencil" && togetherDrawTool !== "eraser") {
+                const shape = buildTogetherShapeSegments(togetherDrawTool, togetherShapeStart, point, togetherDrawColor, size, togetherStrokeId);
+                sendTogetherDrawBatch(shape);
+            } else if (commit && !togetherStrokeMoved && togetherShapeStart) {
+                /* Tek dokunuşta gözle görülür bir nokta oluşur. */
+                const color = togetherDrawTool === "eraser" ? "#fffdfb" : togetherDrawColor;
+                const dotEnd = { x:togetherShapeStart.x + .15, y:togetherShapeStart.y + .15 };
+                const dot = makeTogetherSegment(togetherShapeStart, dotEnd, color, togetherDrawTool === "eraser" ? size * 2.25 : size, togetherStrokeId);
+                receiveTogetherSegment(dot);
+                if (togetherConnection && togetherConnection.open) togetherConnection.send({ kind:"draw", segment:dot });
+            } else if (!commit) redrawTogetherCanvas();
             togetherDrawingPointer = false;
             togetherLastPoint = null;
-        }));
+            togetherShapeStart = null;
+            togetherShapePreview = [];
+            togetherStrokeId = null;
+            togetherStrokeMoved = false;
+        }
+
+        togetherCanvas.addEventListener("pointerup", event => finishTogetherCanvasPointer(event, true));
+        togetherCanvas.addEventListener("pointercancel", event => finishTogetherCanvasPointer(event, false));
+
         $$("[data-draw-color]").forEach(button => button.addEventListener("click", () => {
             togetherDrawColor = button.dataset.drawColor;
             $$("[data-draw-color]").forEach(item => item.classList.toggle("selected", item === button));
+            setTogetherDrawTool("pencil");
         }));
+        $$("[data-draw-tool]").forEach(button => button.addEventListener("click", () => setTogetherDrawTool(button.dataset.drawTool)));
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && document.body.classList.contains("together-draw-focus")) $("#toggleTogetherDrawFocus").click();
+        });
 
         function drawTogetherStoryCard() {
             const canvas = document.createElement("canvas");
